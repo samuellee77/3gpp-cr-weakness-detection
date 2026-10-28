@@ -1,6 +1,6 @@
 """Ask an LLM "is this really a bug?", then check every quote exists in the spec.
 Usage: python a/verify.py <task_id>/<local_id>, e.g. 2208966__c1/W1"""
-import json, re, sys
+import json, os, re, sys
 from p1_check import cr_versions, snap
 
 W = 'data/26Fall-ProjectI/38321_project/unfixed_weaknesses.json'
@@ -48,15 +48,19 @@ def build(cid):
     return w, v, spec, PROMPT.format(v=v, cr=w['cr_id'], w=json.dumps(w, indent=1), clauses=clauses)
 
 
-if __name__ == '__main__':
+def run(cid):
+    """One record in the group output format."""
     import anthropic
-    cid = sys.argv[1]
     w, v, spec, prompt = build(cid)
     r = anthropic.Anthropic().beta.messages.create(
-        model='claude-opus-5-5', max_tokens=16000,
+        model=os.environ['LLM_MODEL'], max_tokens=16000,
         betas=['server-side-fallback-2026-07-01'], fallbacks='default',
         output_config={'effort': 'high', 'format': {'type': 'json_schema', 'schema': SCHEMA}},
         messages=[{'role': 'user', 'content': prompt}])
     out = json.loads(next(b.text for b in r.content if b.type == 'text'))
     if not check_quotes(out['evidence'], spec): out['verdict'] = 'UNCERTAIN'
-    print(json.dumps({'candidate_id': cid, **out, 'version': v, 'fix_status': w['latest_status'], 'reviewer': 'A'}, indent=1))
+    return {'candidate_id': cid, **out, 'version': v, 'fix_status': w['latest_status'], 'reviewer': 'A'}
+
+
+if __name__ == '__main__':
+    print(json.dumps(run(sys.argv[1]), indent=1))
