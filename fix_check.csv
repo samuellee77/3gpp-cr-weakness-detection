@@ -1,0 +1,471 @@
+candidate_id,spec,cr_id,category,given_status,version,latest,quotes,gone,quote_status,first_gone
+1803796__c1/W1,38321,1803796,A2,UNFIXED,15.1.0,19.3.0,4,3,gone,The configured Semi-persistent CSI-RS/CSI-IM resource sets are initially deactivated upon configuration and after a handover.
+1803796__c2/W2,38321,1803796,A2,UNFIXED,15.1.0,19.3.0,2,1,gone,to indicate PUCCH Spatial Relation Info with PUCCH-SpatialRelationInfoId i should be activated.
+1803854__c4/W1,38321,1803854,A2,UNFIXED,15.1.0,19.3.0,0,0,no_quote,
+1803854__c5/W1,38321,1803854,A2,UNFIXED,15.1.0,19.3.0,0,0,no_quote,
+1803854__c5/W2,38321,1803854,A1,UNFIXED,15.1.0,19.3.0,3,1,gone,"If the MAC entity receives a UL grant indicating a SUL switch while a Random Access procedure is ongoing, the MAC entity shall ignore the UL grant."
+1809200__c1/W1,38321,1809200,A2,UNFIXED,15.2.0,19.3.0,7,3,gone,corresponding to the SSB in candidateBeamRSList which is quasi-collocated with the selected CSI-RS
+1809200__c4/W1,38321,1809200,A2,UNFIXED,15.2.0,19.3.0,0,0,no_quote,
+1809243__c1/W2,38321,1809243,A2,UNFIXED,15.2.0,19.3.0,2,0,kept,
+1809243__c1/W3,38321,1809243,B1,UNFIXED,15.2.0,19.3.0,5,0,kept,
+1811829__c1/W1,38321,1811829,A2,UNFIXED,15.3.0,19.3.0,7,3,gone,"1> if the defaultDownlinkBWP-Id is configured, and the active DL BWP is not the BWP indicated by the defaultDownlinkBWP-Id; or"
+1813020__c1/W1,38321,1813020,A2,UNFIXED,15.3.0,19.3.0,2,2,gone,perform the Random Access Resource selection procedure (see subclause 5.1.2) after the backoff time.
+1813020__c1/W2,38321,1813020,A2,UNFIXED,15.3.0,19.3.0,0,0,no_quote,
+1818761__c1/W1,38321,1818761,A2,UNFIXED,15.4.0,19.3.0,4,1,gone,on SpCell of the other MAC entity (i.e. E-UTRA MAC entity in EN-DC case only)
+1818809__c1/W1,38321,1818809,B1,UNFIXED,15.4.0,19.3.0,2,0,kept,
+1916172__c1/W1,38321,1916172,A2,UNFIXED,15.8.0,19.3.0,2,1,gone,2> not report CSI on PUCCH and semi-persistent CSI configured on PUSCH.
+1916172__c1/W2,38321,1916172,A1,UNFIXED,15.8.0,19.3.0,3,2,gone,"1> in current symbol n, if the MAC entity would not be in Active Time considering grants/assignments/DRX Command MAC CE/Long DRX Command MAC CE receiv"
+2001467__c1/W1,38321,2001467,B1,UNFIXED,16.0.0,19.3.0,2,1,gone,The Random Access procedure on an SCell shall only be initiated by a PDCCH order with ra-PreambleIndex different from 0b000000.
+2001467__c1/W2,38321,2001467,A2,UNFIXED,16.0.0,19.3.0,0,0,no_quote,
+2001924__c1/W1,38321,2001924,A2,UNFIXED,16.0.0,19.3.0,7,0,kept,
+2001924__c3/W1,38321,2001924,A2,UNFIXED,16.0.0,19.3.0,7,1,gone,2> cancel the triggered consistent LBT failure in SCell(s) indicating consistent LBT failure in the transmitted LBT failure MAC CE.
+2002316__c2/W1,38321,2002316,A2,UNFIXED,16.0.0,19.3.0,5,1,gone,"For a configured grant Type 2, the MAC entity shall clear the corresponding configured sidelink grant immediately after first transmission of Configur"
+2002316__c3/W1,38321,2002316,B1,UNFIXED,16.0.0,19.3.0,1,1,gone,1> if the MAC entity has a SL-RNTI or SLCS-RNTI:
+2002316__c3/W2,38321,2002316,B2,UNFIXED,16.0.0,19.3.0,5,1,gone,2> if a Regular SL-BSR has been triggered and logicalChannelSR-DelayTimer is not running: 3> if there is no UL-SCH resource available for a new transm
+2002316__c4/W1,38321,2002316,A2,UNFIXED,16.0.0,19.3.0,3,0,kept,
+2002382__c1/W1,38321,2002382,A2,UNFIXED,16.0.0,19.3.0,1,1,gone,"NOTE 1: In case of unaligned SFN across carriers in a cell group, the SFN of the SpCell is used to calculate the DRX duration."
+2002382__c2/W1,38321,2002382,A2,UNFIXED,16.0.0,19.3.0,7,1,gone,Entering or leaving dormant BWP is done by BWP switching. It is controlled per SCell or per dormancy SCell group by the PDCCH
+2002382__c2/W2,38321,2002382,A1,UNFIXED,16.0.0,19.3.0,5,1,gone,"2> stop all the UL behavior, i.e. stop any UL transmission, suspend any configured uplink grant Type 1 associated with the SCell"
+2002388__c1/W1,38321,2002388,A2,UNFIXED,16.0.0,19.3.0,4,3,gone,2> if DCP is configured for the active DL BWP: 3> if DCP indication associated with the current DRX Cycle received from lower layer indicated to start
+2002400__c1/W1,38321,2002400,A2,UNFIXED,16.0.0,19.3.0,6,0,kept,
+2002400__c1/W2,38321,2002400,A2,UNFIXED,16.0.0,19.3.0,5,1,gone,C: This field indicates whether the octets containing Resource Serving Cell ID field(s) and Resource BWP ID field(s) withn the field Spatial Relation 
+2002405__c1/W1,38321,2002405,A2,UNFIXED,16.0.0,19.3.0,3,2,gone,1> if a Desired Guard Symbol query has not been triggered: 2> trigger a Desired Guard Symbol query.
+2002413__c1/W1,38321,2002413,A2,UNFIXED,16.0.0,19.3.0,4,2,gone,msgA-prach-ConfigurationIndex: the available set of PRACH occasions for the transmission of the Random Access Preamble for MSGA in 2-step RA type;
+2002413__c2/W1,38321,2002413,A2,UNFIXED,16.0.0,19.3.0,0,0,no_quote,
+2002413__c2/W2,38321,2002413,A2,UNFIXED,16.0.0,19.3.0,0,0,no_quote,
+2002413__c3/W1,38321,2002413,A2,UNFIXED,16.0.0,19.3.0,6,1,gone,2> obtain the MAC PDU to transmit from the Multiplexing and assembly entity and store it in the MSGA buffer.
+2002413__c4/W1,38321,2002413,A2,UNFIXED,16.0.0,19.3.0,6,3,gone,"1> if the timeAlignmentTimer, associated with the TAG containing the Serving Cell on which the HARQ feedback is to be transmitted, is stopped or expir"
+2002413__c4/W2,38321,2002413,A2,UNFIXED,16.0.0,19.3.0,4,2,gone,3> if the Random Access procedure was initiated for beam failure recovery (as specified in clause 5.17) and the PDCCH transmission is addressed to the
+2002413__c5/W1,38321,2002413,B2,UNFIXED,16.0.0,19.3.0,6,2,gone,"4> deliver the TPC, PUCCH resource Indicator and HARQ feedback Timing Indicator received in successRAR to lower layers."
+2002413__c6/W1,38321,2002413,A2,UNFIXED,16.0.0,19.3.0,3,0,kept,
+2005652__c1/W1,38321,2005652,A2,UNFIXED,16.1.0,19.3.0,3,1,gone,"3> if the previous configured uplink grant, in the BWP, for this HARQ process was de-prioritized; and"
+2005760__c1/W1,38321,2005760,A1,UNFIXED,16.1.0,19.3.0,7,0,kept,
+2005797__c1/W1,38321,2005797,A2,UNFIXED,16.1.0,19.3.0,6,1,gone,Pending SR triggered prior to the MAC PDU assembly for beam failure recovery of an SCell shall be cancelled and respective sr-ProhibitTimer shall be s
+2005797__c2/W1,38321,2005797,A2,UNFIXED,16.1.0,19.3.0,4,2,gone,a set of Serving Cells configured in simultaneousSpatial-UpdatedList1-r16 or simultaneousSpatial-UpdatedList2-r16
+2005797__c2/W2,38321,2005797,A2,UNFIXED,16.1.0,19.3.0,2,0,kept,
+2005797__c3/W1,38321,2005797,A2,UNFIXED,16.1.0,19.3.0,3,1,gone,"For BFR MAC CE, a single octet bitmap is used when the highest ServCellIndex of this MAC entity's SCell for which beam failure is detected is less tha"
+2005797__c4/W1,38321,2005797,A2,UNFIXED,16.1.0,19.3.0,5,0,kept,
+2005853__c1/W1,38321,2005853,A2,UNFIXED,16.1.0,19.3.0,3,0,kept,
+2005853__c1/W2,38321,2005853,A2,UNFIXED,16.1.0,19.3.0,5,0,kept,
+2005853__c2/W1,38321,2005853,A2,UNFIXED,16.1.0,19.3.0,5,0,kept,
+2005970__c1/W1,38321,2005970,A2,UNFIXED,16.1.0,19.3.0,2,1,gone,"1> cancel, if any, triggered Scheduling Request procedure only associated to the PC5-RRC connection; 1> cancel, if any, triggered Sidelink Buffer Stat"
+2005970__c3/W1,38321,2005970,A2,UNFIXED,16.1.0,19.3.0,6,3,gone,"3> set the HARQ Process ID to the HARQ Process ID associated with this PSSCH duration and, if available, all subsequent PSSCH duration(s) occuring in "
+2005970__c4/W1,38321,2005970,A2,UNFIXED,16.1.0,19.3.0,5,2,gone,5> associate the HARQ Process ID corresponding to the sidelink grant to the associated Sidelink process;
+2005970__c5/W1,38321,2005970,A2,UNFIXED,16.1.0,19.3.0,4,2,gone,2> increment numConsecutiveDTX;
+2005970__c5/W2,38321,2005970,A2,UNFIXED,16.1.0,19.3.0,4,2,gone,The pending SR triggered according to the SL-CSI reporting for a destination shall be cancelled and each respective sr-ProhibitTimer shall be stopped 
+2006180__c1/W1,38321,2006180,A2,UNFIXED,16.1.0,19.3.0,3,0,kept,
+2006323__c1/W1,38321,2006323,A2,UNFIXED,16.1.0,19.3.0,3,1,gone,2> if the Random Access procedure was initiated for SpCell beam failure recovery (as specified in clause 5.17); and 2> if beamFailureRecoveryConfig is
+2006434__c1/W1,38321,2006434,A2,UNFIXED,16.1.0,19.3.0,4,0,kept,
+2006434__c1/W2,38321,2006434,A2,UNFIXED,16.1.0,19.3.0,1,0,kept,
+2006446__c1/W1,38321,2006446,A2,UNFIXED,16.1.0,19.3.0,4,2,gone,2> if the MAC entity would not be in Active Time considering grants/assignments/DRX Command MAC CE/Long DRX Command MAC CE received and Scheduling Req
+2006446__c1/W2,38321,2006446,A2,UNFIXED,16.1.0,19.3.0,2,2,gone,"For each DRX group, the MAC entity shall:"
+2008180__c1/W1,38321,2008180,A1,UNFIXED,16.2.0,19.3.0,5,0,kept,
+2008180__c1/W2,38321,2008180,A2,UNFIXED,16.2.0,19.3.0,4,2,gone,"2> not report CSI on the BWP, report CSI except aperiodic CSI for the BWP;"
+2008496__c1/W1,38321,2008496,A2,UNFIXED,16.2.0,19.3.0,4,0,kept,
+2008570__c1/W1,38321,2008570,A2,UNFIXED,16.2.0,19.3.0,4,2,gone,2> trigger MPE P-MPR reporting for this Serving Cell.
+2008570__c1/W2,38321,2008570,B2,UNFIXED,16.2.0,19.3.0,4,3,gone,is more than or equal to mpe-Threshold for at least one activated Serving Cell since the last transmission of a PHR in this MAC entity.
+2008612__c1/W1,38321,2008612,A2,UNFIXED,16.2.0,19.3.0,3,0,kept,
+2008630__c1/W1,38321,2008630,A2,UNFIXED,16.2.0,19.3.0,5,3,gone,4> select any pool of resources among the pools of resources;
+2008630__c2/W1,38321,2008630,A2,UNFIXED,16.2.0,19.3.0,3,1,gone,The MAC entity shall multiplex MAC SDUs in a MAC PDU according to clauses 5.22.1.3.1 and 6.1.6.
+2008630__c3/W1,38321,2008630,A2,UNFIXED,16.2.0,19.3.0,1,0,kept,
+2008650__c1/W1,38321,2008650,A2,UNFIXED,16.2.0,19.3.0,0,0,no_quote,
+2008651__c1/W1,38321,2008651,A2,UNFIXED,16.2.0,19.3.0,6,1,gone,2> if there is no overlapping PUCCH resource with an SR transmission which was not already de-prioritized and the priority of the logical channel that
+2008685__c1/W1,38321,2008685,A2,UNFIXED,16.2.0,19.3.0,4,0,kept,
+2008685__c1/W2,38321,2008685,B2,UNFIXED,16.2.0,19.3.0,3,2,gone,All triggered Pre-emptive BSR(s) shall be cancelled when a MAC PDU is transmitted and this PDU includes the corresponding Pre-emptive BSR MAC CE.
+2010805__c1/W1,38321,2010805,A2,UNFIXED,16.3.0,19.3.0,5,1,gone,If at least one of the SSBs with SS-RSRP above rsrp-ThresholdBFR amongst the SSBs in candidateBeamRSSCellList
+2010840__c1/W1,38321,2010840,A2,UNFIXED,16.3.0,19.3.0,8,2,gone,The maximum number of transmissions of a TB within a bundle of the dynamic grant or configured grant is given by REPETITION_NUMBER
+2010948__c1/W1,38321,2010948,A2,UNFIXED,16.3.0,19.3.0,0,0,no_quote,
+2010948__c1/W2,38321,2010948,A2,UNFIXED,16.3.0,19.3.0,1,1,gone,"NOTE 1: If the number of HARQ retransmissions selected by the MAC entity has been reached, if a positive acknowledgement to a transmission of the MAC "
+2010949__c1/W1,38321,2010949,A2,UNFIXED,16.3.0,19.3.0,3,1,gone,1> if a positive acknowledgement to this transmission of the MAC PDU was received according to clause 5.22.1.3.2; or
+2010955__c1/W1,38321,2010955,A2,UNFIXED,16.3.0,19.3.0,4,1,gone,"For configured sidelink grants, the HARQ Process ID associated with the first slot of a SL transmission is derived from the following equation: HARQ P"
+2011005__c1/W1,38321,2011005,A2,UNFIXED,16.3.0,19.3.0,9,0,kept,
+2011045__c1/W1,38321,2011045,A2,UNFIXED,16.3.0,19.3.0,5,0,kept,
+2011075__c1/W1,38321,2011075,A2,UNFIXED,16.3.0,19.3.0,4,0,kept,
+2011075__c1/W2,38321,2011075,A2,UNFIXED,16.3.0,19.3.0,3,1,gone,"2> if, for the corresponding HARQ process, the configuredGrantTimer is not running and cg-RetransmissionTimer is not configured (i.e. new transmission"
+2105042__c1/W1,38321,2105042,A2,UNFIXED,16.5.0,19.3.0,0,0,no_quote,
+2105042__c1/W2,38321,2105042,A2,UNFIXED,16.5.0,19.3.0,0,0,no_quote,
+2106620__c1/W1,38321,2106620,A2,UNFIXED,16.5.0,19.3.0,3,3,gone,"1> if the MAC entity has selected to create a selected sidelink grant corresponding to transmission(s) of a single MAC PDU, and if SL data is availabl"
+2108993__c1/W1,38321,2108993,A2,UNFIXED,16.6.0,19.3.0,0,0,no_quote,
+2109156__c1/W1,38321,2109156,A2,UNFIXED,16.6.0,19.3.0,3,0,kept,
+2111426__c1/W1,38321,2111426,A2,UNFIXED,16.7.0,19.3.0,0,0,no_quote,
+2111426__c1/W2,38321,2111426,A2,UNFIXED,16.7.0,19.3.0,0,0,no_quote,
+2203553__c1/W1,38321,2203553,A1,UNFIXED,17.0.0,19.3.0,10,0,kept,
+2203556__c1/W1,38321,2203556,A2,UNFIXED,17.0.0,19.3.0,8,4,gone,3> monitor the PDCCH on the BWP configured by initialDownlinkBWP-RedCap.
+2203618-v1__c1/W1,38321,2203618,A2,UNFIXED,17.0.0,19.3.0,3,2,gone,"If this Serving Cell is part of a non-terrestrial network, the Active Time is started after the first Scheduling Request transmission plus the UE-gNB "
+2203673__c1/W1,38321,2203673,A2,UNFIXED,17.0.0,19.3.0,3,2,gone,- drx-HARQ-RTT-TimerSL (per SL HARQ process):
+2203673__c1/W2,38321,2203673,A2,UNFIXED,17.0.0,19.3.0,6,0,kept,
+2203673__c2/W1,38321,2203673,A2,UNFIXED,17.0.0,19.3.0,0,0,no_quote,
+2203673__c2/W2,38321,2203673,A2,UNFIXED,17.0.0,19.3.0,0,0,no_quote,
+2203673__c2/W3,38321,2203673,A2,UNFIXED,17.0.0,19.3.0,1,0,kept,
+2203673__c3/W1,38321,2203673,A2,UNFIXED,17.0.0,19.3.0,1,0,kept,
+2203673__c3/W2,38321,2203673,A2,UNFIXED,17.0.0,19.3.0,5,0,kept,
+2203673__c5/W2,38321,2203673,A2,UNFIXED,17.0.0,19.3.0,4,1,gone,The MAC entity maintains an sl-CSI-ReportTimer for each pair of the Source Layer-2 ID and the Destination Layer-2 ID
+2203818__c1/W1,38321,2203818,A2,UNFIXED,17.0.0,19.3.0,9,1,gone,"if the downlink assignment is for the MAC entity's G-RNTI, and if the previous downlink assignment indicated to the HARQ entity of the same HARQ proce"
+2203818__c2/W1,38321,2203818,A2,UNFIXED,17.0.0,19.3.0,4,1,gone,"as described in Tables 6.2.1-1, 6.2.1-1c and 6.2.1-2 for the DL-SCH and UL-SCH respectively."
+2203825__c1/W1,38321,2203825,A1,UNFIXED,16.8.0,19.3.0,2,0,kept,
+2203825__c1/W2,38321,2203825,A2,UNFIXED,16.8.0,19.3.0,2,0,kept,
+2203946__c1/W1,38321,2203946,A1,UNFIXED,17.0.0,19.3.0,2,2,gone,The length of this field is 5 bits. The value is set to one index corresponding to SL destination identity associated to same destination reported in 
+2204026__c1/W1,38321,2204026,B2,UNFIXED,17.0.0,19.3.0,1,0,kept,
+2204026__c2/W1,38321,2204026,A2,UNFIXED,17.0.0,19.3.0,2,1,gone,The MAC entity shall consider the TA to be valid when the following condition is fulfilled: 1> compared to the stored downlink pathloss reference RSRP
+2204216__c1/W1,38321,2204216,A1,UNFIXED,17.0.0,19.3.0,5,1,gone,3> when the Contention Resolution is considered successful for Random Access procedure triggered during CG-SDT procedure: 4> stop timeAlignmentTimer a
+2204220__c1/W1,38321,2204220,A2,UNFIXED,17.0.0,19.3.0,9,0,kept,
+2204220__c2/W1,38321,2204220,A2,UNFIXED,17.0.0,19.3.0,8,2,gone,2> if BFR is triggered for both BFD-RS sets of the SpCell and is not successfully completed:
+2204220__c4/W1,38321,2204220,A2,UNFIXED,17.0.0,19.3.0,2,0,kept,
+2204224__c1/W1,38321,2204224,A2,UNFIXED,17.0.0,19.3.0,7,3,gone,NOTE: If enableRA-PrioritizationForSlicing is not configured in BWP-UplinkCommon and if both the provided slice group identity and the provided Access
+2204250__c1/W1,38321,2204250,A2,UNFIXED,17.0.0,19.3.0,9,0,kept,
+2204250__c2/W1,38321,2204250,A2,UNFIXED,17.0.0,19.3.0,6,0,kept,
+2204263__c1/W1,38321,2204263,A2,UNFIXED,17.0.0,19.3.0,0,0,no_quote,
+2204263__c2/W1,38321,2204263,A2,UNFIXED,17.0.0,19.3.0,3,0,kept,
+2206235__c1/W1,38321,2206235,A2,UNFIXED,17.1.0,19.3.0,2,1,gone,"3> select a Destination associated with sidelink discovery as specified in TS 23.304 [26], among the logical channels that satisfy all the following c"
+2206248__c1/W1,38321,2206248,A2,UNFIXED,17.1.0,19.3.0,3,0,kept,
+2206248__c1/W2,38321,2206248,A2,UNFIXED,17.1.0,19.3.0,4,0,kept,
+2206319__c2/W1,38321,2206319,A2,UNFIXED,17.1.0,19.3.0,2,1,gone,"3> if configured by RRC, sl-InterUE-CoordinationScheme1 enabling reception of preferred resource set and non-preferred resource set and when the UE de"
+2206319__c2/W2,38321,2206319,A2,UNFIXED,17.1.0,19.3.0,1,1,gone,"4> if configured by RRC, sl-InterUE-CoordinationScheme1 enabling reception of preferred resource set and non-preferred resource set and when the UE de"
+2206319__c3/W1,38321,2206319,A2,UNFIXED,17.1.0,19.3.0,3,0,kept,
+2206319__c3/W2,38321,2206319,A2,UNFIXED,17.1.0,19.3.0,2,1,gone,3> randomly select the time and frequency resource from the resources later than the resources for either the removed resource or the dropped resource
+2206379__c1/W1,38321,2206379,A1,UNFIXED,17.1.0,19.3.0,6,1,gone,2> reset MAC according to clause 5.12.
+2206379__c1/W2,38321,2206379,A2,UNFIXED,17.1.0,19.3.0,2,0,kept,
+2206698__c1/W1,38321,2206698,A2,UNFIXED,17.1.0,19.3.0,2,2,gone,3> if the PUCCH resource for the SR transmission occasion overlaps with neither a UL-SCH resource whose simultaneous transmission with the SR is not a
+2206771__c1/W1,38321,2206771,A2,UNFIXED,17.1.0,19.3.0,5,0,kept,
+2206771__c1/W2,38321,2206771,A2,UNFIXED,17.1.0,19.3.0,2,0,kept,
+2206791__c1/W1,38321,2206791,A2,UNFIXED,17.1.0,19.3.0,6,0,kept,
+2206791__c1/W2,38321,2206791,A2,UNFIXED,17.1.0,19.3.0,3,0,kept,
+2206791__c2/W1,38321,2206791,A2,UNFIXED,17.1.0,19.3.0,0,0,no_quote,
+2206791__c2/W2,38321,2206791,A2,UNFIXED,17.1.0,19.3.0,3,0,kept,
+2206791__c2/W3,38321,2206791,A2,UNFIXED,17.1.0,19.3.0,2,0,kept,
+2206838__c1/W1,38321,2206838,A2,UNFIXED,17.1.0,19.3.0,0,0,no_quote,
+2206838__c2/W1,38321,2206838,A2,UNFIXED,17.1.0,19.3.0,5,1,gone,"The two PHs together with one PCMAX,f,c for the Serving Cell configured with the multiple TRP PUSCH repetition feature is configured are reported if t"
+2206838__c2/W2,38321,2206838,A2,UNFIXED,17.1.0,19.3.0,3,0,kept,
+2206862__c1/W1,38321,2206862,A2,UNFIXED,17.1.0,19.3.0,4,0,kept,
+2206866__c1/W1,38321,2206866,A2,UNFIXED,17.1.0,19.3.0,5,0,kept,
+2206866__c2/W1,38321,2206866,B2,UNFIXED,17.1.0,19.3.0,0,0,no_quote,
+2208858__c1/W1,38321,2208858,A2,UNFIXED,17.2.0,19.3.0,2,0,kept,
+2208868__c1/W1,38321,2208868,A2,UNFIXED,17.2.0,19.3.0,5,2,gone,"2> cancel, if any, triggered Sidelink IUC-Information Reporting procedure."
+2208868__c3/W1,38321,2208868,A1,UNFIXED,17.2.0,19.3.0,4,1,gone,"3> sl-HARQ-FeedbackEnabled is set to disabled, if PSFCH is not configured for the SL grant associated to the SCI."
+2208947__c1/W1,38321,2208947,A2,UNFIXED,17.2.0,19.3.0,5,0,kept,
+2208966__c1/W1,38321,2208966,A2,UNFIXED,17.2.0,19.3.0,5,0,kept,
+2208966__c1/W2,38321,2208966,A2,UNFIXED,17.2.0,19.3.0,1,0,kept,
+2209006__c1/W1,38321,2209006,A2,UNFIXED,17.2.0,19.3.0,3,3,gone,"4> consider the other overlapping uplink grant(s), if any, as a de-prioritized uplink grant(s), except for the overlapping uplink grant(s) whose simul"
+2209044__c1/W1,38321,2209044,A2,UNFIXED,17.2.0,19.3.0,4,2,gone,1> if an indication of uplink synchronization loss is received from upper layers:
+2209049__c1/W1,38321,2209049,A1,UNFIXED,17.2.0,19.3.0,5,1,gone,2> if the Random Access procedure was initiated for SI request (as specified in TS 38.331 [5]) and the Random Access Resources for SI request have bee
+2209093__c1/W1,38321,2209093,A2,UNFIXED,17.2.0,19.3.0,5,1,gone,1> else if contention-free Random Access Resources have been provided for this Random Access procedure and RedCap is applicable for the current Random
+2209093__c1/W2,38321,2209093,A2,UNFIXED,17.2.0,19.3.0,3,0,kept,
+2209248__c1/W1,38321,2209248,A2,UNFIXED,17.2.0,19.3.0,0,0,no_quote,
+2209265__c1/W1,38321,2209265,A2,UNFIXED,17.2.0,19.3.0,1,1,gone,ProSe communication (including ProSe non-Relay and UE-to-Network Relay communication)
+2211744__c1/W1,38321,2211744,A2,UNFIXED,17.3.0,19.3.0,3,0,kept,
+2212335__c1/W1,38321,2212335,B2,UNFIXED,17.3.0,19.3.0,9,1,gone,1> if this SR was triggered by Timing Advance reporting (see clause 5.4.8) and all the triggered Timing Advance reports are cancelled:
+2212878__c1/W1,38321,2212878,A2,UNFIXED,17.3.0,19.3.0,7,1,gone,1> else if contention-free Random Access Resources have been provided for this Random Access procedure and RedCap is applicable for the current Random
+2213066__c1/W1,38321,2213066,A2,UNFIXED,17.3.0,19.3.0,5,1,gone,"3> if this is the initial transmission of CG-SDT with CCCH message after the CG-SDT procedure is initiated as in clause 5.27 (i.e., initial transmissi"
+2213319__c1/W1,38321,2213319,A2,UNFIXED,17.3.0,19.3.0,4,0,kept,
+2213319__c1/W2,38321,2213319,A2,UNFIXED,17.3.0,19.3.0,4,3,gone,The priority of the Inter-UE Coordination Information MAC CE is fixed to '1' for Logical Channel Prioritization (LCP) procedure.
+2213354__c1/W1,38321,2213354,A2,UNFIXED,17.3.0,19.3.0,8,0,kept,
+2213354__c1/W2,38321,2213354,A2,UNFIXED,17.3.0,19.3.0,2,0,kept,
+2302046__c1/W1,38321,2302046,A2,UNFIXED,17.4.0,19.3.0,3,2,gone,1> if a single sl-DRX-GC-BC-Cycle that is mapped with one or multiple SL-QoS-Profile is configured to a Destination and interested cast type is associ
+2302095__c1/W1,38321,2302095,A2,UNFIXED,17.4.0,19.3.0,2,1,gone,1> if the PDCCH addressed to G-RNTI indicates a DL multicast transmission; or 1> if the PDCCH addressed to G-CS-RNTI indicates a DL multicast transmis
+2302296__c1/W1,38321,2302296,A2,UNFIXED,17.4.0,19.3.0,5,0,kept,
+2302296__c1/W2,38321,2302296,B1,UNFIXED,17.4.0,19.3.0,6,0,kept,
+2304760__c1/W1,38321,2304760,A2,UNFIXED,17.5.0,19.3.0,1,1,gone,if CBR measurement results are available or the corresponding sl-defaultTxConfigIndex configured by RRC if CBR measurement results are not available o
+2304760__c1/W2,38321,2304760,A2,UNFIXED,17.5.0,19.3.0,2,0,kept,
+2306893__c1/W1,38321,2306893,A2,UNFIXED,17.5.0,19.3.0,4,0,kept,
+2309137__c1/W1,38321,2309137,A2,UNFIXED,17.6.0,19.3.0,2,0,kept,
+2313577__c1/W1,38321,2313577,A2,UNFIXED,17.7.0,19.3.0,1,0,kept,
+2313675__c1/W1,38321,2313675,B1,UNFIXED,18.0.0,19.3.0,2,2,gone,3> else if SL data is available in the logical channel for BRID for A2X communication: 4> if sl-A2X-Service in sl-TxPoolSelectedNormal configured in s
+2313693__c1/W1,38321,2313693,A1,UNFIXED,18.0.0,19.3.0,5,0,kept,
+2313768__c2/W1,38321,2313768,A2,UNFIXED,18.0.0,19.3.0,2,0,kept,
+2313768__c2/W2,38321,2313768,A2,UNFIXED,18.0.0,19.3.0,0,0,no_quote,
+2313768__c2/W3,38321,2313768,A2,UNFIXED,18.0.0,19.3.0,1,1,gone,2> not instruct the physical layer to receive transport block on the DL-SCH of this Serving Cell according to a configured downlink assignment for SPS
+2313823__c1/W1,38321,2313823,A2,UNFIXED,18.0.0,19.3.0,1,1,gone,"For a multi-PUSCH configured grant, ID_OFFSET equals 0 for the first configured uplink grant within a periodicity of the configuration and K for the K"
+2313823__c2/W1,38321,2313823,A2,UNFIXED,18.0.0,19.3.0,4,1,gone,DRX_SFN_COUNTER: the counter that increments when SFN changes to 0. This counter can be implemented with a maximum value of 65535.
+2313823__c2/W2,38321,2313823,A2,UNFIXED,18.0.0,19.3.0,1,0,kept,
+2313823__c3/W1,38321,2313823,A2,UNFIXED,18.0.0,19.3.0,1,1,gone,"Di: This field indicates the activation/deactivation status of the PSI-based SDU discard of DRB i, where i is the ascending order of the DRB ID among "
+2313843__c1/W1,38321,2313843,A2,UNFIXED,18.0.0,19.3.0,4,1,gone,2> if sdt-RSRP-ThresholdMT is configured: 3> set the RSRP_THRESHOLD to the value of sdt-RSRP-ThresholdMT. 2> else if sdt-RSRP-Threshold is configured:
+2313843__c1/W2,38321,2313843,A2,UNFIXED,18.0.0,19.3.0,5,1,gone,"2> set the MAX_DURATION_TO_NEXT_CG_OCCASION to the shortest value of cg-SDT-MaxDurationToNextCG-Occasion, if configured, among all the logical channel"
+2313849__c1/W1,38321,2313849,A2,UNFIXED,18.0.0,19.3.0,2,1,gone,3> maintain NTA (defined in TS 38.211 [8]) of this TAG.
+2313849__c2/W1,38321,2313849,A2,UNFIXED,18.0.0,19.3.0,3,0,kept,
+2313962__c1/W1,38321,2313962,A2,UNFIXED,18.0.0,19.3.0,6,1,gone,1> if rach-lessHO is not configured:
+2313962__c1/W2,38321,2313962,A2,UNFIXED,18.0.0,19.3.0,4,0,kept,
+2313962__c2/W1,38321,2313962,A2,UNFIXED,18.0.0,19.3.0,0,0,no_quote,
+2314028__c1/W1,38321,2314028,A2,UNFIXED,18.0.0,19.3.0,2,2,gone,2> else (none of rsrp-ThresholdMsg1-RepetitionNumX is configured): 3> assume Msg1 repetition number applicable for the current Random Access procedure
+2314028__c1/W2,38321,2314028,A2,UNFIXED,18.0.0,19.3.0,2,2,gone,2> else if the RSRP of the downlink pathloss reference is not less than any configured rsrp-ThresholdMsg1-RepetitionNumX: 3> assume Msg1 repetition is
+2314028__c2/W1,38321,2314028,B1,UNFIXED,18.0.0,19.3.0,5,0,kept,
+2314028__c2/W2,38321,2314028,A2,UNFIXED,18.0.0,19.3.0,2,1,gone,3> determine the next available set of PRACH occasions (as specified in TS 38.213 [6]) for the Msg1 repetition number applicable for this Random Acces
+2314028__c4/W1,38321,2314028,B2,UNFIXED,18.0.0,19.3.0,5,0,kept,
+2314028__c4/W2,38321,2314028,A2,UNFIXED,18.0.0,19.3.0,5,1,gone,"Ei: This field indicates the presence of a PCMAX,f,c for assumed PUSCH field for the Serving Cell with ServCellIndex i"
+2314028__c4/W3,38321,2314028,A2,UNFIXED,18.0.0,19.3.0,4,0,kept,
+2314030__c1/W1,38321,2314030,A2,UNFIXED,18.0.0,19.3.0,1,0,kept,
+2314030__c2/W1,38321,2314030,A2,UNFIXED,18.0.0,19.3.0,5,2,gone,"and the pool(s) in which all RB sets with Sidelink consistent LBT failure detected and not cancelled are excluded, if configured"
+2314030__c2/W2,38321,2314030,A2,UNFIXED,18.0.0,19.3.0,4,2,gone,"7> randomly select the time and frequency resources for one or more transmission opportunities from the available resources, according to the amount o"
+2314030__c3/W1,38321,2314030,A1,UNFIXED,18.0.0,19.3.0,1,0,kept,
+2314030__c3/W2,38321,2314030,A2,UNFIXED,18.0.0,19.3.0,5,0,kept,
+2314030__c3/W3,38321,2314030,A2,UNFIXED,18.0.0,19.3.0,2,0,kept,
+2314030__c3/W4,38321,2314030,A2,UNFIXED,18.0.0,19.3.0,2,0,kept,
+2314030__c4/W1,38321,2314030,A2,UNFIXED,18.0.0,19.3.0,3,3,gone,"1> if SL consistent LBT failure has been triggered, and not cancelled, in the RB set(s), and SL LBT failure MAC CE(s) has not been generated; 2> if th"
+2314030__c4/W2,38321,2314030,A2,UNFIXED,18.0.0,19.3.0,3,2,gone,2> cancel the triggered SL consistent LBT failure(s) in RB set(s) for which SL consistent LBT failure was detected.
+2314031__c1/W1,38321,2314031,A1,UNFIXED,18.0.0,19.3.0,8,4,gone,3> if an SL-PRS resource overlaps with the PUCCH resource for the SR transmission occasion for the pending SR triggered as specified in clause 5.22.1.
+2314031__c1/W2,38321,2314031,A2,UNFIXED,18.0.0,19.3.0,1,1,gone,when the cg-SDT-TimeAlignmentTimer is not running during the ongoing CG-SDT procedure as triggered in clause 5.27 and the inactivePosSRS-TimeAlignment
+2314031__c1/W3,38321,2314031,A2,UNFIXED,18.0.0,19.3.0,6,0,kept,
+2314031__c2/W1,38321,2314031,A2,UNFIXED,18.0.0,19.3.0,1,0,kept,
+2314031__c2/W2,38321,2314031,A1,UNFIXED,18.0.0,19.3.0,5,0,kept,
+2314031__c3/W1,38321,2314031,A2,UNFIXED,18.0.0,19.3.0,4,0,kept,
+2314031__c3/W2,38321,2314031,A2,UNFIXED,18.0.0,19.3.0,5,0,kept,
+2314031__c4/W1,38321,2314031,A1,UNFIXED,18.0.0,19.3.0,6,0,kept,
+2314031__c4/W2,38321,2314031,A1,UNFIXED,18.0.0,19.3.0,7,0,kept,
+2314031__c4/W3,38321,2314031,A2,UNFIXED,18.0.0,19.3.0,5,1,gone,when the SL grant(s) can accommodate the all the pending SL-PRS transmission(s).
+2314031__c4/W4,38321,2314031,A2,UNFIXED,18.0.0,19.3.0,2,1,gone,2> else: 3> trigger a Scheduling Request for the SL-PRS Resource Request MAC CE as specified in clause 5.4.4. The SL-PRS Resource Request MAC CE may b
+2314031__c5/W1,38321,2314031,A2,UNFIXED,18.0.0,19.3.0,9,0,kept,
+2314031__c5/W2,38321,2314031,A2,UNFIXED,18.0.0,19.3.0,4,1,gone,2> if the destination ID in the corresponding SCI is equal to the UE's source ID; and if [12bitSourceID] is configured: 3> if source ID in the corresp
+2314039__c1/W1,38321,2314039,A2,UNFIXED,18.0.0,19.3.0,2,0,kept,
+2314040__c1/W1,38321,2314040,A2,UNFIXED,18.0.0,19.3.0,5,0,kept,
+2314040__c2/W1,38321,2314040,A2,UNFIXED,18.0.0,19.3.0,3,0,kept,
+2314040__c3/W1,38321,2314040,A2,UNFIXED,18.0.0,19.3.0,3,0,kept,
+2401630__c1/W1,38321,2401630,A2,UNFIXED,18.1.0,19.3.0,4,1,gone,"compared to the stored downlink pathloss reference RSRP value, the current RSRP value of the downlink pathloss reference of the camped cell as specifi"
+2401927__c1/W1,38321,2401927,A2,UNFIXED,18.1.0,19.3.0,6,0,kept,
+2401927__c1/W2,38321,2401927,A2,UNFIXED,18.1.0,19.3.0,3,0,kept,
+2402025__c1/W1,38321,2402025,A2,UNFIXED,18.1.0,19.3.0,2,0,kept,
+2402038__c1/W1,38321,2402038,A2,UNFIXED,18.1.0,19.3.0,6,0,kept,
+2402041__c1/W1,38321,2402041,A2,UNFIXED,18.1.0,19.3.0,6,1,gone,1> if the new transmission is not associated to a sidelink grant on SL-PRS dedicated resource pool:
+2402041__c2/W1,38321,2402041,A2,UNFIXED,18.1.0,19.3.0,5,3,gone,The Inter-UE Coordination Information MAC CE or Enhanced Inter-UE Coordination Information MAC CE is identified by a MAC subheader with corresponding 
+2402041__c2/W2,38321,2402041,A2,UNFIXED,18.1.0,19.3.0,5,0,kept,
+2402048__c1/W1,38321,2402048,A2,UNFIXED,18.1.0,19.3.0,7,2,gone,3> else if this MAC entity is configured with twoPHRMode and any associated Serving Cell is configured with multipanelSchemeSDM or multipanelSchemeSFN
+2402048__c1/W2,38321,2402048,A2,UNFIXED,18.1.0,19.3.0,3,1,gone,"If the MAC entity is not configured with lch-basedPrioritization, for a BWP configured with sTx-2Panel, the MAC entity considers the PUSCH duration of"
+2402048__c1/W3,38321,2402048,A2,UNFIXED,18.1.0,19.3.0,3,0,kept,
+2405888__c1/W1,38321,2405888,A2,UNFIXED,18.2.0,19.3.0,3,0,kept,
+2405891__c1/W1,38321,2405891,A2,UNFIXED,17.9.0,19.3.0,5,0,kept,
+2405892__c1/W1,38321,2405892,A2,UNFIXED,18.2.0,19.3.0,9,0,kept,
+2405898__c1/W1,38321,2405898,A2,UNFIXED,18.2.0,19.3.0,1,1,gone,8> randomly select the time and frequency resources in the second of NR SL slots of NR SL slots overlapping with an LTE SL subframe to which the selec
+2405900__c1/W1,38321,2405900,A2,UNFIXED,18.2.0,19.3.0,8,0,kept,
+2405900__c2/W1,38321,2405900,A2,UNFIXED,18.2.0,19.3.0,2,0,kept,
+2405900__c2/W2,38321,2405900,A2,UNFIXED,18.2.0,19.3.0,3,0,kept,
+2405998__c1/W1,38321,2405998,A1,UNFIXED,18.2.0,19.3.0,7,0,kept,
+2405998__c1/W2,38321,2405998,A2,UNFIXED,18.2.0,19.3.0,5,0,kept,
+2406030__c1/W1,38321,2406030,A1,UNFIXED,18.2.0,19.3.0,5,1,gone,1> if contention-free Random Access Resources have been provided for this Random Access procedure in the LTM Cell Switch Command MAC CE and a non-zero
+2406030__c1/W2,38321,2406030,A2,UNFIXED,18.2.0,19.3.0,2,2,gone,NOTE 1: A non-zero Msg1 repetition number value may only be included in the LTM Cell Switch Command MAC CE when the LTM target cell configuration has 
+2406073__c1/W1,38321,2406073,A2,UNFIXED,18.2.0,19.3.0,5,0,kept,
+2406073__c1/W2,38321,2406073,A2,UNFIXED,18.2.0,19.3.0,6,0,kept,
+2406092__c1/W1,38321,2406092,A2,UNFIXED,18.2.0,19.3.0,4,0,kept,
+2406092__c1/W2,38321,2406092,A2,UNFIXED,18.2.0,19.3.0,4,0,kept,
+2406131__c1/W1,38321,2406131,A2,UNFIXED,17.9.0,19.3.0,4,0,kept,
+2406132__c1/W1,38321,2406132,A2,UNFIXED,18.2.0,19.3.0,4,0,kept,
+2406132__c1/W2,38321,2406132,A2,UNFIXED,18.2.0,19.3.0,7,0,kept,
+2407641__c1/W1,38321,2407641,A2,UNFIXED,18.3.0,19.3.0,0,0,no_quote,
+2407641__c1/W2,38321,2407641,A2,UNFIXED,18.3.0,19.3.0,0,0,no_quote,
+2407854__c1/W1,38321,2407854,A2,UNFIXED,18.3.0,19.3.0,3,0,kept,
+2407877__c1/W1,38321,2407877,B1,UNFIXED,18.3.0,19.3.0,8,0,kept,
+2407878__c1/W2,38321,2407878,A2,UNFIXED,18.3.0,19.3.0,8,0,kept,
+2410226__c1/W1,38321,2410226,A2,UNFIXED,18.4.0,19.3.0,1,0,kept,
+2410528__c1/W1,38321,2410528,A2,UNFIXED,18.4.0,19.3.0,9,0,kept,
+2410528__c1/W2,38321,2410528,A2,UNFIXED,18.4.0,19.3.0,8,0,kept,
+2410724__c1/W1,38321,2410724,A2,UNFIXED,18.4.0,19.3.0,8,0,kept,
+2410724__c1/W2,38321,2410724,A2,UNFIXED,18.4.0,19.3.0,6,0,kept,
+2410924__c1/W1,38321,2410924,A2,UNFIXED,18.4.0,19.3.0,6,0,kept,
+2410942__c1/W1,38321,2410942,A2,UNFIXED,18.4.0,19.3.0,6,0,kept,
+2410942__c1/W2,38321,2410942,A2,UNFIXED,18.4.0,19.3.0,7,0,kept,
+2411088__c1/W1,38321,2411088,A2,UNFIXED,18.4.0,19.3.0,7,0,kept,
+2411095__c1/W1,38321,2411095,A1,UNFIXED,17.11.0,19.3.0,5,0,kept,
+2411115__c1/W1,38321,2411115,A2,UNFIXED,18.4.0,19.3.0,0,0,no_quote,
+2411115__c1/W2,38321,2411115,A2,UNFIXED,18.4.0,19.3.0,1,0,kept,
+2411181__c1/W1,38321,2411181,A2,UNFIXED,18.4.0,19.3.0,3,0,kept,
+2411181__c1/W2,38321,2411181,A2,UNFIXED,18.4.0,19.3.0,6,0,kept,
+2501475__c1/W1,38321,2501475,A2,UNFIXED,18.5.0,19.3.0,2,0,kept,
+2501475__c1/W2,38321,2501475,A2,UNFIXED,18.5.0,19.3.0,2,0,kept,
+2501601__c1/W1,38321,2501601,A2,UNFIXED,17.12.0,19.3.0,2,0,kept,
+2504501__c1/W1,38321,2504501,A1,UNFIXED,18.6.0,19.3.0,5,0,kept,
+2504501__c1/W2,38321,2504501,A1,UNFIXED,18.6.0,19.3.0,6,0,kept,
+2504501__c1/W3,38321,2504501,A2,UNFIXED,18.6.0,19.3.0,8,0,kept,
+2506229__c1/W1,38321,2506229,A2,UNFIXED,19.0.0,19.3.0,5,1,gone,3> start or restart the timeAlignmentTimer associated with the PTAG with the length of the remaining time of the ltm-Candidate-TimeAlignmentTimer. 2> 
+2506229__c1/W2,38321,2506229,A2,UNFIXED,19.0.0,19.3.0,2,1,gone,": 2> stop (if running) all timers, except MBS broadcast DRX timers, ltm-Candidate-TimeAlignmentTimer, and ltm-Candidate-TimeAlignmentTimerTAG2, if con"
+2506229__c2/W1,38321,2506229,A2,UNFIXED,19.0.0,19.3.0,6,0,kept,
+2506229__c3/W1,38321,2506229,A2,UNFIXED,19.0.0,19.3.0,4,0,kept,
+2506229__c3/W2,38321,2506229,A2,UNFIXED,19.0.0,19.3.0,14,2,gone,above cg-LTM-RSRP-ThresholdSSB
+2506539__c1/W1,38321,2506539,A2,UNFIXED,19.0.0,19.3.0,4,0,kept,
+2506539__c1/W2,38321,2506539,A2,UNFIXED,19.0.0,19.3.0,4,0,kept,
+2506562__c1/W1,38321,2506562,A2,UNFIXED,19.0.0,19.3.0,4,0,kept,
+2506571__c1/W1,38321,2506571,A2,UNFIXED,19.0.0,19.3.0,8,0,kept,
+2506571__c2/W1,38321,2506571,A2,UNFIXED,19.0.0,19.3.0,4,0,kept,
+2506571__c2/W2,38321,2506571,A2,UNFIXED,19.0.0,19.3.0,3,0,kept,
+2506606__c1/W1,38321,2506606,A2,UNFIXED,19.0.0,19.3.0,6,0,kept,
+2506606__c2/W1,38321,2506606,A2,UNFIXED,19.0.0,19.3.0,8,0,kept,
+2506606__c2/W2,38321,2506606,A2,UNFIXED,19.0.0,19.3.0,5,0,kept,
+2506606__c3/W1,38321,2506606,A2,UNFIXED,19.0.0,19.3.0,9,0,kept,
+2506606__c4/W1,38321,2506606,B1,UNFIXED,19.0.0,19.3.0,0,0,no_quote,
+2506606__c4/W2,38321,2506606,A2,UNFIXED,19.0.0,19.3.0,5,0,kept,
+2506606__c4/W3,38321,2506606,A2,UNFIXED,19.0.0,19.3.0,5,0,kept,
+2506606__c5/W1,38321,2506606,A2,UNFIXED,19.0.0,19.3.0,5,1,gone,SP CLI measurement resource set ID: This field contains either an identifier of SRS-RSRP-MeasResourceSet containing Semi Persisten SRS-RSRP measuremen
+2506613__c1/W1,38321,2506613,A2,UNFIXED,19.0.0,19.3.0,5,1,gone,3> start lpwus-PDCCH-MonitoringTimer from the beginning of the subframe as specified in TS 38.213 [6].
+2506613__c1/W2,38321,2506613,A2,UNFIXED,19.0.0,19.3.0,8,0,kept,
+2506613__c1/W3,38321,2506613,A2,UNFIXED,19.0.0,19.3.0,4,0,kept,
+2506619__c1/W1,38321,2506619,A2,UNFIXED,19.0.0,19.3.0,8,0,kept,
+2506619__c2/W1,38321,2506619,A2,UNFIXED,19.0.0,19.3.0,5,0,kept,
+2506619__c2/W2,38321,2506619,A2,UNFIXED,19.0.0,19.3.0,6,0,kept,
+2506619__c2/W3,38321,2506619,A2,UNFIXED,19.0.0,19.3.0,1,1,gone,2> start its bitRateQueryProhibitTimer; 2> cancel its bit rate query.
+2506619__c2/W4,38321,2506619,A2,UNFIXED,19.0.0,19.3.0,1,0,kept,
+2506619__c2/W5,38321,2506619,A2,UNFIXED,19.0.0,19.3.0,0,0,no_quote,
+2508035__c1/W1,38321,2508035,A2,UNFIXED,19.1.0,19.3.0,6,0,kept,
+2508177__c1/W1,38321,2508177,A2,UNFIXED,19.1.0,19.3.0,5,0,kept,
+2508177__c1/W2,38321,2508177,A2,UNFIXED,19.1.0,19.3.0,5,0,kept,
+2508718__c1/W1,38321,2508718,A2,UNFIXED,19.1.0,19.3.0,2,0,kept,
+2508718__c1/W2,38321,2508718,A2,UNFIXED,19.1.0,19.3.0,5,0,kept,
+2509327__c1/W1,38321,2509327,A1,UNFIXED,19.1.0,19.3.0,4,1,gone,Valid PRACH occasions (as specified in TS 38.213 [6]) configured by rach-Config-Adapt in RACH-ConfigCommon that are in FDM with other PRACH occasions 
+2509336__c1/W1,38321,2509336,A2,UNFIXED,19.1.0,19.3.0,8,0,kept,
+2509336__c2/W1,38321,2509336,A2,UNFIXED,19.1.0,19.3.0,0,0,no_quote,
+2509336__c3/W1,38321,2509336,A2,UNFIXED,19.1.0,19.3.0,1,0,kept,
+2509336__c4/W1,38321,2509336,A2,UNFIXED,19.1.0,19.3.0,7,0,kept,
+2509456__c1/W1,38321,2509456,A2,UNFIXED,19.1.0,19.3.0,4,0,kept,
+2509456__c1/W2,38321,2509456,A2,UNFIXED,19.1.0,19.3.0,3,0,kept,
+2509456__c1/W3,38321,2509456,A2,UNFIXED,19.1.0,19.3.0,2,0,kept,
+2509456__c1/W4,38321,2509456,A2,UNFIXED,19.1.0,19.3.0,2,0,kept,
+2601358__c1/W1,38321,2601358,A2,UNFIXED,19.2.0,19.3.0,3,0,kept,
+2603468__c1/W1,38321,2603468,A2,UNFIXED,19.3.0,19.3.0,9,0,kept,
+2604218__c1/W1,38321,2604218,A2,UNFIXED,19.3.0,19.3.0,12,0,kept,
+24501-263762-A1-01,24501,263762,A1,UNFIXED,20.01.00,20.1.0,0,0,no_quote,
+24501-262561-A1-01,24501,262561,A1,UNFIXED,19.07.00,20.1.0,2,0,kept,
+24501-262561-A2-01,24501,262561,A2,UNFIXED,19.07.00,20.1.0,2,0,kept,
+24501-262561-B2-01,24501,262561,B2,UNFIXED,19.07.00,20.1.0,1,0,kept,
+24501-262561-B2-02,24501,262561,B2,UNFIXED,19.07.00,20.1.0,1,0,kept,
+24501-261620-B2-01,24501,261620,B2,UNFIXED,19.07.00,20.1.0,0,0,no_quote,
+24501-261620-B2-02,24501,261620,B2,UNFIXED,19.07.00,20.1.0,2,0,kept,
+24501-260529-A2-01,24501,260529,A2,UNFIXED,19.06.00,20.1.0,2,0,kept,
+24501-260524-A1-01,24501,260524,A1,UNFIXED,19.06.00,20.1.0,0,0,no_quote,
+24501-257625-A2-01,24501,257625,A2,UNFIXED,19.05.00,20.1.0,2,0,kept,
+24501-257560-A2-01,24501,257560,A2,UNFIXED,19.05.00,20.1.0,2,0,kept,
+24501-257470-A2-01,24501,257470,A2,UNFIXED,18.13.00,20.1.0,2,0,kept,
+24501-257469-A2-01,24501,257469,A2,UNFIXED,19.05.00,20.1.0,4,0,kept,
+24501-257468-A2-01,24501,257468,A2,UNFIXED,18.13.00,20.1.0,0,0,no_quote,
+24501-256596-A2-01,24501,256596,A2,UNFIXED,19.05.00,20.1.0,0,0,no_quote,
+24501-256595-A1-01,24501,256595,A1,UNFIXED,19.05.00,20.1.0,1,0,kept,
+24501-256489-A2-01,24501,256489,A2,UNFIXED,19.05.00,20.1.0,0,0,no_quote,
+24501-256489-B2-01,24501,256489,B2,UNFIXED,19.05.00,20.1.0,0,0,no_quote,
+24501-256488-B2-01,24501,256488,B2,UNFIXED,18.13.00,20.1.0,0,0,no_quote,
+24501-255685-A2-01,24501,255685,A2,UNFIXED,19.04.00,20.1.0,0,0,no_quote,
+24501-255349-B2-01,24501,255349,B2,UNFIXED,19.04.00,20.1.0,3,0,kept,
+24501-255260-A1-01,24501,255260,A1,UNFIXED,19.04.00,20.1.0,1,0,kept,
+24501-254132-A2-01,24501,254132,A2,UNFIXED,19.03.00,20.1.0,1,0,kept,
+24501-253708-A2-01,24501,253708,A2,UNFIXED,19.03.00,20.1.0,0,0,no_quote,
+24501-253663-B1-01,24501,253663,B1,UNFIXED,19.03.00,20.1.0,0,0,no_quote,
+24501-252539-B2-01,24501,252539,B2,UNFIXED,19.03.00,20.1.0,0,0,no_quote,
+24501-252266-A2-01,24501,252266,A2,UNFIXED,19.03.00,20.1.0,0,0,no_quote,
+24501-252231-A1-01,24501,252231,A1,UNFIXED,19.03.00,20.1.0,0,0,no_quote,
+24501-252221-A1-01,24501,252221,A1,UNFIXED,19.03.00,20.1.0,0,0,no_quote,
+24501-251195-A1-01,24501,251195,A1,UNFIXED,18.10.00,20.1.0,0,0,no_quote,
+24501-251181-A1-01,24501,251181,A1,UNFIXED,19.02.00,20.1.0,0,0,no_quote,
+24501-251176-A2-01,24501,251176,A2,UNFIXED,19.02.00,20.1.0,0,0,no_quote,
+24501-251150-A1-01,24501,251150,A1,UNFIXED,19.02.00,20.1.0,0,0,no_quote,
+24501-251146-A1-01,24501,251146,A1,UNFIXED,19.02.00,20.1.0,0,0,no_quote,
+24501-251146-A1-02,24501,251146,A1,UNFIXED,19.02.00,20.1.0,0,0,no_quote,
+24501-250800-A1-01,24501,250800,A1,UNFIXED,19.02.00,20.1.0,0,0,no_quote,
+24501-250799-A2-01,24501,250799,A2,UNFIXED,19.02.00,20.1.0,0,0,no_quote,
+24501-250714-B2-01,24501,250714,B2,PARTIALLY_FIXED,19.02.00,20.1.0,0,0,no_quote,
+24501-250511-A2-01,24501,250511,A2,UNFIXED,19.03.00,20.1.0,0,0,no_quote,
+24501-246501-A1-01,24501,246501,A1,UNFIXED,19.01.00,20.1.0,0,0,no_quote,
+24501-245046-A2-01,24501,245046,A2,UNFIXED,19.00.00,20.1.0,0,0,no_quote,
+24501-245038-A2-02,24501,245038,A2,UNFIXED,19.00.00,20.1.0,0,0,no_quote,
+24501-244995-A2-01,24501,244995,A2,UNFIXED,18.08.00,20.1.0,0,0,no_quote,
+24501-244985-A1-02,24501,244985,A1,UNFIXED,19.00.00,20.1.0,0,0,no_quote,
+24501-244619-A1-01,24501,244619,A1,UNFIXED,19.00.00,20.1.0,0,0,no_quote,
+24501-244619-B1-01,24501,244619,B1,UNFIXED,19.00.00,20.1.0,0,0,no_quote,
+24501-244619-B2-01,24501,244619,B2,UNFIXED,19.00.00,20.1.0,0,0,no_quote,
+24501-244360-A2-01,24501,244360,A2,UNFIXED,18.08.00,20.1.0,0,0,no_quote,
+24501-243942-A1-01,24501,243942,A1,UNFIXED,17.15.00,20.1.0,0,0,no_quote,
+24501-243928-B2-01,24501,243928,B2,UNFIXED,18.07.00,20.1.0,0,0,no_quote,
+24501-243713-A1-01,24501,243713,A1,UNFIXED,18.07.00,20.1.0,0,0,no_quote,
+24501-243660-A2-01,24501,243660,A2,UNFIXED,18.07.00,20.1.0,0,0,no_quote,
+24501-243264-A1-01,24501,243264,A1,UNFIXED,18.07.00,20.1.0,0,0,no_quote,
+24501-242706-A1-01,24501,242706,A1,UNFIXED,18.07.00,20.1.0,0,0,no_quote,
+24501-242698-A2-01,24501,242698,A2,UNFIXED,18.07.00,20.1.0,0,0,no_quote,
+24501-242643-A2-01,24501,242643,A2,UNFIXED,18.07.00,20.1.0,0,0,no_quote,
+24501-242624-A2-01,24501,242624,A2,UNFIXED,18.07.00,20.1.0,0,0,no_quote,
+24501-242613-A2-01,24501,242613,A2,UNFIXED,18.07.00,20.1.0,0,0,no_quote,
+24501-241835-A2-01,24501,241835,A2,UNFIXED,18.06.00,20.1.0,0,0,no_quote,
+24501-241834-B1-01,24501,241834,B1,UNFIXED,18.06.00,20.1.0,0,0,no_quote,
+24501-241818-A1-01,24501,241818,A1,UNFIXED,18.06.00,20.1.0,0,0,no_quote,
+24501-241380-B1-01,24501,241380,B1,UNFIXED,18.06.00,20.1.0,0,0,no_quote,
+24501-241250-A1-01,24501,241250,A1,UNFIXED,18.06.00,20.1.0,0,0,no_quote,
+24501-240924-A2-01,24501,240924,A2,UNFIXED,18.06.00,20.1.0,0,0,no_quote,
+24501-239671-A2-01,24501,239671,A2,UNFIXED,18.05.00,20.1.0,0,0,no_quote,
+24501-239662-A2-01,24501,239662,A2,UNFIXED,18.05.00,20.1.0,0,0,no_quote,
+24501-239653-A2-01,24501,239653,A2,UNFIXED,18.05.00,20.1.0,0,0,no_quote,
+24501-239648-A1-01,24501,239648,A1,UNFIXED,18.05.00,20.1.0,0,0,no_quote,
+24501-239353-A1-01,24501,239353,A1,UNFIXED,18.05.00,20.1.0,0,0,no_quote,
+24501-239337-A2-01,24501,239337,A2,UNFIXED,18.05.00,20.1.0,0,0,no_quote,
+24501-239331-A2-01,24501,239331,A2,UNFIXED,18.05.00,20.1.0,0,0,no_quote,
+24501-239328-A2-01,24501,239328,A2,UNFIXED,18.05.00,20.1.0,0,0,no_quote,
+24501-239317-A2-01,24501,239317,A2,UNFIXED,18.05.00,20.1.0,0,0,no_quote,
+24501-239317-A2-02,24501,239317,A2,UNFIXED,18.05.00,20.1.0,0,0,no_quote,
+24501-239283-B2-01,24501,239283,B2,UNFIXED,18.05.00,20.1.0,0,0,no_quote,
+24501-239142-A2-01,24501,239142,A2,UNFIXED,18.05.00,20.1.0,0,0,no_quote,
+24501-238701-B1-01,24501,238701,B1,UNFIXED,18.05.00,20.1.0,0,0,no_quote,
+24501-238627-A2-01,24501,238627,A2,UNFIXED,18.05.00,20.1.0,0,0,no_quote,
+24501-238123-A2-01,24501,238123,A2,UNFIXED,18.05.00,20.1.0,0,0,no_quote,
+24501-238096-A2-01,24501,238096,A2,UNFIXED,18.05.00,20.1.0,0,0,no_quote,
+24501-237925-A1-01,24501,237925,A1,UNFIXED,18.05.00,20.1.0,1,0,kept,
+24501-237921-A2-01,24501,237921,A2,UNFIXED,18.05.00,20.1.0,0,0,no_quote,
+24501-237809-B1-01,24501,237809,B1,UNFIXED,18.05.00,20.1.0,0,0,no_quote,
+24501-237808-A1-01,24501,237808,A1,UNFIXED,18.05.00,20.1.0,0,0,no_quote,
+24501-237801-A2-02,24501,237801,A2,PARTIALLY_FIXED,18.05.00,20.1.0,1,0,kept,
+24501-237799-A2-01,24501,237799,A2,UNFIXED,18.05.00,20.1.0,0,0,no_quote,
+24501-237779-A2-01,24501,237779,A2,UNFIXED,18.05.00,20.1.0,0,0,no_quote,
+24501-237734-A1-01,24501,237734,A1,UNFIXED,18.05.00,20.1.0,0,0,no_quote,
+24501-237734-B1-01,24501,237734,B1,UNFIXED,18.05.00,20.1.0,0,0,no_quote,
+24501-236572-A1-01,24501,236572,A1,UNFIXED,18.04.00,20.1.0,0,0,no_quote,
+24501-236571-A2-01,24501,236571,A2,PARTIALLY_FIXED,18.04.00,20.1.0,0,0,no_quote,
+24501-236538-A2-01,24501,236538,A2,UNFIXED,18.04.00,20.1.0,0,0,no_quote,
+24501-236538-A2-02,24501,236538,A2,UNFIXED,18.04.00,20.1.0,0,0,no_quote,
+24501-236532-A2-01,24501,236532,A2,UNFIXED,16.14.00,20.1.0,0,0,no_quote,
+24501-236483-B2-01,24501,236483,B2,UNFIXED,18.04.00,20.1.0,0,0,no_quote,
+24501-236473-A1-01,24501,236473,A1,UNFIXED,18.04.00,20.1.0,0,0,no_quote,
+24501-236473-A1-02,24501,236473,A1,UNFIXED,18.04.00,20.1.0,0,0,no_quote,
+24501-236374-A1-01,24501,236374,A1,UNFIXED,18.04.00,20.1.0,0,0,no_quote,
+24501-236244-A2-01,24501,236244,A2,UNFIXED,18.04.00,20.1.0,0,0,no_quote,
+24501-236243-A2-01,24501,236243,A2,UNFIXED,18.04.00,20.1.0,0,0,no_quote,
+24501-236239-A1-01,24501,236239,A1,UNFIXED,18.04.00,20.1.0,0,0,no_quote,
+24501-236231-B1-01,24501,236231,B1,UNFIXED,18.04.00,20.1.0,0,0,no_quote,
+24501-236013-A2-01,24501,236013,A2,UNFIXED,18.04.00,20.1.0,0,0,no_quote,
+24501-236001-A2-01,24501,236001,A2,UNFIXED,18.04.00,20.1.0,0,0,no_quote,
+24501-235928-B2-01,24501,235928,B2,UNFIXED,18.04.00,20.1.0,0,0,no_quote,
+24501-235687-A1-01,24501,235687,A1,UNFIXED,18.04.00,20.1.0,0,0,no_quote,
+24501-235617-A1-01,24501,235617,A1,UNFIXED,18.04.00,20.1.0,0,0,no_quote,
+24501-234380-A1-01,24501,234380,A1,UNFIXED,18.03.00,20.1.0,0,0,no_quote,
+24501-234375-A2-01,24501,234375,A2,UNFIXED,18.03.00,20.1.0,0,0,no_quote,
+24501-234375-A2-02,24501,234375,A2,UNFIXED,18.03.00,20.1.0,0,0,no_quote,
+24501-234372-B1-02,24501,234372,B1,UNFIXED,18.03.00,20.1.0,2,0,kept,
+24501-234214-A2-01,24501,234214,A2,UNFIXED,18.03.00,20.1.0,0,0,no_quote,
+24501-234214-A2-02,24501,234214,A2,UNFIXED,18.03.00,20.1.0,0,0,no_quote,
+24501-234077-A2-01,24501,234077,A2,UNFIXED,18.03.00,20.1.0,0,0,no_quote,
+24501-234056-A1-02,24501,234056,A1,PARTIALLY_FIXED,18.03.00,20.1.0,0,0,no_quote,
+24501-233994-A1-01,24501,233994,A1,PARTIALLY_FIXED,18.03.00,20.1.0,3,1,gone,"2) otherwise, the AMF shall include the S-NSSAI(s) in the partially allowed NSSAI to the UE; or"
+24501-233981-A2-01,24501,233981,A2,PARTIALLY_FIXED,18.03.00,20.1.0,3,2,gone,"If the UE provided an unavailability period duration in the last registration procedure or de-registration procedure, the AMF considers the UE unreach"
+24501-233975-A2-01,24501,233975,A2,UNFIXED,18.03.00,20.1.0,9,1,gone,"and the UE is unable to store its 5GMM and 5GSM contexts, the UE shall include the Unavailability period duration IE"
+24501-233975-B1-01,24501,233975,B1,UNFIXED,18.03.00,20.1.0,4,0,kept,
+24501-233971-B2-01,24501,233971,B2,UNFIXED,18.03.00,20.1.0,3,2,gone,The UE shall not attempt to include the S-NSSAI in the requested NSSAI if the current TAI is in the list of TAs for which S-NSSAI is rejected. The mob
+24501-233872-A2-01,24501,233872,A2,UNFIXED,18.03.00,20.1.0,7,0,kept,
+24501-233872-A2-02,24501,233872,A2,UNFIXED,18.03.00,20.1.0,3,0,kept,
+24501-233872-B2-01,24501,233872,B2,UNFIXED,18.03.00,20.1.0,8,0,kept,
+33501-181982-SC-003,33501,181982,A2,UNFIXED,15.01.00,20.3.0,3,0,kept,
+33501-182579-SC-004,33501,182579,A2,UNFIXED,15.02.00,20.3.0,4,1,gone,the 4 LSB of the downlink NAS COUNT value
+33501-182590-G1,33501,182590,A2,UNFIXED,15.02.00,20.3.0,3,0,kept,
+33501-183685-SC-003,33501,183685,A2,PARTIALLY_FIXED,15.03.00,20.3.0,2,1,gone,can be an encoded index to dataToIntegrityProtectAndCipher block
+33501-190556-SC-004,33501,190556,A2,PARTIALLY_FIXED,15.04.00,20.3.0,2,2,gone,the AMF shall activate (if not already in use on the non-3GPP access) the security context that is actived on both accesses.
+33501-201363-SC-008,33501,201363,B2,UNFIXED,16.03.00,20.3.0,0,0,no_quote,
+33501-210750-SC-005,33501,210750,A1,UNFIXED,17.01.00,20.3.0,4,0,kept,
+33501-210750-SC-007,33501,210750,A2,UNFIXED,17.01.00,20.3.0,2,1,gone,The receiving SEPP refers to the NF API data-type placement mapping table to re-construct the original reformatted message by updating corresponding e
+33501-211686-SC-002,33501,211686,A2,UNFIXED,17.02.00,20.3.0,2,0,kept,
+33501-214446-SC-065,33501,214446,A2,UNFIXED,17.04.00,20.3.0,1,0,kept,
+33501-214446-SC-127,33501,214446,A2,UNFIXED,17.04.00,20.3.0,0,0,no_quote,
+33501-220495-SC-003,33501,220495,A2,UNFIXED,17.05.00,20.3.0,0,0,no_quote,
+33501-221267-SC-008,33501,221267,B1,UNFIXED,17.06.00,20.3.0,0,0,no_quote,
+33501-223955-SC-003,33501,223955,A2,UNFIXED,17.08.00,20.3.0,3,0,kept,
+33501-233376-SC-002,33501,233376,A2,UNFIXED,17.10.00,20.3.0,3,1,gone,"The AF authorization is based on clause 13 or clause 12 or local configuration at the NEF. If a token based authorization mechanism is used, a token i"
+33501-233380-SC-002,33501,233380,A2,UNFIXED,18.02.00,20.3.0,3,0,kept,
+33501-233444-SC-016,33501,233444,B1,UNFIXED,18.02.00,20.3.0,0,0,no_quote,
+33501-233444-SC-033,33501,233444,B1,UNFIXED,18.02.00,20.3.0,0,0,no_quote,
+33501-233444-SC-055,33501,233444,A1,PARTIALLY_FIXED,18.02.00,20.3.0,0,0,no_quote,
+33501-234355-SC-055,33501,234355,A2,UNFIXED,18.03.00,20.3.0,0,0,no_quote,
+33501-234821-G1,33501,234821,B2,UNFIXED,17.12.00,20.3.0,7,0,kept,
+33501-234822-G1,33501,234822,B2,UNFIXED,18.04.00,20.3.0,3,0,kept,
+33501-240907-SC-006,33501,240907,A1,UNFIXED,17.13.00,20.3.0,0,0,no_quote,
+33501-242391-SC-001,33501,242391,A2,UNFIXED,17.14.00,20.3.0,3,0,kept,
+33501-242392-SC-001,33501,242392,A2,UNFIXED,18.06.00,20.3.0,4,0,kept,
+33501-242628-SC-001,33501,242628,A2,UNFIXED,17.14.00,20.3.0,0,0,no_quote,
+33501-243433-SC-004,33501,243433,A2,UNFIXED,19.00.00,20.3.0,0,0,no_quote,
+33501-251127-SC-054,33501,251127,A2,PARTIALLY_FIXED,19.02.00,20.3.0,1,0,kept,
+33501-254742-SC-005,33501,254742,A2,UNFIXED,20.00.00,20.3.0,3,0,kept,
