@@ -1,21 +1,32 @@
 """P1: same field defined differently in two places (TS 38.321).
-Usage: python a/p1_check.py <CR tdoc, e.g. 2208966>"""
-import collections, glob, json, re, sys
+Usage: python a/p1_check.py <CR tdoc, e.g. 2208966 | all>"""
+import collections, functools, glob, json, re, sys
 
-D = 'data/26Fall-ProjectI/specs/38321/'
+S = 'data/26Fall-ProjectI/specs/'
+D = S + '38321/'
 BITS = re.compile(r'^- ?([^:\n]{2,80}):[^\n]*?(?:length|size) of the (?:\S+ )?field is (\d+) bits?', re.M)
 TEXT_RANGE = re.compile(r'from (\d+) to (\d+)')
 ROW_RANGE = re.compile(r'^(\d+)\s*[-–]\s*(\d+) \|', re.M)
 
 
-def tag(v): return 'v' + '_'.join(f'{int(x):02d}' for x in v.split('.'))
-def snap(v): return {r['clause_num']: r['text'] for r in map(json.loads, open(f'{D}snapshots/{tag(v)}/clauses.jsonl'))}
-def latest(): return '.'.join(str(int(x)) for x in sorted(glob.glob(D + 'snapshots/*/clauses.jsonl'))[-1].split('/')[-2][1:].split('_'))
+def tag(v): return 'v' + '_'.join(f'{int(x):02d}' for x in v.lstrip('Vv').split('.'))
+def dotted(t): return '.'.join(str(int(x)) for x in t[1:].split('_'))
+def tags(spec): return sorted(p.split('/')[-2] for p in glob.glob(f'{S}{spec}/snapshots/*/clauses.jsonl'))
+def latest(spec='38321'): return dotted(tags(spec)[-1])
 
 
-def cr_versions(cr):
-    for r in map(json.loads, open(D + 'cr_clause_changes.jsonl')):
-        if cr in r['source_doc']: return r['from_version'], r['to_version']
+@functools.cache
+def snap(v, spec='38321'):
+    d = {r['clause_num']: r['text'] for r in map(json.loads, open(f'{S}{spec}/snapshots/{tag(v)}/clauses.jsonl'))}
+    if '1' not in d:  # partial snapshot (24.501 v20 docx holds only clauses 6+): take the rest from the previous version
+        d = {**snap(dotted(max(t for t in tags(spec) if t < tag(v))), spec), **d}
+    return d
+
+
+CHANGES = [json.loads(l) for l in open(D + 'cr_clause_changes.jsonl')]
+MISSING = {'2203553': ('16.7.0', '17.0.0'), '2314028': ('17.6.0', '18.0.0')}  # not in cr_clause_changes; from CRDB_20260925.xlsx
+def cr_rows(cr): return [r for r in CHANGES if cr in (r['source_doc'] or '')]
+def cr_versions(cr): return MISSING.get(cr) or (cr_rows(cr)[0]['from_version'], cr_rows(cr)[0]['to_version'])
 
 
 def conflicts(clauses):
@@ -34,10 +45,19 @@ def conflicts(clauses):
     return out
 
 
-if __name__ == '__main__':
-    a, b = cr_versions(sys.argv[1])
+def report(cr):
+    a, b = cr_versions(cr)
     now = latest()
     before, after, last = (conflicts(snap(v)) for v in (a, b, now))
-    print(f'CR {sys.argv[1]}: {a} -> {b}, latest {now}')
+    touched = {r['clause_num'] for r in cr_rows(cr)}
+    print(f'CR {cr}: {a} -> {b}, latest {now}')
     for k in after.keys() - before.keys():
+        if not any((c + '.').startswith(t + '.') for t in touched for c in re.findall(r'\b\d+(?:\.\w+)+', after[k])): continue
         print(f"  INTRODUCED  {after[k]}  [{'UNFIXED' if k in last else 'FIXED'} in {now}]")
+
+
+if __name__ == '__main__':
+    if sys.argv[1] != 'all': report(sys.argv[1])
+    else:
+        crs = {re.search(r'R2-(\d+)', r['source_doc']).group(1) for r in CHANGES if re.search(r'R2-(\d+)', r.get('source_doc') or '')}
+        for cr in sorted(crs): report(cr)
