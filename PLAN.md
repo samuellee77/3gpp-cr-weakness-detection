@@ -54,6 +54,13 @@ Impact: security fails -> 1; service fails or recovery blocked -> 2; else -> 3
 - The 24.501 v20.0.0/v20.1.0 docx holds only clauses 6+. Clauses 1–5 are taken from v19.8.0. To fix this properly, download part 1 of 24.501 v20.
 - The snapshots have no annex subclauses (33.501 annexes I, X, S, T, Y, ...; 24.501 annex D) and miss letter-suffixed clauses (e.g. 5.5.1.3.6B). Code falls back to the parent clause. About 16 suspects end as UNCERTAIN and need a manual check.
 
+## Update after merging sam + eddy (branch `dev`)
+- `a/` now reads data through `common/data.py` (Sam). `p1_check.py` keeps `snap` / `cr_versions` / `latest` as thin wrappers because `c/p3_check.py` imports them. The 2 missing CRs moved into `common/data.py`.
+- `verify.py` adds the top 15 `retrieve()` passages from other clauses to the prompt (`<related>`). The query is the CR's edits in the cited clauses, or else the suspect's own text. 391 of 470 suspects get related passages.
+- `p1_check.py all` writes its finds into `results_A.jsonl` as `NEW_P1` rows, and `report.md` lists them.
+- The first LLM run (226 suspects, no retrieval) is kept in `results_A_noretrieval.jsonl`, about half FALSE_POSITIVE. Rerun with retrieval before using verdicts.
+- Fix status: use Eddy's `b/fix_track.py` to find the fixing CR. `fix_check.py` stays as a quick filter.
+
 ## What you do next
 1. `export ANTHROPIC_API_KEY=... LLM_MODEL=claude-opus-5-5`, then `python a/run_all.py 5` (smoke test) and `python a/run_all.py` (all 470; resumable, cost about 470 calls of 5–50k tokens).
 2. `python a/report.py`, then open `report.md`.

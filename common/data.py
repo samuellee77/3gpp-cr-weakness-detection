@@ -3,6 +3,7 @@ import collections, functools, glob, json, os, re
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', 'data', '26Fall-ProjectI')
 SPECS = {'38.321': '38321', '24.501': '24501', '33.501': '33501'}
+MISSING = {('38.321', '2203553'): ('16.7.0', '17.0.0'), ('38.321', '2314028'): ('17.6.0', '18.0.0')}  # not in cr_clause_changes; from CRDB_20260925.xlsx
 
 
 def spec_dir(spec): return os.path.join(ROOT, 'specs', SPECS[spec])
@@ -43,6 +44,7 @@ def cr_versions(spec, cr):
     38.321 uses cr_clause_changes.jsonl; the other specs fall back to the suspect list."""
     pairs = collections.Counter((r['from_version'], r['to_version']) for r in _cr_rows(spec) if cr in r['source_doc'])
     if pairs: return pairs.most_common(1)[0][0]
+    if (spec, cr) in MISSING: return MISSING[spec, cr]
     for s in load_suspects(spec):
         if s['cr_id'] == cr and s['base_version'] and s['introduced_version']:
             return dotted(s['base_version']), dotted(s['introduced_version'])

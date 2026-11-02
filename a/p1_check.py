@@ -1,32 +1,27 @@
 """P1: same field defined differently in two places (TS 38.321).
 Usage: python a/p1_check.py <CR tdoc, e.g. 2208966 | all>"""
-import collections, functools, glob, json, re, sys
+import collections, functools, json, os, re, sys
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+from common.data import _cr_rows, cr_clauses, snapshot, versions, vkey
+from common.data import cr_versions as _cr_versions, latest as _latest
 
-S = 'data/26Fall-ProjectI/specs/'
-D = S + '38321/'
 BITS = re.compile(r'^- ?([^:\n]{2,80}):[^\n]*?(?:length|size) of the (?:\S+ )?field is (\d+) bits?', re.M)
 TEXT_RANGE = re.compile(r'from (\d+) to (\d+)')
 ROW_RANGE = re.compile(r'^(\d+)\s*[-–]\s*(\d+) \|', re.M)
+OUT = 'results_A.jsonl'
 
 
-def tag(v): return 'v' + '_'.join(f'{int(x):02d}' for x in v.lstrip('Vv').split('.'))
-def dotted(t): return '.'.join(str(int(x)) for x in t[1:].split('_'))
-def tags(spec): return sorted(p.split('/')[-2] for p in glob.glob(f'{S}{spec}/snapshots/*/clauses.jsonl'))
-def latest(spec='38321'): return dotted(tags(spec)[-1])
+# Thin wrappers over common/data.py (c/p3_check.py imports these names)
+def latest(spec='38.321'): return _latest(spec)
+def cr_versions(cr, spec='38.321'): return _cr_versions(spec, cr)
 
 
 @functools.cache
-def snap(v, spec='38321'):
-    d = {r['clause_num']: r['text'] for r in map(json.loads, open(f'{S}{spec}/snapshots/{tag(v)}/clauses.jsonl'))}
-    if '1' not in d:  # partial snapshot (24.501 v20 docx holds only clauses 6+): take the rest from the previous version
-        d = {**snap(dotted(max(t for t in tags(spec) if t < tag(v))), spec), **d}
+def snap(v, spec='38.321'):
+    """{clause: text}. 24.501 v20.x snapshots hold only clauses 6+, so the rest comes from the previous version."""
+    d = {c: r['text'] for c, r in snapshot(spec, v).items()}
+    if '1' not in d: d = {**snap(max((x for x in versions(spec) if x < v), key=vkey), spec), **d}
     return d
-
-
-CHANGES = [json.loads(l) for l in open(D + 'cr_clause_changes.jsonl')]
-MISSING = {'2203553': ('16.7.0', '17.0.0'), '2314028': ('17.6.0', '18.0.0')}  # not in cr_clause_changes; from CRDB_20260925.xlsx
-def cr_rows(cr): return [r for r in CHANGES if cr in (r['source_doc'] or '')]
-def cr_versions(cr): return MISSING.get(cr) or (cr_rows(cr)[0]['from_version'], cr_rows(cr)[0]['to_version'])
 
 
 def conflicts(clauses):
@@ -46,18 +41,27 @@ def conflicts(clauses):
 
 
 def report(cr):
+    """Print the conflicts a CR introduced; return them as records for results_A.jsonl."""
     a, b = cr_versions(cr)
     now = latest()
     before, after, last = (conflicts(snap(v)) for v in (a, b, now))
-    touched = {r['clause_num'] for r in cr_rows(cr)}
+    touched = cr_clauses('38.321', cr)
     print(f'CR {cr}: {a} -> {b}, latest {now}')
+    out = []
     for k in after.keys() - before.keys():
         if not any((c + '.').startswith(t + '.') for t in touched for c in re.findall(r'\b\d+(?:\.\w+)+', after[k])): continue
-        print(f"  INTRODUCED  {after[k]}  [{'UNFIXED' if k in last else 'FIXED'} in {now}]")
+        fix = 'UNFIXED' if k in last else 'FIXED'
+        print(f"  INTRODUCED  {after[k]}  [{fix} in {now}]")
+        out.append({'candidate_id': f'P1/{cr}/{len(out) + 1}', 'spec': '38.321', 'cr_id': cr, 'title': after[k],
+                    'verdict': 'NEW_P1', 'category': 'A1', 'impact_tier': None, 'reason': 'p1_check: same field or range defined differently',
+                    'evidence': [], 'version': b, 'fix_status': fix, 'reviewer': 'A'})
+    return out
 
 
 if __name__ == '__main__':
     if sys.argv[1] != 'all': report(sys.argv[1])
-    else:
-        crs = {re.search(r'R2-(\d+)', r['source_doc']).group(1) for r in CHANGES if re.search(r'R2-(\d+)', r.get('source_doc') or '')}
-        for cr in sorted(crs): report(cr)
+    else:  # every 38.321 CR; new finds go to results_A.jsonl (replacing earlier P1 rows) for the manual check
+        crs = {m[1] for r in _cr_rows('38.321') if (m := re.search(r'R2-(\d+)', r.get('source_doc') or ''))}
+        found = [x for cr in sorted(crs) for x in report(cr)]
+        old = [l for l in open(OUT) if not l.startswith('{"candidate_id": "P1/')] if os.path.exists(OUT) else []
+        open(OUT, 'w').writelines(old + [json.dumps(x) + '\n' for x in found])

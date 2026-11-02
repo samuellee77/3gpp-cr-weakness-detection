@@ -2,11 +2,12 @@
 Usage: python a/verify.py <id>, e.g. 2208966__c1/W1 or 24501-263762-A1-01"""
 import json, os, re, sys
 from p1_check import cr_versions, latest, snap
+from common.data import SPECS, load_suspects
+from common.retrieve import cr_change, retrieve
 
-SPECS = {'38321': '38.321', '24501': '24.501', '33501': '33.501'}
 def cid(x): return x.get('weakness_id') or f"{x['task_id']}/{x['local_id']}"
-def suspects(): return [(s, x) for s in SPECS for x in json.load(open(f'data/26Fall-ProjectI/{s}_project/unfixed_weaknesses.json'))]
-def version(s, x): return cr_versions(x['cr_id'])[1] if s == '38321' else x['introduced_version'].lstrip('Vv')
+def suspects(): return [(s, x['raw']) for s in SPECS for x in load_suspects(s)]
+def version(s, x): return cr_versions(x['cr_id'], s)[1]
 def clause_nums(x, spec):
     """Cited clauses; a clause the parser did not split out (5.5.1.3.6B, annex I.2.2) falls back to its parent."""
     out = set()
@@ -15,11 +16,11 @@ def clause_nums(x, spec):
         if c in spec and ('.' in c or c.isalpha()): out.add(c)
     return out
 PROMPT = """You review one suspected weakness in 3GPP TS {ts} v{v}, the version right after CR {cr}.
-Many suspects are false alarms: the "missing" behavior is often stated in another clause. Read all clauses below before deciding.
+Many suspects are false alarms: the "missing" behavior is often stated in another clause. Read the cited clauses and the related passages from other clauses before deciding.
 Verdicts: REAL, FALSE_POSITIVE, NOT_INTRODUCED_BY_CR, UNCERTAIN.
 Categories: A1 two explicit statements contradict; A2 missing case or two readings; B1 a step cannot be carried out; B2 runs but breaks another rule.
 Impact tier: 1 security guarantee fails; 2 service fails or recovery blocked; 3 wasted resources, energy or latency.
-Copy every evidence quote word for word from the clauses below.
+Copy every evidence quote word for word from the text below, and name the clause it is in.
 
 <suspect>
 {w}
@@ -27,7 +28,11 @@ Copy every evidence quote word for word from the clauses below.
 
 <clauses version="{v}">
 {clauses}
-</clauses>"""
+</clauses>
+
+<related version="{v}" note="passages from other clauses picked by shared retrieval; why = reason picked">
+{related}
+</related>"""
 SCHEMA = {'type': 'object', 'additionalProperties': False,
           'required': ['verdict', 'category', 'impact_tier', 'reason', 'evidence'],
           'properties': {
@@ -53,8 +58,20 @@ def build(id_):
     s, w = next((s, x) for s, x in suspects() if cid(x) == id_)
     v = version(s, w)
     spec = snap(v, s)
-    clauses = '\n\n'.join(f'[{c}]\n{spec[c]}' for c in sorted(clause_nums(w, spec)))[:200_000]  # ~50k tokens
-    return s, w, v, spec, PROMPT.format(ts=SPECS[s], v=v, cr=w['cr_id'], w=json.dumps(w, indent=1), clauses=clauses)
+    nums = clause_nums(w, spec)
+    clauses = '\n\n'.join(f'[{c}]\n{spec[c]}' for c in sorted(nums))[:200_000]  # ~50k tokens
+    return s, w, v, spec, PROMPT.format(ts=s, v=v, cr=w['cr_id'], w=json.dumps(w, indent=1), clauses=clauses, related=related(s, w, v, nums))
+
+
+def related(s, w, v, nums, k=15):
+    """Top-k passages outside the cited clauses (common/retrieve.py), seeded by the CR's edits in those clauses,
+    else by the suspect's own text (one version step can bundle many CRs, so the whole step is too broad)."""
+    try:
+        ch = cr_change(s, w['cr_id']).only(nums)
+        hits = retrieve(ch if ch.added else f"{w['title']} {w['description']}", s, v, k=k + 30)
+    except (KeyError, FileNotFoundError, ValueError): return ''
+    hits = [h for h in hits if h.passage.clause not in nums][:k]
+    return '\n'.join(f'[{h.passage.clause}] {h.passage.text}  (why: {", ".join(h.reasons)})' for h in hits)
 
 
 def run(id_):
