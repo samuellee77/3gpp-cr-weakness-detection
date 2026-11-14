@@ -166,8 +166,10 @@ def _xrefs(spec, version, texts, terms, per=8):
             if clause:
                 part = [p for p in ops if p.clause == clause or p.clause.startswith(clause + '.')]
                 ranked = sorted(part, key=lambda p: -sum(norm(x) in norm(p.text) for x in local))
-            else:
-                ranked = [p for p, _ in _terms(ops, [], local)]
+            else:  # Scope, References and the Change history annex name every spec, term and CR: they match anything
+                titles = snapshot(other, v)
+                ranked = [p for p, _ in _terms([p for p in ops if p.clause not in ('1', '2')
+                                                and 'change history' not in titles[p.clause]['clause_title'].lower()], [], local)]
             out += [(p, [tag]) for p in ranked[:per]]
     return out
 

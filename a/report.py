@@ -1,9 +1,10 @@
-"""Join LLM verdicts (results_A.jsonl) with the fix check (fix_check.csv) into report.md.
-Usage: python a/report.py"""
-import collections, csv, json, os
+"""Join LLM verdicts (results_A.jsonl, or the majority vote of several runs) with the fix check (fix_check.csv) into report.md.
+Usage: python a/report.py [results file, default results_A.jsonl]"""
+import collections, csv, json, os, sys
 
+RES = sys.argv[1] if len(sys.argv) > 1 else 'results_A.jsonl'
 fix = {r['candidate_id']: r for r in csv.DictReader(open('fix_check.csv'))}
-res = [json.loads(l) for l in open('results_A.jsonl')] if os.path.exists('results_A.jsonl') else []
+res = [json.loads(l) for l in open(RES)] if os.path.exists(RES) else []
 out = [f'# Results\n\n{sum(r["verdict"] != "NEW_P1" for r in res)} of {len(fix)} suspects verified by the LLM.\n']
 
 
@@ -17,6 +18,8 @@ table('Fix check (deterministic, all suspects)', ['spec', 'quote_status'], fix.v
 if res:
     for r in res: r['quote_status'] = fix.get(r['candidate_id'], {}).get('quote_status', 'n/a')
     table('Verdicts', ['spec', 'verdict'], res)
+    if all('agreement' in r for r in res):  # tools/vote.py
+        table('Agreement between runs (split = no majority, counted as UNCERTAIN)', ['spec', 'agreement'], res)
     real = [r for r in res if r['verdict'] == 'REAL']
     table('REAL weaknesses by category and impact tier', ['spec', 'category', 'impact_tier'], real)
     out.append('\n## REAL weaknesses (manual check list, tier 1 first)\n\n| id | cat | tier | fix | quotes in latest | title |\n|---|---|---|---|---|---|')
