@@ -7,6 +7,7 @@ Usage: python tools/fetch_spec.py 38.331 --list            # versions in the arc
 import io, json, os, re, sys, urllib.request, zipfile
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 from common.data import ROOT, dotted, tag, vkey
+from common.xref import CACHE
 
 sys.path.insert(0, os.path.join(ROOT, 'spec_tools'))
 from s02_parse_snapshots import parse_docx  # noqa: E402
@@ -29,10 +30,14 @@ def from_code(c): return '.'.join(str(B36.index(ch)) for ch in c)
 
 
 def archive_versions(spec):
-    """Dotted versions the archive holds for a spec, oldest first (3-character codes only)."""
+    """Dotted versions the archive holds for a spec, oldest first (3-character codes only). Also caches their
+    publication dates in data/cache/archive/<spec>.json, which common/xref.py uses to align versions across specs."""
     html = get(folder(spec), 60).decode('utf-8', 'replace')
-    codes = set(re.findall(rf"{spec.replace('.', '')}-([0-9a-z]{{3}})\.zip", html))
-    return sorted((from_code(c) for c in codes), key=vkey)
+    rows = re.findall(rf"{spec.replace('.', '')}-([0-9a-z]{{3}})\.zip</a>\s*</td>\s*<td[^>]*>\s*(\d{{4}})/(\d\d)/(\d\d)", html)
+    found = {from_code(c): f'{y}-{m}-{d}' for c, y, m, d in rows}
+    os.makedirs(CACHE, exist_ok=True)
+    with open(os.path.join(CACHE, f'{spec}.json'), 'w') as f: json.dump(found, f, indent=0, sort_keys=True)
+    return sorted(found, key=vkey)
 
 
 def fetch(spec, v):

@@ -35,7 +35,7 @@ Copy every evidence quote word for word from the text below, and name the clause
 {clauses}
 </clauses>
 
-<related version="{v}" note="passages from other clauses picked by shared retrieval; why = reason picked">
+<related version="{v}" note="passages from other clauses, and from other specs ([TS xx.xxx clause], at the version matching this one), picked by shared retrieval; why = reason picked">
 {related}
 </related>"""
 SCHEMA = {'type': 'object', 'additionalProperties': False,
@@ -79,18 +79,27 @@ def build(id_):
     spec = snap(v, s)
     nums = clause_nums(w, spec)
     clauses = '\n\n'.join(f'[{c}]\n{spec[c]}' for c in sorted(nums))[:200_000]  # ~50k tokens
-    return s, w, v, spec, PROMPT.format(ts=s, v=v, cr=w['cr_id'], w=json.dumps(w, indent=1), clauses=clauses, related=related(s, w, v, nums))
+    rel, other = related(s, w, v, nums)
+    # quotes may come from another spec's passage: its clause joins the text the quote check searches
+    return s, w, v, {**spec, **other}, PROMPT.format(ts=s, v=v, cr=w['cr_id'], w=json.dumps(w, indent=1), clauses=clauses, related=rel)
+
+
+def label(p, s):
+    """'5.4.4' for the spec under review, 'TS 38.331 5.3.7.3' for a passage of another spec."""
+    return p.clause if p.spec == s else f'TS {p.spec} {p.clause}'
 
 
 def related(s, w, v, nums, k=15):
     """Top-k passages outside the cited clauses (common/retrieve.py), seeded by the CR's edits in those clauses,
-    else by the suspect's own text (one version step can bundle many CRs, so the whole step is too broad)."""
+    else by the suspect's own text (one version step can bundle many CRs, so the whole step is too broad).
+    Returns the prompt text and {label: clause text} for the other specs' clauses it shows."""
     try:
         ch = cr_change(s, w['cr_id']).only(nums)
         hits = retrieve(ch if ch.added else f"{w['title']} {w['description']}", s, v, k=k + 30)
-    except (KeyError, FileNotFoundError, ValueError): return ''
-    hits = [h for h in hits if h.passage.clause not in nums][:k]
-    return '\n'.join(f'[{h.passage.clause}] {h.passage.text}  (why: {", ".join(h.reasons)})' for h in hits)
+    except (KeyError, FileNotFoundError, ValueError): return '', {}
+    hits = [h for h in hits if h.passage.spec != s or h.passage.clause not in nums][:k]
+    other = {label(h.passage, s): snap(h.passage.version, h.passage.spec)[h.passage.clause] for h in hits if h.passage.spec != s}
+    return '\n'.join(f'[{label(h.passage, s)}] {h.passage.text}  (why: {", ".join(h.reasons)})' for h in hits), other
 
 
 def run(id_):
@@ -100,7 +109,8 @@ def run(id_):
     out['llm_verdict'] = out['verdict']  # kept even when the quote check overrides it
     if not check_quotes(out['evidence'], spec): out['verdict'] = 'UNCERTAIN'
     now = snap(latest(s), s)
-    still = all(norm(e['quote']) in norm(now.get(e.get('found_in') or e['clause'], '')) for e in out['evidence'])
+    still = all(norm(e['quote']) in norm(now.get(e.get('found_in') or e['clause'], ''))
+                for e in out['evidence'] if not (e.get('found_in') or '').startswith('TS '))  # fix status: this spec's text only
     return {'candidate_id': id_, 'spec': s, 'cr_id': w['cr_id'], 'title': w['title'], **out, 'version': v,
             'fix_status': w['latest_status'] if still else 'CHECK_FIXED', 'reviewer': 'A'}
 

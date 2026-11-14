@@ -5,6 +5,7 @@ import math, re, sys, unicodedata
 from dataclasses import dataclass, field, replace
 from common.data import cr_clauses, cr_versions, snapshot
 from common.passages import Passage, by_clause, corpus
+from common.xref import aligned, xrefs
 
 STOP = {'The', 'A', 'An', 'All', 'Each', 'This', 'That', 'If', 'When', 'For', 'And', 'Or'}
 IDENT = re.compile(r'\b[a-z][a-z0-9]*(?:-[A-Za-z0-9]+)+\b|\b[a-z]+[A-Z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*\b')  # sr-ProhibitTimer, timeAlignmentTimer
@@ -150,13 +151,35 @@ def _structure(spec, version, seeds, clauses):
     return out
 
 
-def retrieve(query, spec, version, k=20, exclude=()):
-    """Top-k passages of spec@version related to a Change, a Passage or free text.
-    The query's own passages are not returned. Channel rankings are merged by reciprocal rank fusion."""
+def _xrefs(spec, version, texts, terms, per=8):
+    """Passages of other specs the query refers to ('clause 18 of TS 38.213 [6]', 'as specified in TS 38.331 [5]'),
+    read at the version aligned with spec@version (common/xref.py): the cited clause and its subclauses, else the
+    passages sharing the referencing text's identifiers. Specs not fetched yet are skipped."""
+    out = []
+    for t in texts:
+        local = extract_terms([t]) or terms
+        for other, clause in xrefs(t, spec):
+            v, exact = aligned(other, spec, version)
+            if v is None or (not clause and not local): continue
+            tag = f"xref:{other}{' ' + clause if clause else ''}@{v}{'' if exact else '~'}"
+            ops = corpus(other, v)
+            if clause:
+                part = [p for p in ops if p.clause == clause or p.clause.startswith(clause + '.')]
+                ranked = sorted(part, key=lambda p: -sum(norm(x) in norm(p.text) for x in local))
+            else:
+                ranked = [p for p, _ in _terms(ops, [], local)]
+            out += [(p, [tag]) for p in ranked[:per]]
+    return out
+
+
+def retrieve(query, spec, version, k=20, exclude=(), cross_spec=True):
+    """Top-k passages of spec@version related to a Change, a Passage or free text, plus (cross_spec) passages of other
+    specs it refers to. The query's own passages are not returned. Rankings are merged by reciprocal rank fusion."""
     ps = corpus(spec, version)
     seeds, terms, clauses = _seeds(query, version)
     skip = {p.pid for p in seeds} | set(exclude)
     channels = [_terms(ps, seeds, terms), _citations(ps, seeds, clauses, terms), _structure(spec, version, seeds, clauses)]
+    if cross_spec: channels.append(_xrefs(spec, version, [p.text for p in seeds] or [query if isinstance(query, str) else ''], terms))
     hits = {}
     for ranked in channels:
         for rank, (p, why) in enumerate((h for h in ranked if h[0].pid not in skip), 1):
@@ -171,4 +194,5 @@ if __name__ == '__main__':
     print(f'CR {ch.cr}: {ch.before} -> {ch.after}, clauses {ch.clauses}, {len(ch.added)} added / {len(ch.removed)} removed')
     print('terms:', ', '.join(ch.terms[:15]))
     for h in retrieve(ch, '38.321', ch.after, int(sys.argv[2]) if len(sys.argv) > 2 else 10):
-        print(f'{h.score:.4f} {h.passage.clause:<10} {",".join(h.reasons)[:60]:<60} {h.passage.text[:90]}')
+        where = h.passage.clause if h.passage.spec == '38.321' else f'{h.passage.spec} {h.passage.clause}'
+        print(f'{h.score:.4f} {where:<16} {",".join(h.reasons)[:60]:<60} {h.passage.text[:90]}')
