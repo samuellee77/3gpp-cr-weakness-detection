@@ -53,6 +53,7 @@ def fetch(spec, v):
     src = os.path.join(out_dir, 'source.docx')
     with open(src, 'wb') as f: f.write(z.read(max(docx, key=lambda n: z.getinfo(n).file_size)))
     clauses = parse_docx(src, PARSING)
+    os.remove(src)  # ~5-10 MB a version and only needed to parse; the archive keeps it
     with open(out, 'w', encoding='utf-8') as f: f.writelines(json.dumps(c, ensure_ascii=False) + '\n' for c in clauses)
     return len(clauses)
 
