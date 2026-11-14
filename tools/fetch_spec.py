@@ -63,5 +63,6 @@ if __name__ == '__main__':
     if wanted == ['--list']: print(' '.join(have)); sys.exit()
     for v in (have[-1] if w == 'latest' else dotted(w) for w in wanted):
         if v not in have: print(f'{spec} {v}: not in the archive'); continue
-        n = fetch(spec, v)
-        print(f'{spec} {v}: ' + ('already there' if n is None else f'{n} clauses'))
+        try: n = fetch(spec, v)
+        except Exception as e: print(f'{spec} {v}: FAILED {e}', flush=True); continue
+        print(f'{spec} {v}: ' + ('already there' if n is None else f'{n} clauses'), flush=True)
