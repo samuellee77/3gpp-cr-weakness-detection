@@ -1,6 +1,6 @@
 data
 __pycache__/
-results_A*.jsonl
+results_*.jsonl
 .DS_Store
 .venv/
 .env

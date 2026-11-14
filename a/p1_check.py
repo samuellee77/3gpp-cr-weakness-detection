@@ -24,9 +24,32 @@ def snap(v, spec='38.321'):
     return d
 
 
+# NAS (24.501): a message table row '<IEI> | <IE name> | <type>' + '<IE clause> | M/O/C | <format> | <length>', and the
+# IE's own clause: 'is a type 4 information element with a minimum length of 3 octets and a maximum length of 15 octets'
+IE_ROW = re.compile(r'^(?:[0-9A-F]{1,2}-?|C-)?\s*\|\s*([^|\n]+?)\s*\|\s*[^|\n]*\n(\d+(?:\.\d+)+)\s*\|\s*[MOC]\s*\|'
+                    r'\s*(TLV-E|LV-E|TLV|LV|TV|V|T)\s*\|\s*(\d+)(?:-(\d+|n))?\s*$', re.M)
+IE_DEF = re.compile(r'is a type [46] information element with (?:a )?minimum length of (\d+) octets? and a maximum length of (\d+|n) octets?')
+
+
+def ie_lengths(clauses):
+    """{key: detail} where a message table gives an IE a length its own definition does not allow.
+    LV / LV-E rows carry no IEI, so they are one octet shorter; 'n' (no fixed maximum) matches anything."""
+    defs, out = {}, {}
+    for c, t in clauses.items():
+        if m := IE_DEF.search(t.replace('\xa0', ' ')): defs[c] = (int(m[1]), m[2])
+    for c, t in clauses.items():
+        for name, ref, fmt, lo, hi in IE_ROW.findall(t):
+            if ref not in defs: continue
+            adj, (dlo, dhi) = (1 if fmt in ('LV', 'LV-E') else 0), defs[ref]
+            hi_ok = 'n' in (hi, dhi) or int(hi or lo) == int(dhi) - adj
+            if int(lo) != dlo - adj or not hi_ok:
+                out[('ielen', c, ref, name)] = f'"{name}": {fmt} {lo}-{hi or lo} octets in {c}, but {ref} defines {dlo}-{dhi}'
+    return out
+
+
 def conflicts(clauses):
-    """{key: detail} for bit-length mismatches across clauses and text-vs-table range mismatches."""
-    out, bits = {}, collections.defaultdict(set)
+    """{key: detail} for bit-length mismatches across clauses, text-vs-table range mismatches and NAS IE lengths."""
+    out, bits = ie_lengths(clauses), collections.defaultdict(set)
     for c, t in clauses.items():
         for name, n in BITS.findall(t): bits[name.strip()].add((int(n), c))
         rows = {(int(a), int(b)) for a, b in ROW_RANGE.findall(t)}

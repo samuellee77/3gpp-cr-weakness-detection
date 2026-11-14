@@ -1,7 +1,9 @@
-"""P3: paired cancellation rules that list different MAC CEs (TS 38.321).
-A rule like "All pending SR(s) ... triggered according to the BSR procedure (clause 5.4.5) shall be
-cancelled when ... this PDU includes a Long or Short BSR MAC CE" depends on the cited clause's own
-cancellation rule; a CR that adds a MAC CE to one list but not the other leaves a state uncancelled.
+"""P3: state that is started or triggered but not released.
+1. Paired cancellation rules (TS 38.321): a rule like "All pending SR(s) ... triggered according to the BSR procedure
+   (clause 5.4.5) shall be cancelled when ... this PDU includes a Long or Short BSR MAC CE" depends on the cited clause's
+   own cancellation rule; a CR that adds a MAC CE to one list but not the other leaves a state uncancelled.
+2. Timer lifecycles (any spec, e.g. TS 24.501 T3xxx): a timer some clause starts, but that no clause stops, or whose
+   expiry nothing handles. A timer with a row in a timers table (start / normal stop / on expiry columns) is covered.
 Usage: python c/p3_check.py <CR tdoc, e.g. 2204250>"""
 import os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'a'))  # shared helpers live in a/ for now
@@ -33,9 +35,33 @@ def rules(clauses):
     return out
 
 
+T = r'T\d{3,4}'
+STARTS = re.compile(rf'\b(?:re)?starts?\s+(?:the\s+)?(?:timers?\s+)?({T})\b', re.I)
+STOPS = re.compile(rf'\bstop(?:s|ped)?\s+(?:the\s+)?(?:timers?\s+)?((?:{T}(?:,\s*|\s+and\s+|\s+or\s+)?)+)|\b({T})\b[^.\n]{{0,40}}\bstopped\b', re.I)
+EXPIRES = re.compile(rf'\bexpir(?:y|ation|es|ed)\b[^.\n]{{0,40}}?\b({T})\b|\b({T})\b[^.\n]{{0,20}}\bexpir', re.I)
+TABLE_ROW = re.compile(rf'^({T})\s*\|', re.M)
+
+
+def timers(clauses):
+    """{key: detail} for timers started somewhere but never stopped, or with no expiry handling, in this version."""
+    started, stopped, expired = {}, set(), set()
+    for c, t in clauses.items():
+        for x in STARTS.findall(t): started.setdefault(x, set()).add(c)
+        for lst, one in STOPS.findall(t): stopped |= set(re.findall(T, lst)) | ({one} - {''})
+        for a, b in EXPIRES.findall(t): expired |= {a, b} - {''}
+        stopped |= set(TABLE_ROW.findall(t)); expired |= set(TABLE_ROW.findall(t))
+    out = {}
+    for x, where in started.items():
+        cl = ', '.join(sorted(where)[:4]) + (' ...' if len(where) > 4 else '')
+        if x not in stopped: out[('timer-no-stop', x)] = f'timer {x} is started in {cl} but no clause stops it'
+        if x not in expired: out[('timer-no-expiry', x)] = f'timer {x} is started in {cl} but no clause says what happens on its expiry'
+    return out
+
+
 def conflicts(clauses):
-    """{key: detail} for dependent cancellation rules whose MAC CE list differs from the cited clause's rule."""
-    rs, out = rules(clauses), {}
+    """{key: detail} for dependent cancellation rules whose MAC CE list differs from the cited clause's rule,
+    and for timers with an incomplete lifecycle."""
+    rs, out = rules(clauses), timers(clauses)
     for c, cited, ces in rs:
         own = [x for d, k, x in rs if d == cited and k is None and x & ces]
         if not own: continue
