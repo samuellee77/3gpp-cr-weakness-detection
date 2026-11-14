@@ -1,6 +1,6 @@
 """Ask an LLM "is this really a bug?", then check every quote exists in the spec.
 Usage: python a/verify.py <id>, e.g. 2208966__c1/W1 or 24501-263762-A1-01"""
-import json, re, sys
+import collections, functools, json, os, re, sys
 from p1_check import cr_versions, latest, snap
 from common.data import SPECS, load_suspects
 from common.llm import ask
@@ -37,7 +37,27 @@ Copy every evidence quote word for word from the text below, and name the clause
 
 <related version="{v}" note="passages from other clauses, and from other specs ([TS xx.xxx clause], at the version matching this one), picked by shared retrieval; why = reason picked">
 {related}
-</related>"""
+</related>
+
+<checker_findings note="what the deterministic checkers flagged for this CR: P1 = same field, range or IE length defined differently; P2 = overlapping or missing branch conditions; P3 = state or timer not released. Leads to check against the text, not proof; they may concern a different issue than the suspect">
+{checks}
+</checker_findings>"""
+CHECKS = 'results_checks.jsonl'  # written by tools/run_checks.py
+
+
+@functools.cache
+def checker_finds():
+    """{(spec, cr_id): [P1/P2/P3 records]}; empty if tools/run_checks.py has not been run."""
+    out = collections.defaultdict(list)
+    if os.path.exists(CHECKS):
+        for r in map(json.loads, open(CHECKS)): out[(r['spec'], r['cr_id'])].append(r)
+    return out
+
+
+def checks_text(s, cr):
+    rows = checker_finds().get((s, cr), [])
+    return '\n'.join(f"[{r['checker']}] {r['finding']} (clauses {', '.join(r['clauses'])}; {r['fix_status']} in the latest version)"
+                     for r in rows) or 'none'
 SCHEMA = {'type': 'object', 'additionalProperties': False,
           'required': ['verdict', 'category', 'impact_tier', 'reason', 'evidence'],
           'properties': {
@@ -81,7 +101,8 @@ def build(id_):
     clauses = '\n\n'.join(f'[{c}]\n{spec[c]}' for c in sorted(nums))[:200_000]  # ~50k tokens
     rel, other = related(s, w, v, nums)
     # quotes may come from another spec's passage: its clause joins the text the quote check searches
-    return s, w, v, {**spec, **other}, PROMPT.format(ts=s, v=v, cr=w['cr_id'], w=json.dumps(w, indent=1), clauses=clauses, related=rel)
+    return s, w, v, {**spec, **other}, PROMPT.format(ts=s, v=v, cr=w['cr_id'], w=json.dumps(w, indent=1), clauses=clauses,
+                                                     related=rel, checks=checks_text(s, w['cr_id']))
 
 
 def label(p, s):
@@ -112,7 +133,9 @@ def run(id_):
     still = all(norm(e['quote']) in norm(now.get(e.get('found_in') or e['clause'], ''))
                 for e in out['evidence'] if not (e.get('found_in') or '').startswith('TS '))  # fix status: this spec's text only
     return {'candidate_id': id_, 'spec': s, 'cr_id': w['cr_id'], 'title': w['title'], **out, 'version': v,
-            'fix_status': w['latest_status'] if still else 'CHECK_FIXED', 'reviewer': 'A'}
+            'fix_status': w['latest_status'] if still else 'CHECK_FIXED', 'reviewer': 'A',
+            'checker_finds': len(checker_finds().get((s, w['cr_id']), [])),
+            'xref_clauses': sorted(k for k in spec if k.startswith('TS '))}
 
 
 if __name__ == '__main__':
