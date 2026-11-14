@@ -1,3 +1,4 @@
 anthropic
 python-docx
 python-dotenv
+pyyaml

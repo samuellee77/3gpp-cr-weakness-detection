@@ -3,10 +3,11 @@ import collections, functools, glob, json, os, re
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', 'data', '26Fall-ProjectI')
 SPECS = {'38.321': '38321', '24.501': '24501', '33.501': '33501'}
-MISSING = {('38.321', '2203553'): ('16.7.0', '17.0.0'), ('38.321', '2314028'): ('17.6.0', '18.0.0')}  # not in cr_clause_changes; from CRDB_20260925.xlsx
+MISSING = {('38.321', '2203553'): ('16.7.0', '17.0.0'), ('38.321', '2314028'): ('17.6.0', '18.0.0'),  # not in cr_clause_changes; from CRDB_20260925.xlsx
+           ('38.331', '2406043'): ('18.1.0', '18.2.0'), ('38.331', '2405979'): ('18.1.0', '18.2.0')}  # 38.331 example CRs (UAV CR4693, eRedCap CR4729)
 
 
-def spec_dir(spec): return os.path.join(ROOT, 'specs', SPECS[spec])
+def spec_dir(spec): return os.path.join(ROOT, 'specs', spec.replace('.', ''))  # also specs fetched by tools/fetch_spec.py
 def vkey(v): return tuple(int(x) for x in dotted(v).split('.'))
 def tag(v): return 'v' + '_'.join(f'{x:02d}' for x in vkey(v))
 
