@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from common.data import dotted, load_suspects, snapshot, versions, vkey
 from common.passages import by_clause
 from common.retrieve import norm
+from common.llm import ask
 from crdb import crs, into
 
 CLAUSE = re.compile(r'\b(?:\d+|[A-Z])(?:\.\d+[a-z]?)+\b')
@@ -136,17 +137,11 @@ def edits_text(t):
 
 
 def ask_llm(s, t):
-    """Turn a CHECK into FIXED / PARTIAL / UNFIXED. Same client setup as a/verify.py."""
-    import anthropic
+    """Turn a CHECK into FIXED / PARTIAL / UNFIXED. Same LLM call as a/verify.py (common/llm.py)."""
     prompt = PROMPT.format(spec=s['spec'], cr=s['cr_id'], v=dotted(s['introduced_version']),
                            w=json.dumps({k: s['raw'].get(k) for k in ('title', 'description', 'clause_at_cr')}, indent=1),
                            edits=edits_text(t))
-    r = anthropic.Anthropic().beta.messages.create(
-        model=os.environ['LLM_MODEL'], max_tokens=16000,
-        betas=['server-side-fallback-2026-07-01'], fallbacks='default',
-        output_config={'effort': 'high', 'format': {'type': 'json_schema', 'schema': SCHEMA}},
-        messages=[{'role': 'user', 'content': prompt}])
-    out = json.loads(next(b.text for b in r.content if b.type == 'text'))
+    out = ask(prompt, SCHEMA)
     added = norm(edits_text(t))
     for e in out['evidence']: e['found'] = norm(e['quote']) in added
     if not all(e['found'] for e in out['evidence']): out['fix_status'] = 'UNCERTAIN'

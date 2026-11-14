@@ -8,6 +8,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 sys.path.insert(0, os.path.dirname(__file__))
 from common.data import cr_versions, snapshot
 from common.retrieve import cr_change, norm, retrieve
+from common.llm import ask
 from fix_track import clauses_of, suspect
 from p2_check import changed_groups, rules
 
@@ -87,16 +88,10 @@ def check_quotes(evidence, snap):
 
 def run(sid):
     """P2 judgement for one suspect, or None if P2 does not apply (no edited branch group)."""
-    import anthropic
     s = suspect(sid)
     prompt, snap = build(s)
     if prompt is None: return None
-    r = anthropic.Anthropic().beta.messages.create(
-        model=os.environ['LLM_MODEL'], max_tokens=16000,
-        betas=['server-side-fallback-2026-07-01'], fallbacks='default',
-        output_config={'effort': 'high', 'format': {'type': 'json_schema', 'schema': SCHEMA}},
-        messages=[{'role': 'user', 'content': prompt}])
-    out = json.loads(next(b.text for b in r.content if b.type == 'text'))
+    out = ask(prompt, SCHEMA)
     if not check_quotes(out['evidence'], snap): out['verdict'] = 'UNCERTAIN'
     return out
 

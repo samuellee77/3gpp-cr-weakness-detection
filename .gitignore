@@ -2,3 +2,5 @@ data
 __pycache__/
 results_A*.jsonl
 .DS_Store
+.venv/
+.env
