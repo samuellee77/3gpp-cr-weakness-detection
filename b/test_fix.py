@@ -4,6 +4,7 @@ Must hold: the version step the fixing CR went into is among the later changes f
 Skipped: fixing CRs the CRDB never records as implemented, and clauses no snapshot holds.
 Usage: python b/test_fix.py"""
 import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 sys.path.insert(0, os.path.dirname(__file__))
 from common.data import load_suspects
 from crdb import find, implemented

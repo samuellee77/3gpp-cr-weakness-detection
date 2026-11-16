@@ -7,7 +7,7 @@ Usage: python b/fix_track.py <suspect id, e.g. 24501-250714-B2-01> [--llm]"""
 import collections, functools, json, math, os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 sys.path.insert(0, os.path.dirname(__file__))
-from common.data import dotted, load_suspects, snapshot, versions, vkey
+from common.data import cr_versions, dotted, load_suspects, snapshot, versions, vkey
 from common.passages import by_clause
 from common.retrieve import norm
 from common.llm import ask
@@ -25,6 +25,11 @@ def suspect(sid):
         for s in load_suspects(spec):
             if s['id'] == sid: return s
     raise KeyError(sid)
+
+
+def introduced(s):
+    """Version the suspect's CR went into. The 38.321 suspect list has no introduced_version field."""
+    return dotted(s['introduced_version'] or cr_versions(s['spec'], s['cr_id'])[1])
 
 
 def clauses_of(s):
@@ -86,7 +91,7 @@ def rank_crs(spec, v, s, changed_text):
 
 def track(s, top=5):
     """{clause: {'latest', 'changes': [{'step', 'removed', 'added', 'crs'}]}} plus a mechanical fix_status."""
-    spec, since = s['spec'], dotted(s['introduced_version'])
+    spec, since = s['spec'], introduced(s)
     out = {}
     for c in clauses_of(s):
         changes = []
@@ -138,7 +143,7 @@ def edits_text(t):
 
 def ask_llm(s, t):
     """Turn a CHECK into FIXED / PARTIAL / UNFIXED. Same LLM call as a/verify.py (common/llm.py)."""
-    prompt = PROMPT.format(spec=s['spec'], cr=s['cr_id'], v=dotted(s['introduced_version']),
+    prompt = PROMPT.format(spec=s['spec'], cr=s["cr_id"], v=introduced(s),
                            w=json.dumps({k: s['raw'].get(k) for k in ('title', 'description', 'clause_at_cr')}, indent=1),
                            edits=edits_text(t))
     out = ask(prompt, SCHEMA)

@@ -5,11 +5,14 @@ Two branch styles are parsed into one tree:
   24.501 / 33.501:  'a) If ...', '1) if ...', 'i) if ...'  (letter > digit > roman)
 Mechanical rules (flagged before/after/latest like p1 and p3):
   else-after-ifs  ('N>' style only) an 'else if' / 'else' follows two or more plain 'if' siblings whose last two
-                  test nearly the same thing (e.g. 'not configured with two TAGs' / 'configured with two TAGs'), so
-                  they read as one chain, yet the else only excludes the last one and the earlier 'if' can fire
-                  together with it (CR2098, TS 38.321 5.2). Independent 'if's before an else are normal 3GPP style,
-                  and in 'a) 1) i)' lists 'otherwise' means 'none of the above', so neither is flagged.
-  same-condition  two sibling branches test the same complete condition
+                  are complements (one says 'not X', the other 'X': 'not configured with two TAGs' / 'configured
+                  with two TAGs'), so they read as one if/else, yet the else only excludes the last one and the
+                  earlier 'if' can fire together with it (CR2098, TS 38.321 5.2). Independent 'if's before an else
+                  are normal 3GPP style, and in 'a) 1) i)' lists 'otherwise' means 'none of the above', so neither
+                  is flagged.
+  same-condition  two branches of one 'if / else if' chain test the same complete condition
+Lines joined by '; or' / '; and' are one compound condition, not separate branches, and a prose paragraph ends
+an 'N>' list. (On the 38.321 candidate CRs these cut the flags from 36 to 3, all real; see b/p2_review_old_rule.csv.)
 Usage: python b/p2_check.py <spec> <CR tdoc>       e.g. 38.321 2506229
        python b/p2_check.py <suspect id>             branch groups the suspect's CR changed in its clauses"""
 import os, re, sys
@@ -27,6 +30,7 @@ ROMAN = {'i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii
 KIND = re.compile(r'^(else if|elseif|otherwise,? if|else|otherwise|if|when|unless)\b[,:]?\s*', re.I)
 COND_END = re.compile(r'[,:;]\s*(?:the (?:UE|MAC entity|network|AMF|SMF)\b|then\b|it\b).*$|:\s*$')
 OPEN_END = re.compile(r'\b(?:and|or)\s*:?$')      # 'if X and:' continues in its children
+JOINED = re.compile(r'[;,]?\s*\b(?:and|or)\s*[:;]?\s*$', re.I)  # 'if X; or' joins the next sibling line
 TOKEN = re.compile(r'[a-z0-9-]+')
 CHAIN = 0.6                                       # CR2098's two TAG branches score 0.70
 
@@ -35,6 +39,16 @@ def similarity(a, b):
     """Token Jaccard of two conditions."""
     x, y = set(TOKEN.findall(a)), set(TOKEN.findall(b))
     return len(x & y) / len(x | y) if x | y else 0
+
+
+NOT = re.compile(r'\bnot ((?:[a-z0-9-]+ ){0,2}[a-z0-9-]+)')
+
+
+def complementary(a, b):
+    """One condition negates a phrase the other states: 'not configured with two TAGs' / 'configured with
+    two TAGs', 'SDT procedure is not on-going' / 'SDT procedure is on-going'. Such a pair reads as if/else,
+    so an else after it looks like it excludes both."""
+    return any(w in y and f'not {w}' not in y for x, y in ((a, b), (b, a)) for w in NOT.findall(x))
 
 
 @dataclass
@@ -84,6 +98,8 @@ def parse(clause, text):
             body, first = m[2], m[1] in ('a', '1', 'i')
         else:
             prose = True
+            # A prose paragraph ('For Regular BSR, the MAC entity shall:') ends an 'N>' list; NOTEs do not.
+            if stack and ARROW.match(stack[-1].text) and not line.startswith('NOTE'): stack = []
             continue
         k, cond = _kind(body)
         while stack and stack[-1].depth >= depth: stack.pop()
@@ -110,24 +126,37 @@ def groups(branches):
 def _short(s, n=90): return s if len(s) <= n else s[:n] + '...'
 
 
+def units(sib):
+    """Sibling branches with 'if X; or' / 'if Y; and' continuations folded into the first line of the
+    compound condition: [(head branch, [all its lines])]. 'if A; or / if B: ... / else:' is one if, not two."""
+    out = []
+    for b in sib:
+        if out and JOINED.search(out[-1][1][-1].text): out[-1][1].append(b)
+        else: out.append((b, [b]))
+    return out
+
+
 def rules(clause, text):
     """{key: detail} of mechanical P2 flags in one clause. Keys use branch text, not line numbers,
     so the same flag matches across versions."""
     out = {}
     for sib in groups(parse(clause, text)):
-        run = []                                     # plain 'if' siblings since the last else / non-if
-        for b in sib:
+        run = []                                     # plain 'if' units since the last else / else-if / non-if
+        for b, _ in units(sib):
             if not ARROW.match(b.text): run = []
             elif b.kind == 'if': run.append(b)
             elif b.kind in ('elif', 'else'):
-                if len(run) >= 2 and (s := similarity(run[-2].cond, run[-1].cond)) >= CHAIN:
+                if len(run) >= 2 and (s := similarity(run[-2].cond, run[-1].cond)) >= CHAIN \
+                        and complementary(run[-2].cond, run[-1].cond):
                     out[('else-after-ifs', clause, norm(b.text)[:120])] = (
                         f'{clause}: "{_short(b.text)}" only excludes "{_short(run[-1].text, 60)}", '
                         f'not the near-identical "{_short(run[-2].text, 60)}" (similarity {s:.2f}), which can also fire')
-                run = [] if b.kind == 'else' else run[-1:]
+                run = []                             # an 'if' after an else-if starts a new chain
             else: run = []
         seen = {}
-        for b in sib:
+        for b, parts in units(sib):
+            if b.kind != 'elif': seen = {}           # compare only within one 'if / else if ...' chain
+            if len(parts) > 1: continue              # one piece of a compound condition, not a full condition
             if b.kind in ('if', 'elif') and len(b.cond) > 15 and not OPEN_END.search(b.cond):
                 if b.cond in seen:
                     out[('same-condition', clause, b.cond[:120])] = f'{clause}: two sibling branches test "{_short(b.cond)}"'
