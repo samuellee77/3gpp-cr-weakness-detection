@@ -461,8 +461,8 @@
 | spec | checker | fix_status | n |
 |---|---|---|---|
 | 38.321 | P1 | UNFIXED | 5 |
-| 38.321 | P2 | FIXED | 28 |
-| 38.321 | P2 | UNFIXED | 40 |
+| 38.321 | P2 | FIXED | 2 |
+| 38.321 | P2 | UNFIXED | 1 |
 | 38.321 | P3 | UNFIXED | 2 |
 
 ## P1 and P3 finds: check by hand
@@ -479,4 +479,4 @@ LLM verdicts are for the suspects of the same CR (none = the find is not in the 
 | P1 | 38.321 2208966 | UNFIXED | "Cell info IDij": 14 bits in 6.1.3.62, 15 bits in 6.1.3.61 | REAL 2 |
 | P1 | 38.321 2314030 | UNFIXED | 6.2.4: text says 21-36, table says 23-38 | REAL 9 |
 
-P2: 68 finds in 35 CRs (full list in results_checks.jsonl).
+P2: 3 finds in 2 CRs (full list in results_checks.jsonl).
