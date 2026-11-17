@@ -8,7 +8,8 @@ from common.passages import Passage, by_clause, corpus
 from common.xref import aligned, xrefs
 
 STOP = {'The', 'A', 'An', 'All', 'Each', 'This', 'That', 'If', 'When', 'For', 'And', 'Or'}
-IDENT = re.compile(r'\b[a-z][a-z0-9]*(?:-[A-Za-z0-9]+)+\b|\b[a-z]+[A-Z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*\b')  # sr-ProhibitTimer, timeAlignmentTimer
+IDENT = re.compile(r'\b[a-z][a-z0-9]*(?:-[A-Za-z0-9]+)+\b|\b[a-z]+[A-Z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*\b'  # sr-ProhibitTimer, timeAlignmentTimer
+                   r'|\b[A-Z][a-z]+(?:[A-Z][a-z0-9]+){2,}\b')                                    # VarMeasReportList (38.331 UE variables, IEs)
 MAC_CE = re.compile(r'\b((?:[A-Z][\w-]*\s+){0,3}[A-Z][\w-]*)\s+MAC CE\b')                              # Extended Short BSR MAC CE
 FIELD_NAME = re.compile(r'^-\s?([A-Z][^:\n]{1,60}):\s')                                                 # - Cell info IDij: ...
 MESSAGE = re.compile(r'\b[A-Z]{4,}(?: [A-Z]{4,})+\b')                                                   # DEREGISTRATION REQUEST, not 'MAC PDU'

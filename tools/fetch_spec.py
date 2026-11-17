@@ -1,16 +1,38 @@
 """Download spec versions from the 3GPP archive and parse them into our snapshot format.
 Archive: https://www.3gpp.org/ftp/Specs/archive/<series>_series/<spec>/<spec>-<code>.zip, where the code is the version
 in base 36 (18.2.0 -> 'i20', 15.10.0 -> 'fa0'). Parsing reuses the Drive's spec_tools (s02_parse_snapshots.parse_docx),
-so the output matches data/.../specs/<spec>/snapshots/vXX_XX_XX/clauses.jsonl exactly.
+so the output matches data/.../specs/<spec>/snapshots/vXX_XX_XX/clauses.jsonl, plus the unnumbered message / IE
+headings of 38.331 (see _heading).
 Usage: python tools/fetch_spec.py 38.331 --list            # versions in the archive
-       python tools/fetch_spec.py 38.331 18.1.0 18.2.0 latest"""
+       python tools/fetch_spec.py 38.331 18.1.0 18.2.0 latest
+       python tools/fetch_spec.py 38.331 --refetch 18.2.0   # parse again versions already on disk"""
 import io, json, os, re, sys, urllib.request, zipfile
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 from common.data import ROOT, dotted, tag, vkey
 from common.xref import CACHE
 
 sys.path.insert(0, os.path.join(ROOT, 'spec_tools'))
-from s02_parse_snapshots import parse_docx  # noqa: E402
+import s02_parse_snapshots  # noqa: E402
+
+_numbered, _last = s02_parse_snapshots.parse_heading_text, ['']
+
+
+def _heading(text):
+    """parse_heading_text, plus the unnumbered '–<tab>SIB1' headings 38.331 uses for every message and IE in clause 6.
+    spec_tools drops the text under such a heading (ASN.1 and field descriptions); here it becomes clause
+    '<last numbered clause>.<name>', e.g. '6.3.1.SIB1', so parent_of() still finds 6.3.1."""
+    parsed = _numbered(text)
+    if parsed: _last[0] = parsed[0]; return parsed
+    m = re.match(r'^[–-]\s*([A-Za-z][\w-]*)', text.strip())
+    return (f'{_last[0]}.{m[1]}', m[1]) if m and _last[0] else None
+
+
+s02_parse_snapshots.parse_heading_text = _heading
+
+
+def parse_docx(path, cfg):
+    _last[0] = ''
+    return s02_parse_snapshots.parse_docx(path, cfg)
 
 ARCHIVE = 'https://www.3gpp.org/ftp/Specs/archive'
 B36 = '0123456789abcdefghijklmnopqrstuvwxyz'
@@ -60,7 +82,15 @@ def fetch(spec, v):
 
 if __name__ == '__main__':
     spec, *wanted = sys.argv[1:]
+    refetch = '--refetch' in wanted
+    wanted = [w for w in wanted if w != '--refetch']
     have = archive_versions(spec)
+    if refetch:
+        from common.data import versions
+        wanted = wanted or versions(spec)
+        for v in wanted:
+            out = os.path.join(ROOT, 'specs', spec.replace('.', ''), 'snapshots', tag(dotted(v)), 'clauses.jsonl')
+            if os.path.exists(out): os.remove(out)
     if wanted == ['--list']: print(' '.join(have)); sys.exit()
     for v in (have[-1] if w == 'latest' else dotted(w) for w in wanted):
         if v not in have: print(f'{spec} {v}: not in the archive'); continue
