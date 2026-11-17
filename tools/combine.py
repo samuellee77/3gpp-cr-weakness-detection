@@ -1,0 +1,54 @@
+"""One results file for the whole project: every suspect (LLM verdict, majority vote) with its fix status, plus every
+checker find (P1 / P2 / P3) as a row of its own.
+Inputs:  results_final.jsonl   tools/vote.py, the majority verdict over the LLM runs (a/verify.py)
+         fix_status.csv        b/fix_status.py (Eddy): fix status, basis and fixing CR per candidate_id
+         results_checks.jsonl  tools/run_checks.py: deterministic checker finds, tied to the CR that introduced them
+Outputs: results_combined.jsonl   all fields, read by a/report.py
+         results_combined.csv     one line per row plus empty manual_* columns: the W8 manual check sheet
+Usage:   python tools/combine.py [results_final.jsonl]"""
+import collections, csv, json, os, sys
+
+RES = sys.argv[1] if len(sys.argv) > 1 else 'results_final.jsonl'
+fix = {r['candidate_id']: r for r in csv.DictReader(open('fix_status.csv'))}
+res = [json.loads(l) for l in open(RES)]
+checks = [json.loads(l) for l in open('results_checks.jsonl')] if os.path.exists('results_checks.jsonl') else []
+by_cr = collections.defaultdict(list)
+for c in checks: by_cr[(c['spec'], c['cr_id'])].append(c)
+missing = [r['candidate_id'] for r in res if r['candidate_id'] not in fix]
+if missing: print(f'{len(missing)} suspects have no fix_status.csv row, e.g. {missing[:3]}')
+
+rows = []
+for r in res:
+    f = fix.get(r['candidate_id'], {})
+    rows.append({
+        'source': 'llm', 'id': r['candidate_id'], 'spec': r['spec'], 'cr_id': r['cr_id'], 'version': r['version'],
+        'title': r['title'], 'verdict': r['verdict'], 'votes': r.get('votes', [r['verdict']]),
+        'agreement': r.get('agreement', ''), 'category': r['category'], 'impact_tier': r['impact_tier'],
+        'reason': r['reason'], 'evidence': r['evidence'],
+        # Eddy's fix status replaces a/verify.py's quote-only one, which is kept as quotes_in_latest
+        'fix_status': f.get('fix_status', 'UNKNOWN'), 'fix_basis': f.get('fix_basis', ''),
+        'fixing_cr': f.get('fixing_cr', ''), 'fix_step': f.get('fix_step', ''),
+        'fixing_cr_candidates': f.get('fixing_cr_candidates', ''),
+        'quotes_in_latest': 'no' if r['fix_status'] == 'CHECK_FIXED' else 'yes',
+        'checker_finds_same_cr': [f"{c['checker']}: {c['finding']}" for c in by_cr[(r['spec'], r['cr_id'])]],
+        'xref_clauses': r.get('xref_clauses', [])})
+for c in checks:
+    rows.append({
+        'source': c['checker'], 'id': c['id'], 'spec': c['spec'], 'cr_id': c['cr_id'], 'version': c['version'],
+        'title': c['finding'], 'verdict': 'CHECKER_FIND', 'votes': [], 'agreement': '', 'category': '', 'impact_tier': '',
+        'reason': f"clauses {', '.join(c['clauses'])}; tied to the CR by {c['attribution']}", 'evidence': [],
+        'fix_status': c['fix_status'], 'fix_basis': 'checker-latest', 'fixing_cr': '', 'fix_step': '',
+        'fixing_cr_candidates': '', 'quotes_in_latest': '', 'checker_finds_same_cr': [], 'xref_clauses': []})
+
+with open('results_combined.jsonl', 'w') as out: out.writelines(json.dumps(r) + '\n' for r in rows)
+MANUAL = ['manual_verdict', 'manual_category', 'manual_tier', 'manual_fix_status', 'impact_scenario', 'checked_by', 'notes']
+flat = lambda v: ' | '.join(f"{e['clause']}: {e['quote']}" if isinstance(e, dict) else str(e) for e in v) if isinstance(v, list) else v
+with open('results_combined.csv', 'w', newline='') as out:
+    w = csv.DictWriter(out, list(rows[0]) + MANUAL)
+    w.writeheader()
+    w.writerows({**{k: flat(v) for k, v in r.items()}, **dict.fromkeys(MANUAL, '')} for r in rows)
+
+print(f'{len(res)} suspects + {len(checks)} checker finds -> results_combined.jsonl, results_combined.csv')
+print('verdict x fix status (suspects):')
+for (v, s), n in sorted(collections.Counter((r['verdict'], r['fix_status']) for r in rows if r['source'] == 'llm').items()):
+    print(f'  {v:22} {s:9} {n}')
