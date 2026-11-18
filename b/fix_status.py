@@ -86,15 +86,21 @@ def llm(rows, sus):
     done = {}
     if os.path.exists(CACHE):
         for l in open(CACHE): x = json.loads(l); done[x['candidate_id']] = x
+    todo = [r for r in rows if r['fix_status'] == 'CHECK' or r['fix_basis'] == 'evidence-kept']
     with open(CACHE, 'a') as f:
-        for r in rows:
-            if r['fix_status'] != 'CHECK' and r['fix_basis'] != 'evidence-kept': continue
+        for i, r in enumerate(todo, 1):
             if r['candidate_id'] not in done:
                 s = sus[r['candidate_id']]
-                try: out = fix_track.ask_llm(s, fix_track.track(s))
+                t = fix_track.track(s)
+                try:
+                    out = fix_track.ask_llm(s, t)
+                    # A quote that is not word for word in the edits makes the answer UNCERTAIN; that is often
+                    # one slightly misquoted line, so ask once more before keeping it.
+                    if out['fix_status'] == 'UNCERTAIN': out = fix_track.ask_llm(s, t)
                 except Exception as e: print(f"{r['candidate_id']}: {type(e).__name__}: {e}"); continue
                 done[r['candidate_id']] = x = {'candidate_id': r['candidate_id'], **out}
                 f.write(json.dumps(x) + '\n'); f.flush()
+                print(f"[{i}/{len(todo)}] {r['candidate_id']}: {x['fix_status']} {x.get('fixing_cr', '')}", flush=True)
             x = done[r['candidate_id']]
             r.update(fix_status=x['fix_status'], fixing_cr=x.get('fixing_cr', ''), llm_reason=x.get('reason', '')[:300],
                      fix_basis=r['fix_basis'] + '+llm')
