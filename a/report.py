@@ -24,7 +24,7 @@ def table(title, keys, rows):
 
 
 if combined:
-    table('Fix status (b/fix_status.py: CHECK = text changed later, needs --llm or a reviewer)', ['spec', 'fix_status', 'fix_basis'], res)
+    table('Fix status (b/fix_status.py; +llm = decided by the LLM from the later edits)', ['spec', 'fix_status', 'fix_basis'], res)
 else:
     table('Fix check (deterministic, all suspects)', ['spec', 'quote_status'], fix.values())
 if res:
