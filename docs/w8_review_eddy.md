@@ -49,6 +49,19 @@ Manual result: UNFIXED 47, PARTIAL 9, FIXED 1. Our LLM fix step therefore over-c
 3. Tell the prompt that PARTIAL needs a change to the weakness text itself, and that the evidence quotes must come from that text.
 4. Before accepting FIXED or PARTIAL, check whether the quoted "new" text already existed at the introduced version.
 
+### Categories (decision tree)
+
+Each of the 57 suspects was classified with the tree in `PLAN.md` (Q1 conflict -> A1, Q2 missing/ambiguous -> A2, Q3 infeasible -> B1, Q4 wrong behavior -> B2), stopping at the first "yes". `category_reason` gives the question path and the tier basis. `drive_category` and `llm_category` are kept beside `manual_category` for comparison.
+
+Result: A2 41, A1 10, B2 5, B1 1. Tier 1: 2, tier 2: 31, tier 3: 24. The manual category matches the Drive in 56 of 57 suspects and the LLM in 53. The differences:
+
+| Suspect | Drive | LLM | Manual | Why |
+|---|---|---|---|---|
+| 33501-234821-G1 | B2 | A2 | B2 | the discard rule is clear; it rejects valid SNPN traffic |
+| 24501-241250-A1-01 | A1 | A2 | A1 | an optional timer vs a fixed "a-3" endpoint is a direct conflict |
+| 2314031__c1/W1 | A1 | A2 | A1 | 5.4.4 always prioritizes the SR; 5.22.1.3.5 prioritizes the SL-PRS |
+| 24501-241834-B1-01 | B1 | B1 | A1 | 5.3.26 "duration if known" vs 5.5.2.2.1 "shall include the duration": Q1 comes before Q3 |
+
 ## 3. Weaknesses to report
 
 - **33501-251127-SC-054 (tier 1, unfixed in 20.3.0).** MRI in a UDP Option is encrypted with "the same selected cipher suite, including the same security keys" as the QUIC connection application data, and "Further details are implementation specific". Clause 18.2 (Forwarded mode) defines its own keys and a nonce (VCID'||C), but clause 18.3 defines none. If an implementation reuses the nonce of the associated QUIC packet, AEAD nonce reuse breaks MRI confidentiality and integrity under the QUIC key. If the two sides pick different nonces, the MRI cannot be decrypted. Whether it is exploitable depends on the implementation, because the spec leaves the choice open.
