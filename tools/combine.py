@@ -3,6 +3,8 @@ checker find (P1 / P2 / P3) as a row of its own.
 Inputs:  results_final.jsonl   tools/vote.py, the majority verdict over the LLM runs (a/verify.py)
          fix_status.csv        b/fix_status.py (Eddy): fix status, basis and fixing CR per candidate_id
          results_checks.jsonl  tools/run_checks.py: deterministic checker finds, tied to the CR that introduced them
+         review_57.csv         Eddy's W8 manual review: its manual fix status replaces the LLM one for those rows, and
+                               its manual category / tier / conclusion fill the manual_* columns
 Outputs: results_combined.jsonl   all fields, read by a/report.py
          results_combined.csv     one line per row plus empty manual_* columns: the W8 manual check sheet
 Usage:   python tools/combine.py [results_final.jsonl]"""
@@ -14,6 +16,8 @@ res = [json.loads(l) for l in open(RES)]
 checks = [json.loads(l) for l in open('results_checks.jsonl')] if os.path.exists('results_checks.jsonl') else []
 by_cr = collections.defaultdict(list)
 for c in checks: by_cr[(c['spec'], c['cr_id'])].append(c)
+MANUAL = ['manual_verdict', 'manual_category', 'manual_tier', 'manual_fix_status', 'impact_scenario', 'checked_by', 'notes']
+review = {r['candidate_id']: r for r in csv.DictReader(open('review_57.csv'))} if os.path.exists('review_57.csv') else {}
 missing = [r['candidate_id'] for r in res if r['candidate_id'] not in fix]
 if missing: print(f'{len(missing)} suspects have no fix_status.csv row, e.g. {missing[:3]}')
 
@@ -31,24 +35,33 @@ for r in res:
         'fixing_cr_candidates': f.get('fixing_cr_candidates', ''),
         'quotes_in_latest': 'no' if r['fix_status'] == 'CHECK_FIXED' else 'yes',
         'checker_finds_same_cr': [f"{c['checker']}: {c['finding']}" for c in by_cr[(r['spec'], r['cr_id'])]],
-        'xref_clauses': r.get('xref_clauses', [])})
+        'xref_clauses': r.get('xref_clauses', []), **dict.fromkeys(MANUAL, '')})
+    m = review.get(r['candidate_id'])
+    if m:  # checked by hand: the manual fix status wins, with the fixing CR of whichever side was right
+        row = rows[-1]
+        row.update(fix_status=m['manual_fix_status'], fix_basis=row['fix_basis'] + '+manual',
+                   fixing_cr='' if m['manual_fix_status'] == 'UNFIXED' else
+                   (m['given_fixing_cr'] if m['who_right'] == 'given' else m['our_fixing_cr']),
+                   manual_category=m['manual_category'], manual_tier=m['manual_tier'],
+                   manual_fix_status=m['manual_fix_status'], checked_by='Eddy (review_57.csv)', notes=m['conclusion'])
 for c in checks:
     rows.append({
         'source': c['checker'], 'id': c['id'], 'spec': c['spec'], 'cr_id': c['cr_id'], 'version': c['version'],
         'title': c['finding'], 'verdict': 'CHECKER_FIND', 'votes': [], 'agreement': '', 'category': '', 'impact_tier': '',
         'reason': f"clauses {', '.join(c['clauses'])}; tied to the CR by {c['attribution']}", 'evidence': [],
         'fix_status': c['fix_status'], 'fix_basis': 'checker-latest', 'fixing_cr': '', 'fix_step': '',
-        'fixing_cr_candidates': '', 'quotes_in_latest': '', 'checker_finds_same_cr': [], 'xref_clauses': []})
+        'fixing_cr_candidates': '', 'quotes_in_latest': '', 'checker_finds_same_cr': [], 'xref_clauses': [],
+        **dict.fromkeys(MANUAL, '')})
 
 with open('results_combined.jsonl', 'w') as out: out.writelines(json.dumps(r) + '\n' for r in rows)
-MANUAL = ['manual_verdict', 'manual_category', 'manual_tier', 'manual_fix_status', 'impact_scenario', 'checked_by', 'notes']
 flat = lambda v: ' | '.join(f"{e['clause']}: {e['quote']}" if isinstance(e, dict) else str(e) for e in v) if isinstance(v, list) else v
 with open('results_combined.csv', 'w', newline='') as out:
-    w = csv.DictWriter(out, list(rows[0]) + MANUAL)
+    w = csv.DictWriter(out, list(rows[0]))
     w.writeheader()
-    w.writerows({**{k: flat(v) for k, v in r.items()}, **dict.fromkeys(MANUAL, '')} for r in rows)
+    w.writerows({k: flat(v) for k, v in r.items()} for r in rows)
 
-print(f'{len(res)} suspects + {len(checks)} checker finds -> results_combined.jsonl, results_combined.csv')
+print(f'{len(res)} suspects + {len(checks)} checker finds -> results_combined.jsonl, results_combined.csv'
+      f' ({sum(r["id"] in review for r in rows)} rows from review_57.csv)')
 print('verdict x fix status (suspects):')
 for (v, s), n in sorted(collections.Counter((r['verdict'], r['fix_status']) for r in rows if r['source'] == 'llm').items()):
     print(f'  {v:22} {s:9} {n}')

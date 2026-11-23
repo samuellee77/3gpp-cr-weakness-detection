@@ -7,31 +7,39 @@
 
 | spec | fix_status | fix_basis | n |
 |---|---|---|---|
-| 24.501 | FIXED | clause-changed+llm | 4 |
-| 24.501 | PARTIAL | clause-changed+llm | 10 |
-| 24.501 | PARTIAL | evidence-gone+llm | 2 |
-| 24.501 | PARTIAL | evidence-kept+llm | 3 |
+| 24.501 | FIXED | clause-changed+llm | 1 |
+| 24.501 | PARTIAL | clause-changed+llm | 2 |
+| 24.501 | PARTIAL | clause-changed+llm+manual | 1 |
+| 24.501 | PARTIAL | evidence-gone+llm | 1 |
+| 24.501 | PARTIAL | evidence-gone+llm+manual | 1 |
+| 24.501 | PARTIAL | evidence-kept+llm | 1 |
 | 24.501 | UNFIXED | clause-changed+llm | 77 |
+| 24.501 | UNFIXED | clause-changed+llm+manual | 10 |
 | 24.501 | UNFIXED | clause-unchanged | 10 |
-| 24.501 | UNFIXED | evidence-gone+llm | 2 |
+| 24.501 | UNFIXED | evidence-gone+llm | 1 |
+| 24.501 | UNFIXED | evidence-gone+llm+manual | 1 |
 | 24.501 | UNFIXED | evidence-kept+llm | 14 |
+| 24.501 | UNFIXED | evidence-kept+llm+manual | 2 |
 | 24.501 | UNKNOWN | no-clause | 1 |
 | 33.501 | FIXED | evidence-gone+llm | 1 |
-| 33.501 | PARTIAL | evidence-gone+llm | 1 |
-| 33.501 | PARTIAL | evidence-kept+llm | 2 |
+| 33.501 | PARTIAL | evidence-gone+llm+manual | 1 |
+| 33.501 | PARTIAL | evidence-kept+llm+manual | 1 |
 | 33.501 | UNFIXED | clause-unchanged | 6 |
-| 33.501 | UNFIXED | evidence-gone+llm | 3 |
-| 33.501 | UNFIXED | evidence-kept+llm | 5 |
+| 33.501 | UNFIXED | evidence-gone+llm | 2 |
+| 33.501 | UNFIXED | evidence-gone+llm+manual | 1 |
+| 33.501 | UNFIXED | evidence-kept+llm | 4 |
+| 33.501 | UNFIXED | evidence-kept+llm+manual | 2 |
 | 33.501 | UNKNOWN | no-clause | 11 |
-| 38.321 | FIXED | evidence-gone+llm | 6 |
-| 38.321 | FIXED | evidence-kept+llm | 2 |
-| 38.321 | PARTIAL | clause-changed+llm | 1 |
-| 38.321 | PARTIAL | evidence-gone+llm | 15 |
-| 38.321 | PARTIAL | evidence-kept+llm | 13 |
+| 38.321 | FIXED | evidence-gone+llm+manual | 1 |
+| 38.321 | PARTIAL | clause-changed+llm+manual | 1 |
+| 38.321 | PARTIAL | evidence-gone+llm+manual | 2 |
+| 38.321 | PARTIAL | evidence-kept+llm+manual | 2 |
 | 38.321 | UNFIXED | clause-changed+llm | 26 |
 | 38.321 | UNFIXED | clause-unchanged | 17 |
 | 38.321 | UNFIXED | evidence-gone+llm | 93 |
+| 38.321 | UNFIXED | evidence-gone+llm+manual | 18 |
 | 38.321 | UNFIXED | evidence-kept+llm | 145 |
+| 38.321 | UNFIXED | evidence-kept+llm+manual | 13 |
 
 ## Verdicts
 
@@ -90,15 +98,34 @@
 
 | spec | fix_status | n |
 |---|---|---|
-| 24.501 | FIXED | 2 |
-| 24.501 | PARTIAL | 15 |
-| 24.501 | UNFIXED | 85 |
+| 24.501 | FIXED | 1 |
+| 24.501 | PARTIAL | 5 |
+| 24.501 | UNFIXED | 96 |
 | 33.501 | FIXED | 1 |
-| 33.501 | PARTIAL | 3 |
-| 33.501 | UNFIXED | 14 |
-| 38.321 | FIXED | 7 |
-| 38.321 | PARTIAL | 24 |
-| 38.321 | UNFIXED | 226 |
+| 33.501 | PARTIAL | 2 |
+| 33.501 | UNFIXED | 15 |
+| 38.321 | FIXED | 1 |
+| 38.321 | PARTIAL | 5 |
+| 38.321 | UNFIXED | 251 |
+
+## Checked by hand (57): fix status and category after the check
+
+| spec | manual_fix_status | manual_category | n |
+|---|---|---|---|
+| 24.501 | PARTIAL | A1 | 1 |
+| 24.501 | PARTIAL | A2 | 1 |
+| 24.501 | UNFIXED | A1 | 6 |
+| 24.501 | UNFIXED | A2 | 5 |
+| 24.501 | UNFIXED | B2 | 2 |
+| 33.501 | PARTIAL | A2 | 2 |
+| 33.501 | UNFIXED | A2 | 2 |
+| 33.501 | UNFIXED | B2 | 1 |
+| 38.321 | FIXED | A1 | 1 |
+| 38.321 | PARTIAL | A2 | 5 |
+| 38.321 | UNFIXED | A1 | 2 |
+| 38.321 | UNFIXED | A2 | 26 |
+| 38.321 | UNFIXED | B1 | 1 |
+| 38.321 | UNFIXED | B2 | 2 |
 
 ## REAL weaknesses (manual check list, tier 1 first)
 
@@ -122,15 +149,15 @@
 | 24501-234214-A2-01 | A2 | 2 | UNFIXED | C1-235617 | 2/3 | Uas c2 valid uuaa result |
 | 24501-234214-A2-02 | A2 | 2 | UNFIXED | C1-235617 | 3/3 | Uas c2 result no payload |
 | 24501-234375-A2-01 | A2 | 2 | UNFIXED | C1-235617 | 3/3 | Mbs psi overlap |
-| 24501-234375-A2-02 | A2 | 2 | PARTIAL | C1-235617 | 3/3 | Mbs uplink ie exclusion |
+| 24501-234375-A2-02 | A2 | 2 | UNFIXED | C1-235617 | 3/3 | Mbs uplink ie exclusion |
 | 24501-234380-A1-01 | A1 | 2 | UNFIXED | C1-244977 | 2/3 | Eps attach failure state |
 | 24501-235617-A1-01 | A1 | 2 | UNFIXED | C1-239265 | 3/3 | Multicast-associated PDU session in a non-allowed area is required to both include and omit the Uplink data status IE |
 | 24501-235687-A1-01 | A1 | 2 | UNFIXED | C1-255261 | 3/3 | PDU session for which user-plane resources are to be established over the new non-3GPP access is required to be both included and excluded |
-| 24501-235928-B2-01 | B2 | 2 | PARTIAL | C1-255683 | 3/3 | Rejected localized-service SNPN is additionally added to the regular forbidden list |
+| 24501-235928-B2-01 | B2 | 2 | UNFIXED | C1-255683 | 3/3 | Rejected localized-service SNPN is additionally added to the regular forbidden list |
 | 24501-236001-A2-01 | A2 | 2 | UNFIXED | C1-238852 | 3/3 | Mbsr Config Update Grant |
 | 24501-236013-A2-01 | A2 | 2 | UNFIXED | C1-241273 | 3/3 | Aun3 Mac Mauri |
 | 24501-236244-A2-01 | A2 | 2 | UNFIXED | C1-244536 | 3/3 | Nsac Cross Set Quantifier |
-| 24501-236374-A1-01 | A1 | 2 | PARTIAL | C1-263539 | 3/3 | Non3Gpp Delay Budget Layout |
+| 24501-236374-A1-01 | A1 | 2 | UNFIXED | C1-237289 | 3/3 | Non3Gpp Delay Budget Layout |
 | 24501-236473-A1-01 | A2 | 2 | UNFIXED | C1-237828 | 2/3 | Snpn Time Validity Offset |
 | 24501-236473-A1-02 | A1 | 2 | UNFIXED | C1-237828 | 3/3 | Cag Time Validity Length |
 | 24501-236483-B2-01 | B2 | 2 | UNFIXED | C1-252130 | 3/3 | Cag Emergency Request Abort |
@@ -143,7 +170,7 @@
 | 24501-237801-A2-02 | A2 | 2 | PARTIAL | C1-244985 | 3/3 | CIoT prohibition outside the NS-AoS does not identify the affected PDU session |
 | 24501-237808-A1-01 | A2 | 2 | UNFIXED | C1-251831 | 2/3 | Case zq requested NSSAI subset rule excludes another valid ordinary S-NSSAI |
 | 24501-237809-B1-01 | A2 | 2 | UNFIXED | C1-245802 | 3/3 | Fully allowed S-NSSAI is treated as not being in the partially allowed NSSAI and handover is prohibited |
-| 24501-237925-A1-01 | A1 | 2 | PARTIAL | C1-244288 | 3/3 | non-3GPP path switch request requires both retaining and releasing the same PDU session |
+| 24501-237925-A1-01 | A1 | 2 | UNFIXED | C1-242605 | 3/3 | non-3GPP path switch request requires both retaining and releasing the same PDU session |
 | 24501-238627-A2-01 | A2 | 2 | UNFIXED | C1-255683 | 3/3 | Rule for reporting emergency fallback failure to upper layers is lost after an ordinary SERVICE REJECT |
 | 24501-239142-A2-01 | A2 | 2 | UNFIXED | C1-251827 | 3/3 | Missing fallback rule after the AMF selects a partially allowed S-NSSAI that is not available in the current TA |
 | 24501-239283-B2-01 | A2 | 2 | UNFIXED | C1-251831 | 3/3 | 3GPP partially allowed TA prohibition incorrectly blocks non-3GPP access |
@@ -152,13 +179,13 @@
 | 24501-239353-A1-01 | A1 | 2 | UNFIXED | C1-256594 | 2/3 | Message definition of the Additional information IE in the LCS container conflicts with the UE-AMF path |
 | 24501-239648-A1-01 | A2 | 2 | UNFIXED | C1-243551 | 3/3 | RRC resume failure with pending NAS requires both registration update and service request |
 | 24501-239653-A2-01 | A2 | 2 | UNFIXED | C1-245802 | 3/3 | No rule for replacing the old value after an SNPN provides on-demand NSSAI |
-| 24501-241250-A1-01 | A2 | 2 | FIXED | C1-263539 | 2/3 | On-demand NSSAI entry with an omittable timer conflicts with fixed octet endpoint |
+| 24501-241250-A1-01 | A2 | 2 | UNFIXED | C1-244536 | 2/3 | On-demand NSSAI entry with an omittable timer conflicts with fixed octet endpoint |
 | 24501-241380-B1-01 | B1 | 2 | UNFIXED | C1-257385 | 3/3 | Complete SNPN identity required to be obtained from a 5G-GUTI that does not contain a NID |
 | 24501-241818-A1-01 | A1 | 2 | UNFIXED | C1-243405 | 2/3 | UE emergency-registered over S1 moving to N1 is required to use two registration types simultaneously |
-| 24501-241834-B1-01 | B1 | 2 | PARTIAL | C1-245661 | 3/3 | De-registration message still required to contain an exact duration when the unavailability period duration is unknown |
+| 24501-241834-B1-01 | B1 | 2 | UNFIXED | C1-242605 | 3/3 | De-registration message still required to contain an exact duration when the unavailability period duration is unknown |
 | 24501-241835-A2-01 | A2 | 2 | UNFIXED | C1-243551 | 3/3 | LADN dynamic configuration conversion condition lacks a temporal qualifier distinguishing historical and current state |
 | 24501-242613-A2-01 | A2 | 2 | UNFIXED | C1-253585 | 3/3 | No container construction rule for a non-LADN CIoT session outside the LADN service area |
-| 24501-242698-A2-01 | A2 | 2 | PARTIAL | C1-251150 | 2/3 | Emergency exception in non-allowed areas does not restrict which sessions may be re-established |
+| 24501-242698-A2-01 | A2 | 2 | UNFIXED | C1-260502 | 2/3 | Emergency exception in non-allowed areas does not restrict which sessions may be re-established |
 | 24501-243264-A1-01 | A1 | 2 | UNFIXED | C1-255683 | 3/3 | Expiry of the only allowed slice requires sending an empty Allowed NSSAI that cannot be encoded |
 | 24501-243660-A2-01 | A2 | 2 | UNFIXED | C1-255683 | 3/3 | No abnormal-case handling path for erroneous cause values in a cell shared by a PLMN and an SNPN |
 | 24501-243942-A1-01 | A2 | 2 | UNFIXED | C1-234332 | 3/3 | Local 5GSM back-off prohibition conflicts with the mandatory sending of RELEASE COMPLETE |
@@ -168,7 +195,7 @@
 | 24501-244995-A2-01 | A2 | 2 | UNFIXED | C1-245109 | 3/3 | Unclear timing of the running check on eCall timers that were stopped earlier |
 | 24501-250511-A2-01 | A2 | 2 | UNFIXED | C1-260502 | 3/3 | No state coordination after a failed LP-WUSPS update without a new 5G-GUTI |
 | 24501-250799-A2-01 | A2 | 2 | UNFIXED | C1-260524 | 3/3 | Network fallback without LP-WUSPS update IE still makes the UE use non-existent new information |
-| 24501-250800-A1-01 | A1 | 2 | PARTIAL | C1-260223 | 3/3 | Requirement to keep both new and old LP-WUSPS information conflicts with requirement to delete old information |
+| 24501-250800-A1-01 | A1 | 2 | UNFIXED | C1-260223 | 3/3 | Requirement to keep both new and old LP-WUSPS information conflicts with requirement to delete old information |
 | 24501-251176-A2-01 | A2 | 2 | UNFIXED | C1-255683 | 3/3 | No subsequent 5GMM state for initial registration reject with cause #15 containing protected extended IEs |
 | 24501-251181-A1-01 | A1 | 2 | UNFIXED | C1-256354 | 3/3 | Immediate disaster roaming registration conflicts with the wait timer when valid and invalid access identities coexist |
 | 24501-251195-A1-01 | A1 | 2 | UNFIXED | C1-263870 | 3/3 | ATSSS-LL any mode fallback conditions require both all modes and active-standby only |
@@ -189,18 +216,18 @@
 | 24501-262561-A1-01 | A1 | 2 | UNFIXED | C1-263540 | 3/3 | Conflicting sources for the geographical location of non-satellite exclusion list entries |
 | 24501-262561-A2-01 | A2 | 2 | UNFIXED |  | 3/3 | Incomplete trigger condition for PLMN selection after removal of a list entry in limited service state |
 | 24501-262561-B2-01 | B2 | 2 | UNFIXED | C1-263540 | 3/3 | Condition for sending cause #78 over non-satellite access exceeds its applicability scope |
-| 33501-182579-SC-004 | A2 | 2 | PARTIAL | S3-183618 | 3/3 | CR 182579 introduced an ambiguous requirement for the UE to reconstruct the full downlink NAS COUNT from its stored count and four received low-order bits. The stated greater-than constraint does not select a unique value. The instruction to store the “received” count is also ambiguous because only four bits were received. |
+| 33501-182579-SC-004 | A2 | 2 | UNFIXED | S3-183618 | 3/3 | CR 182579 introduced an ambiguous requirement for the UE to reconstruct the full downlink NAS COUNT from its stored count and four received low-order bits. The stated greater-than constraint does not select a unique value. The instruction to store the “received” count is also ambiguous because only four bits were received. |
 | 33501-183685-SC-003 | A2 | 2 | FIXED | S3-210750 | 3/3 | The v15.03.00 text retains an encoded index for encrypted HTTP header values after removing the rule that gives the index its meaning and replacing the encrypted-value array with a JSON patch document. |
-| 33501-190556-SC-004 | A2 | 2 | UNFIXED | S3-191783 | 3/3 | The added rule for an access that is not CM-CONNECTED fails to identify which NAS security context the AMF and UE must activate on that access after an SMC on the other access. |
+| 33501-190556-SC-004 | A2 | 2 | PARTIAL | 191783 | 3/3 | The added rule for an access that is not CM-CONNECTED fails to identify which NAS security context the AMF and UE must activate on that access after an SMC on the other access. |
 | 33501-210750-SC-005 | A1 | 2 | UNFIXED |  | 3/3 | The first published snapshot combines an RFC 6902 patch-document definition with a requirement for an array of attribute values addressed by index, without a rule resolving the conflict. |
 | 33501-211686-SC-002 | A2 | 2 | UNFIXED |  | 3/3 | The added AAA-S authorization check has no specified failure outcome in the revocation procedure. |
 | 33501-214446-SC-065 | A2 | 2 | UNFIXED |  | 2/3 | The new AAA-based primary authentication procedure requires the AUSF to invoke Nnssaaf_AIWF_Authenticate, but the specified NSSAAF service is named Nnssaaf_AIW_Authenticate. The required operation is therefore undefined. |
-| 33501-234821-G1 | A2 | 2 | PARTIAL | S3-234822 | 3/3 | SNPN identity is matched only against PLMN identities in SEPP forwarding rules |
+| 33501-234821-G1 | A2 | 2 | UNFIXED | S3-231607 | 3/3 | SNPN identity is matched only against PLMN identities in SEPP forwarding rules |
 | 33501-234822-G1 | B2 | 2 | UNFIXED | S3-251686 | 3/3 | SNPN identity is matched only against PLMN identities in SEPP forwarding rules |
 | 33501-254742-SC-005 | A2 | 2 | UNFIXED |  | 3/3 | For PRINS via an RI, the new abnormal-PLMN-ID check depends on an RI-to-PLMN mapping that the introduced clause only says the SEPP should maintain; behavior for an absent mapping is unspecified. |
 | 1803796__c2/W2 | A2 | 2 | UNFIXED | R2-1902350 | 3/3 | PUCCH spatial relation MAC CE: no UE behaviour when more than one Si is set to 1 |
 | 1803854__c5/W2 | A1 | 2 | UNFIXED | R2-1911530 | 3/3 | 'Ignore UL grant indicating SUL switch during RA' conflicts with contention resolution that requires that UL grant |
-| 1809200__c1/W1 | A2 | 2 | PARTIAL | R2-1818758 | 3/3 | BFR CSI-RS fallback to QCL'd SSB uses two different, undefined trigger conditions for preamble and PRACH occasion |
+| 1809200__c1/W1 | A2 | 2 | UNFIXED | R2-1813020 | 3/3 | BFR CSI-RS fallback to QCL'd SSB uses two different, undefined trigger conditions for preamble and PRACH occasion |
 | 1809243__c1/W3 | B1 | 2 | UNFIXED | R2-1813034 | 3/3 | Query triggered when the prohibit timer is not configured can never be sent or cancelled, and blocks later requests |
 | 2001467__c1/W2 | A2 | 2 | UNFIXED | R2-2506232 | 3/3 | No normative action for resuming the delayed RA transmission when the matching PDCCH order arrives |
 | 2002382__c2/W1 | A2 | 2 | UNFIXED | R2-2006080 | 3/3 | "that Serving Cell" has no clear referent when the BWP-switching PDCCH targets several Serving Cells or a dormancy SCell group |
@@ -208,7 +235,7 @@
 | 2002400__c1/W1 | A2 | 2 | UNFIXED | R2-2506304 | 3/3 | Mapping of Spatial Relation for Resource IDi to the i-th Positioning SRS resource is undefined |
 | 2002400__c1/W2 | A2 | 2 | UNFIXED | R2-2306893 | 3/3 | With C=0, the Cell ID/BWP ID field claims to locate 'all resources', including SSB/DL-PRS resources identified by PCI or DL-PRS ID |
 | 2002413__c2/W2 | A2 | 2 | UNFIXED | R2-2008650 | 2/3 | No defined behaviour when the 2-step group carried over has no 4-step counterpart |
-| 2002413__c3/W1 | A2 | 2 | PARTIAL | R2-2006323 | 3/3 | MSGA payload size mismatch when the UE falls back from 2-step CFRA to 2-step CBRA is not handled |
+| 2002413__c3/W1 | A2 | 2 | UNFIXED | R2-2006323 | 3/3 | MSGA payload size mismatch when the UE falls back from 2-step CFRA to 2-step CBRA is not handled |
 | 2002413__c6/W1 | A2 | 2 | UNFIXED | R2-2102484 | 3/3 | BWP-switching rule depends on RA completion 'upon reception of this PDCCH', but in 2-step RA (5.1.4a) completion can only be known after the PDSCH is decoded |
 | 2005760__c1/W1 | A2 | 2 | UNFIXED | R2-2102484 | 3/3 | DAPS non-DAPS-DRB 'shall not select' rule in 5.4.3.1.3 contradicts the mandatory selection rule of 5.4.3.1.2 |
 | 2005797__c2/W1 | A2 | 2 | UNFIXED | R2-2010900 | 3/3 | The undefined term 'cell list' decides when the CORESET Pool ID field is ignored |
@@ -217,14 +244,14 @@
 | 2005853__c1/W1 | A2 | 2 | UNFIXED | R2-2102484 | 3/3 | No rule left for which HARQ processes count as 'configured for a configured uplink grant' when harq-ProcID-Offset is configured |
 | 2005853__c2/W1 | A2 | 2 | UNFIXED | R2-2102484 | 3/3 | Scope of 'lbt-FailureRecoveryConfig is not configured' in SR_COUNTER rule is undefined |
 | 2005970__c3/W1 | A2 | 2 | UNFIXED | R2-2008529 | 3/3 | The 'activated configured sidelink grant' condition has no defined meaning for configured grant Type 1 |
-| 2005970__c4/W1 | A2 | 2 | FIXED | R2-2203673 | 2/3 | HARQ Process ID of a dynamic SL grant is never explicitly 'set'/associated to a Sidelink process, yet the retransmission check depends on that association |
-| 2005970__c5/W1 | A2 | 2 | PARTIAL | R2-2314030 | 2/3 | "PSFCH reception is absent" is undefined and does not exclude PSFCH occasions the TX UE itself did not monitor |
+| 2005970__c4/W1 | A2 | 2 | PARTIAL | R2-2203673 | 2/3 | HARQ Process ID of a dynamic SL grant is never explicitly 'set'/associated to a Sidelink process, yet the retransmission check depends on that association |
+| 2005970__c5/W1 | A2 | 2 | UNFIXED | R2-2008651 | 2/3 | "PSFCH reception is absent" is undefined and does not exclude PSFCH occasions the TX UE itself did not monitor |
 | 2006434__c1/W1 | A2 | 2 | UNFIXED | R2-2506304 | 2/3 | S field value and meaning not defined when A/D=0, creating a double presence condition for Spatial Relation fields |
 | 2008180__c1/W1 | A1 | 2 | UNFIXED | R2-2401875 | 3/3 | New 'no RACH on dormant BWP' rule conflicts with mandatory RA re-initiation after PDCCH-triggered BWP switching to dormant BWP |
 | 2010949__c1/W1 | A2 | 2 | UNFIXED | R2-2313973 | 3/3 | HARQ-buffer flush conditions refer to feedback for 'this transmission', which the 'generate a transmission' procedure evaluates before that feedback can exist |
 | 2105042__c1/W1 | A2 | 2 | UNFIXED | R2-2405998 | 3/3 | SL CG HARQ Process ID uses PeriodicitySL via a dangling reference to 5.8.3, which never defines it |
 | 2111426__c1/W1 | A2 | 2 | UNFIXED | R2-2213146 | 2/3 | Sidelink Redundancy version set to an undefined 'selected value' |
-| 2203556__c1/W1 | A2 | 2 | PARTIAL | R2-2209049 | 3/3 | Two overlapping 'Upon initiation of the Random Access procedure' BWP rules for (e)RedCap UEs in RRC_IDLE/RRC_INACTIVE, with no defined relationship or precedence |
+| 2203556__c1/W1 | A2 | 2 | UNFIXED | R2-2206217 | 3/3 | Two overlapping 'Upon initiation of the Random Access procedure' BWP rules for (e)RedCap UEs in RRC_IDLE/RRC_INACTIVE, with no defined relationship or precedence |
 | 2203673__c1/W1 | A2 | 2 | UNFIXED | R2-2313367 | 3/3 | SL DRX timers are not tied to any DRX group or Serving Cell, but Active Time is defined per DRX group via 'running on any Serving Cell in the DRX group' |
 | 2203673__c2/W3 | A2 | 2 | UNFIXED | R2-2405998 | 3/3 | No fallback when the received preferred resource set has no suitable resource and the UE has no own sensing result |
 | 2203818__c2/W1 | A2 | 2 | UNFIXED | R2-2313965 | 2/3 | No padding LCID in the MBS broadcast LCID table, so broadcast MAC PDUs cannot signal padding |
@@ -249,7 +276,7 @@
 | 2212335__c1/W1 | A2 | 2 | UNFIXED | R2-2314039 | 3/3 | A TAR triggered after MAC PDU assembly is cancelled by a stale TAR MAC CE, and so are its SR and Random Access procedure |
 | 2213354__c1/W1 | A2 | 2 | UNFIXED | R2-2314039 | 3/3 | BWP of TCI states for joint unifiedTCI-StateType left undefined when C=0 (only a UL BWP ID is signalled) |
 | 2213354__c1/W2 | A2 | 2 | UNFIXED |  | 3/3 | Undefined 'reference BWP' and no selection rule between 'active BWP or the reference BWP' for CORESET#0 unified TCI states |
-| 2302046__c1/W1 | A2 | 2 | PARTIAL | R2-2304760 | 3/3 | Unicast DCR reception uses the sl-DRX-GC-BC-Cycle offset equation, but no cycle or on-duration timer is selected for a unicast destination |
+| 2302046__c1/W1 | A2 | 2 | UNFIXED | R2-2304760 | 3/3 | Unicast DCR reception uses the sl-DRX-GC-BC-Cycle offset equation, but no cycle or on-duration timer is selected for a unicast destination |
 | 2302296__c1/W1 | A2 | 2 | UNFIXED | R2-2314039 | 3/3 | Switching between per-cell and per-BFD-RS-set BFD on DL BWP switch is not specified |
 | 2313675__c1/W1 | B1 | 2 | UNFIXED | R2-2401873 | 3/3 | BRID/DAA fallback pool selection leads to a grant on which A2X data can never be multiplexed |
 | 2313693__c1/W1 | A1 | 2 | UNFIXED | R2-2504799 | 3/3 | Resume with the pre-failure forwarding configuration conflicts with applying side control MAC CEs received during BFR |
@@ -260,7 +287,7 @@
 | 2314028__c2/W1 | B1 | 2 | UNFIXED | R2-2401927 | 3/3 | Fallback to a higher Msg1 repetition number can never happen because the higher-repetition set is always 'not available' under 5.1.1c |
 | 2314028__c2/W2 | A2 | 2 | UNFIXED | R2-2506229 | 3/3 | PRACH occasion set determined for an undefined 'Msg1 repetition number applicable', which may contain several values and is not updated after fallback |
 | 2314028__c4/W2 | A2 | 2 | UNFIXED | R2-2405892 | 2/3 | Presence of 'PCMAX,f,c for assumed PUSCH' octet for the SpCell of the other MAC entity is undefined |
-| 2314028__c4/W3 | A2 | 2 | FIXED | R2-2405361 | 3/3 | Omission rule for non-dynamic-power-sharing band combinations ignores the new assumed-PUSCH octets and the Ek bitmap |
+| 2314028__c4/W3 | A2 | 2 | PARTIAL | R2-2405361 | 3/3 | Omission rule for non-dynamic-power-sharing band combinations ignores the new assumed-PUSCH octets and the Ek bitmap |
 | 2314030__c1/W1 | A2 | 2 | UNFIXED | R2-2603160 | 2/3 | MAC reset cancels triggered SL consistent LBT failure but does not say whether SL_LBT_COUNTER is reset |
 | 2314030__c3/W1 | A1 | 2 | UNFIXED | R2-2405892 | 3/3 | NOTE 5 (no NACK-only in SL-U) contradicts the normative else-branch that mandates NACK-only groupcast feedback |
 | 2314030__c3/W3 | A2 | 2 | UNFIXED | R2-2405998 | 3/3 | Per-carrier numConsecutiveDTX: no (re)initialization when a carrier is (re)selected and undefined set of 'carriers applied' |
@@ -278,37 +305,37 @@
 | 2402048__c1/W2 | A2 | 2 | UNFIXED | R2-2404490 | 3/3 | sTx-2Panel overlap definition does not cover RAR/MSGA grants, which have no srs-ResourceSetId/coresetPoolIndex |
 | 2405998__c1/W1 | A1 | 2 | UNFIXED | R2-2407593 | 3/3 | Fallback pool selection for A2X data conflicts with LCP exclusion of A2X Destinations on non-A2X grants |
 | 2405998__c1/W2 | A2 | 2 | UNFIXED | R2-2407593 | 3/3 | Per-pool sl-A2X-Service in pool selection vs list-level sl-A2X-Service in LCP Destination selection |
-| 2406030__c1/W1 | A1 | 2 | FIXED | R2-2407818 | 3/3 | MAC CE Repetition number = 0 conflicts with the rach-ConfigDedicated Msg1 repetition branch for LTM CFRA |
+| 2406030__c1/W1 | A1 | 2 | UNFIXED | R2-2506229 | 3/3 | MAC CE Repetition number = 0 conflicts with the rach-ConfigDedicated Msg1 repetition branch for LTM CFRA |
 | 2406030__c1/W2 | A2 | 2 | UNFIXED | R2-2407628 | 3/3 | No fallback when the (e)RedCap + Msg1-repetition RA resource set required for an LTM MAC CE repetition does not exist |
 | 2406073__c1/W1 | A2 | 2 | UNFIXED |  | 3/3 | Number and presence of PCMAX octets is undefined for a cell with two Type 1 PHs that is not SDM/SFN in the STx2P Multiple Entry PHR |
 | 2406092__c1/W2 | A2 | 2 | UNFIXED | R2-2603231 | 2/3 | Time instant at which DRX_SFN_COUNTER is initialised removed, leaving it undefined relative to the SFN wrap increment |
-| 2406132__c1/W1 | A2 | 2 | PARTIAL | R2-2603160 | 3/3 | 'MAC PDU is received on a NTN' guard used in a branch that is also triggered by PDCCH-scheduled multicast and by failed decoding |
+| 2406132__c1/W1 | A2 | 2 | UNFIXED | R2-2603160 | 3/3 | 'MAC PDU is received on a NTN' guard used in a branch that is also triggered by PDCCH-scheduled multicast and by failed decoding |
 | 2407641__c1/W1 | A2 | 2 | UNFIXED | R2-2506232 | 2/3 | msg1-RepetitionTimeOffsetROGroup is initialized on fallback but is never defined or used in MAC |
 | 2407877__c1/W1 | B1 | 2 | UNFIXED | R2-2508718 | 3/3 | eRedCap-to-RedCap fallback for CFRA can never be reached (or the eRedCap branch itself is dead) |
 | 2410724__c1/W1 | A2 | 2 | UNFIXED | R2-2503718 | 3/3 | Initial vs retransmission designation undefined when the MCSt initial loop yields several opportunities per period and the HARQ-retransmission branch is also entered (multiple MAC PDUs) |
 | 2410724__c1/W2 | A2 | 2 | UNFIXED | R2-2503718 | 2/3 | Rule that only the first-in-time MCSt opportunity is initial does not cover the multiple-TBs MCSt case |
 | 2411181__c1/W2 | A2 | 2 | UNFIXED | R2-2500603 | 2/3 | Ci bit of Sidelink Configured Grant Confirmation MAC CE ambiguous when sl-ConfigIndexCG i and sl-PRS-ConfigIndexCG i coexist |
 | 2501475__c1/W1 | A2 | 2 | UNFIXED |  | 3/3 | Unclear scope of 'at least one QoS profile ... cannot be mapped' leaves the all-mapped multi-value case uncovered |
-| 2501601__c1/W1 | A2 | 2 | PARTIAL | R2-2501475 | 3/3 | GC/BC SL DRX parameter selection has no applicable branch when all QoS profiles map to multiple different per-QoS values |
+| 2501601__c1/W1 | A2 | 2 | UNFIXED | R2-2313973 | 3/3 | GC/BC SL DRX parameter selection has no applicable branch when all QoS profiles map to multiple different per-QoS values |
 | 2504501__c1/W1 | A1 | 2 | UNFIXED | R2-2508718 | 3/3 | Joint prioritization of the two 8Tx grants exists only in a NOTE and conflicts with the normative per-grant priority rule in LCH-based prioritization |
 | 2506229__c1/W1 | A2 | 2 | UNFIXED | R2-2508718 | 2/3 | Broken if/if/else-if chain lets the stored CLTM TA and the measured TA both be applied |
-| 2506229__c3/W2 | A2 | 2 | PARTIAL | R2-2604218 | 3/3 | L3-based CLTM execution: no action when the RACH-less branch is entered but its inner TA condition fails |
-| 2506571__c1/W1 | A2 | 2 | PARTIAL | R2-2508177 | 3/3 | SIB1 request is not excluded from feature-based RA resource set selection and Msg1-repetition handling |
+| 2506229__c3/W2 | A2 | 2 | UNFIXED | R2-2508718 | 3/3 | L3-based CLTM execution: no action when the RACH-less branch is entered but its inner TA condition fails |
+| 2506571__c1/W1 | A2 | 2 | UNFIXED | R2-2508718 | 3/3 | SIB1 request is not excluded from feature-based RA resource set selection and Msg1-repetition handling |
 | 2506571__c2/W1 | A2 | 2 | UNFIXED | R2-2509165 | 3/3 | ConfigIndexi is not linked to any RRC-configured on-demand SSB configuration |
 | 2506571__c2/W2 | A2 | 2 | UNFIXED |  | 3/3 | Ci semantics undefined for configured SCells that have no on-demand SSB configuration |
 | 2506606__c1/W1 | A2 | 2 | UNFIXED | R2-2508718 | 3/3 | Initial RO_TYPE undefined for CBRA when only one of sbfd-RSRP-ThresholdRO-Type / sbfd-RSRP-ThresholdRO-TypeUsage is configured |
 | 2506606__c2/W1 | A2 | 2 | UNFIXED | R2-2508718 | 3/3 | Repetition-only branch is scoped to the selected RO type, but the default Msg1 repetition number still comes from the whole BWP |
 | 2506606__c4/W1 | B1 | 2 | UNFIXED | R2-2508718 | 3/3 | Re-initialising preambleTransMax at an RO type switch can make the Random Access problem check unreachable |
 | 2506613__c1/W1 | A2 | 2 | UNFIXED | R2-2601179 | 3/3 | lpwus-PDCCH-MonitoringTimer start rule refers to 'this DRX group' without any DRX-group binding |
-| 2506613__c1/W3 | A2 | 2 | PARTIAL | R2-2601179 | 2/3 | Fallback condition for starting drx-onDurationTimer when LP-WUS cannot be monitored is open-ended ('e.g.') |
+| 2506613__c1/W3 | A2 | 2 | UNFIXED | R2-2603231 | 2/3 | Fallback condition for starting drx-onDurationTimer when LP-WUS cannot be monitored is open-ended ('e.g.') |
 | 2506619__c1/W1 | A2 | 2 | UNFIXED | R2-2603160 | 3/3 | Multiple Entry DSR content undefined for pending-DSR LCGs not configured with dsr-ReportingThresList when LCG configurations are mixed |
 | 2506619__c2/W2 | A2 | 2 | UNFIXED | R2-2603160 | 3/3 | Multiple Entry DSR content undefined for LCGs without dsr-ReportingThresList |
 | 2508177__c1/W2 | A2 | 2 | UNFIXED | R2-2603160 | 3/3 | RO=1 sets 2nd-RO without requiring SBFD RACH to be configured for the LTM target |
 | 2509327__c1/W1 | A1 | 2 | UNFIXED | R2-2603160 | 3/3 | f_id for rach-ConfigAdapt ROs starting at msg1-FDM conflicts with the 0 ≤ f_id < 8 range of the RA-RNTI formula |
 | 2509456__c1/W4 | A2 | 2 | UNFIXED | R2-2603468 | 3/3 | Scope of 'any PUSCH transmission' for multipanelSchemeSDM is unclear |
 | 2603468__c1/W1 | A2 | 2 | UNFIXED |  | 3/3 | After the PTAG TAT-expiry fallback, the spec does not say whether the RACH-less CLTM switch ends or what happens to its retained configured grant |
-| 24501-233872-A2-01 | A2 | 3 | PARTIAL | C1-236538 | 3/3 | SNPN-keyed backoff combinations retain current-PLMN retry prohibition in four newly inserted SNPN branches. A UE can read scope as current S |
-| 24501-233971-B2-01 | B2 | 3 | PARTIAL | C1-238852 | 3/3 | Deregistering non-3GPP access deletes the still-effective 3GPP partial rejection in unchanged TA; v20 retains unqualified deletion. |
+| 24501-233872-A2-01 | A2 | 3 | UNFIXED | C1-260502 | 3/3 | SNPN-keyed backoff combinations retain current-PLMN retry prohibition in four newly inserted SNPN branches. A UE can read scope as current S |
+| 24501-233971-B2-01 | B2 | 3 | UNFIXED | C1-241852 | 3/3 | Deregistering non-3GPP access deletes the still-effective 3GPP partial rejection in unchanged TA; v20 retains unqualified deletion. |
 | 24501-233975-A2-01 | A2 | 3 | UNFIXED | C1-239658 | 3/3 | Required unavailability info in initial DEREGISTRATION REQUEST has no no-context protected-container path; v20 retains gap with renamed IE. |
 | 24501-233981-A2-01 | A2 | 3 | PARTIAL | C1-237750 | 3/3 | Registration activation enters NO-CELL-AVAILABLE but may leave AS active; mandatory cell selection then exits state before declared period e |
 | 24501-234372-B1-02 | B1 | 3 | UNFIXED | C1-235617 | 2/3 | Peips initial undefined value |
@@ -318,7 +345,7 @@
 | 24501-238123-A2-01 | A2 | 3 | UNFIXED | C1-244288 | 3/3 | Missing immediate abort path for lower-layer transmission failure in UE-to-UE relay |
 | 24501-239317-A2-01 | A2 | 3 | UNFIXED | C1-255683 | 3/3 | MCS-only change is blocked by the outer precondition of the MPS update |
 | 24501-239328-A2-01 | A2 | 3 | UNFIXED | C1-255683 | 3/3 | Precedence between the forbidden list exception for registration reject in connected mode and cause-value-specific storage rules is unclear |
-| 24501-239671-A2-01 | A2 | 3 | PARTIAL | C1-245051 | 3/3 | Order of stopping and restarting the timer of the other access is unclear after establishing a single-access MA PDU session |
+| 24501-239671-A2-01 | A2 | 3 | UNFIXED | C1-244978 | 3/3 | Order of stopping and restarting the timer of the other access is unclear after establishing a single-access MA PDU session |
 | 24501-242624-A2-01 | A2 | 3 | UNFIXED | C1-245802 | 3/3 | No handling rule for pending downlink data of a session retained after the LADN policy time window expires |
 | 24501-242643-A2-01 | A2 | 3 | UNFIXED | C1-245811 | 2/3 | SNPN emergency recovery branch requires re-enabling an undefined PLMN |
 | 24501-242706-A1-01 | A1 | 3 | UNFIXED | C1-245019 | 3/3 | CONFIGURATION UPDATE COMMAND received on the other access is required to be both processed and ignored |
@@ -344,8 +371,8 @@
 | 2001467__c1/W1 | B1 | 3 | UNFIXED | R2-2313973 | 3/3 | New 'delay until PDCCH order' branch for SCell without pusch-Config can never be reached because the preceding CFRA branch always applies |
 | 2001924__c3/W1 | A2 | 3 | UNFIXED | R2-2006323 | 2/3 | Which Serving Cell may carry the SCell LBT failure MAC CE is ambiguous: 'has not been triggered' versus 'triggered and not cancelled' |
 | 2002316__c2/W1 | A1 | 3 | UNFIXED | R2-2008630 | 2/3 | State of a deactivated SL configured grant Type 2 is undefined until the confirmation MAC CE is sent on UL |
-| 2002316__c3/W1 | B1 | 3 | FIXED | R2-2005970 | 3/3 | SL-BSR 'else' branch requires the very configuration that the branch excludes, so it can never trigger |
-| 2002316__c3/W2 | B2 | 3 | FIXED | R2-2008678 | 2/3 | Mandatory SR cancellation on sufficient SL grants combined with optional SL-BSR cancellation causes SR to be cancelled and re-triggered |
+| 2002316__c3/W1 | B1 | 3 | UNFIXED | R2-2006180 | 3/3 | SL-BSR 'else' branch requires the very configuration that the branch excludes, so it can never trigger |
+| 2002316__c3/W2 | B2 | 3 | UNFIXED | R2-2006434 | 2/3 | Mandatory SR cancellation on sufficient SL grants combined with optional SL-BSR cancellation causes SR to be cancelled and re-triggered |
 | 2002316__c4/W1 | A2 | 3 | UNFIXED | R2-2411086 | 3/3 | The Truncated SL-BSR format limits Buffer Size fields by 'padding bits', but the procedure also uses it for Regular/Periodic SL-BSR, which is limited by the UL grant |
 | 2002388__c1/W1 | A2 | 3 | UNFIXED | R2-2006323 | 2/3 | DCP wake-up decision undefined when the active DL BWP changes between the DCP occasion(s) and the Long DRX cycle start |
 | 2002413__c1/W1 | A2 | 3 | UNFIXED | R2-2011005 | 3/3 | It is unclear whether 'PRACH occasions' in the BWP-switch condition of 5.15 includes the MSGA-only PRACH occasions of a 2-step-only UL BWP |
@@ -363,7 +390,7 @@
 | 2008630__c1/W1 | A2 | 3 | UNFIXED | R2-2204216 | 2/3 | "Pool of resources allowed for the logical channel" no longer defined after removal of LCP-mapping reference in mode-2 pool selection |
 | 2008630__c2/W1 | A2 | 3 | UNFIXED | R2-2010840 | 3/3 | Guard 'HARQ feedback enabled/disabled for the MAC PDU' points to clause 5.22.1.4.2, which does not define it |
 | 2008650__c1/W1 | A2 | 3 | UNFIXED | R2-2011045 | 3/3 | CG new transmission that is not performed for a non-LBT reason no longer makes the HARQ process pending |
-| 2008651__c1/W1 | A2 | 3 | PARTIAL | R2-2109156 | 3/3 | PHY-feasibility condition added to SR prioritization (5.4.4) but not to the grant prioritization (5.4.1); outcome depends on an unspecified evaluation order |
+| 2008651__c1/W1 | A2 | 3 | UNFIXED | R2-2206862 | 3/3 | PHY-feasibility condition added to SR prioritization (5.4.4) but not to the grant prioritization (5.4.1); outcome depends on an unspecified evaluation order |
 | 2008685__c1/W1 | A2 | 3 | UNFIXED | R2-2203645 | 3/3 | Per-Serving-Cell Desired Guard Symbol query has an unscoped trigger condition and no antecedent for 'this Serving Cell' |
 | 2008685__c1/W2 | B2 | 3 | UNFIXED | R2-2204216 | 2/3 | All triggered Pre-emptive BSRs cancelled, including those triggered after MAC PDU assembly |
 | 2010805__c1/W1 | A2 | 3 | UNFIXED | R2-2411089 | 2/3 | MAC never defines the event 'evaluation of the candidate beams has been completed', which now gates BFR reporting |
@@ -378,7 +405,7 @@
 | 2203618-v1__c1/W1 | A2 | 3 | UNFIXED | R2-2206866 | 3/3 | UE-gNB RTT is not tied to any Serving Cell / TAG |
 | 2203673__c2/W1 | A2 | 3 | PARTIAL | R2-2309137 | 3/3 | SL DRX Active time restriction on mode-2 resource selection is missing in all IUC Scheme 1 branches |
 | 2203673__c2/W2 | A2 | 3 | UNFIXED | R2-2405998 | 3/3 | 'Destination UE selected for indicating to the physical layer the SL DRX active time above' is not defined |
-| 2203673__c3/W1 | A2 | 3 | PARTIAL | R2-2206862 | 3/3 | "The destination that has data to be sent" is undefined when the initial-transmission DRX check runs |
+| 2203673__c3/W1 | A2 | 3 | UNFIXED | R2-2213146 | 3/3 | "The destination that has data to be sent" is undefined when the initial-transmission DRX check runs |
 | 2203673__c3/W2 | A2 | 3 | UNFIXED | R2-2213146 | 3/3 | Retransmission DRX check uses the wrong destination and an unclear "one or more retransmissions" condition |
 | 2203673__c5/W2 | A2 | 3 | UNFIXED | R2-2404490 | 3/3 | Start point of the sl-LatencyBoundCSI-Report Active Time period is undefined |
 | 2203825__c1/W2 | A2 | 3 | UNFIXED | R2-2206379 | 3/3 | Undefined scope of '(re-)configuration by upper layers' that resets MAC-CE-activated state |
@@ -387,13 +414,13 @@
 | 2206235__c1/W1 | A2 | 3 | UNFIXED | R2-2209265 | 3/3 | No rule for choosing among several discovery Destinations after the highest-priority criterion was deleted |
 | 2206248__c1/W2 | A2 | 3 | UNFIXED | R2-2209006 | 3/3 | Upper-layer cancellation branch not exclusive with the transmission/SR branch |
 | 2206319__c2/W1 | A2 | 3 | UNFIXED | R2-2208949 | 3/3 | IUC-on-explicit-request resource selection branch overlaps other scheme-1 branches with no precedence rule |
-| 2206319__c2/W2 | A2 | 3 | FIXED | R2-2313186 | 3/3 | IUC-on-request branch in the HARQ-retransmission step selects only one opportunity and ignores retransmission constraints |
+| 2206319__c2/W2 | A2 | 3 | UNFIXED | R2-2208949 | 3/3 | IUC-on-request branch in the HARQ-retransmission step selects only one opportunity and ignores retransmission constraints |
 | 2206319__c3/W1 | A2 | 3 | UNFIXED | R2-2405924 | 3/3 | Reselection-check trigger refers to an unidentified 'the destination' and mixes it with 'any selected sidelink grant(s)' |
-| 2206698__c1/W1 | A2 | 3 | PARTIAL | R2-2209006 | 3/3 | The simultaneous SR/PUSCH condition uses an 'A or B' disjunction and does not say which PUCCH group each parameter applies to |
+| 2206698__c1/W1 | A2 | 3 | UNFIXED | R2-2209006 | 3/3 | The simultaneous SR/PUSCH condition uses an 'A or B' disjunction and does not say which PUCCH group each parameter applies to |
 | 2206791__c1/W1 | A2 | 3 | UNFIXED | R2-2410455 | 3/3 | The IAB-MT query triggers refer to 'this Serving Cell', but no Serving Cell has been introduced |
 | 2206791__c1/W2 | A2 | 3 | UNFIXED | R2-2410455 | 3/3 | Unclear whether more than one IAB-MT query (one per Serving Cell) can be pending |
 | 2206791__c2/W2 | A2 | 3 | UNFIXED | R2-2301080 | 3/3 | 4-bit IAB-MT Resource set IDi in Desired IAB-MT PSD range MAC CE has no defined beam identifier type |
-| 2206838__c2/W1 | A2 | 3 | PARTIAL | R2-2411095 | 3/3 | One PCMAX,f,c octet shared by two PHs with mixed V values: which PCMAX is reported and when the octet is present is unclear |
+| 2206838__c2/W1 | A2 | 3 | UNFIXED | R2-2411091 | 3/3 | One PCMAX,f,c octet shared by two PHs with mixed V values: which PCMAX is reported and when the octet is present is unclear |
 | 2206838__c2/W2 | A2 | 3 | UNFIXED | R2-2411089 | 2/3 | Resourcei is defined as an index into a delta-signalled ToAddModList |
 | 2206866__c2/W1 | B2 | 3 | UNFIXED | R2-2208918 | 3/3 | NTN RTT extension of HARQ RTT timers depends on optional HARQ fields being configured, not on the cell being NTN |
 | 2208868__c1/W1 | A2 | 3 | UNFIXED | R2-2410939 | 3/3 | SL BWP deactivation cancels the triggered SL-IUC Information reporting but leaves sl-IUC-ReportTimer running |
@@ -406,7 +433,7 @@
 | 2212878__c1/W1 | A2 | 3 | UNFIXED | R2-2314039 | 3/3 | 5.1.1b still uses '(RedCap) indication' and 'feature indication (as specified in 5.1.1c)', but the CR removed those terms from 5.1.1c |
 | 2213066__c1/W1 | A2 | 3 | UNFIXED | R2-2401927 | 2/3 | CG-SDT selection condition depends on a 5.8.2 occasion determination that only runs once CG-SDT has already been triggered |
 | 2213319__c1/W1 | A2 | 3 | UNFIXED | R2-2405998 | 3/3 | Same trigger condition leads to two different PHY indications (preferred vs non-preferred set) |
-| 2213319__c1/W2 | A2 | 3 | PARTIAL | R2-2309137 | 3/3 | Priority in Sidelink transmission information for IUC MAC CEs undefined when RRC priority not configured (outside PHY sensing) |
+| 2213319__c1/W2 | A2 | 3 | UNFIXED | R2-2302235 | 3/3 | Priority in Sidelink transmission information for IUC MAC CEs undefined when RRC priority not configured (outside PHY sensing) |
 | 2302095__c1/W1 | A2 | 3 | UNFIXED | R2-2306588 | 3/3 | Informative NOTE adds a UE-capability condition to a mandatory drx-HARQ-RTT-TimerDL start, so the timer behaviour is unclear |
 | 2302296__c1/W2 | B1 | 3 | UNFIXED | R2-2314039 | 3/3 | Per-BFD-RS-set reset on SCell deactivation can no longer be reached |
 | 2304760__c1/W1 | A2 | 3 | UNFIXED | R2-2404490 | 3/3 | No precedence between sl-defaultTxConfigIndex and the new Rel-17 default CBRs when CBR is unavailable |
@@ -420,9 +447,9 @@
 | 2313849__c1/W1 | A2 | 3 | UNFIXED | R2-2603468 | 3/3 | timeAlignmentTimer expiry uses an if/else-if chain over different cell sets, so expiry of one TAG cannot be handled for both single-TAG SCells and two-TAG Serving Cells |
 | 2313849__c2/W1 | A2 | 3 | UNFIXED | R2-2401875 | 3/3 | Undefined TAG/timer when the HARQ-feedback TCI states are associated with two different TAGs |
 | 2314028__c1/W1 | A2 | 3 | UNFIXED | R2-2407628 | 3/3 | Undefined Msg1 repetition number when no RSRP threshold is configured on a repetition-only BWP |
-| 2314028__c1/W2 | A2 | 3 | PARTIAL | R2-2508718 | 3/3 | Mixed repetition/non-repetition BWP: thresholds used without 'if configured' and no outcome when thresholds are absent |
+| 2314028__c1/W2 | A2 | 3 | UNFIXED | R2-2508718 | 3/3 | Mixed repetition/non-repetition BWP: thresholds used without 'if configured' and no outcome when thresholds are absent |
 | 2314028__c4/W1 | B2 | 3 | UNFIXED | R2-2411092 | 3/3 | PHR with assumed PUSCH MAC CEs have no DPC/DPCBC field, so a triggered ΔPPowerClass report cannot be delivered |
-| 2314030__c2/W1 | A2 | 3 | PARTIAL | R2-2405898 | 3/3 | Random-selection LBT-failure exclusion is pool-level in some branches and RB-set-level in others |
+| 2314030__c2/W1 | A2 | 3 | UNFIXED | R2-2405998 | 3/3 | Random-selection LBT-failure exclusion is pool-level in some branches and RB-set-level in others |
 | 2314030__c2/W2 | A2 | 3 | UNFIXED | R2-2407737 | 3/3 | Co-ex retransmission selection in SL-CSI/IUC branch selects 'one transmission opportunity' and ignores the selected number of HARQ retransmissions |
 | 2314030__c3/W2 | A2 | 3 | UNFIXED | R2-2405998 | 3/3 | Shared-COT Destination selection lacks the multi-carrier LCH conditions that logical channel selection applies |
 | 2314031__c1/W1 | A2 | 3 | FIXED | R2-2410176 | 3/3 | An SR whose PUCCH overlaps only an SL-PRS resource is always prioritized by the legacy 'neither UL-SCH nor SL-SCH' condition, which conflicts with SL-PRS prioritization |
@@ -436,16 +463,16 @@
 | 2401630__c1/W1 | A2 | 3 | UNFIXED | R2-2504799 | 3/3 | TA validation compares camped-cell RSRP with a stored value taken from a different reference |
 | 2401927__c1/W1 | A2 | 3 | UNFIXED | R2-2508718 | 2/3 | Spec does not say whether SDT is applicable to the RA procedure initiated for SDT beam failure recovery, so the RA resource set is unclear |
 | 2402041__c1/W1 | A2 | 3 | UNFIXED | R2-2405998 | 3/3 | If discovery/A2X pools are configured and COT sharing information is received but the shared COT is not used, no Destination selection rule applies |
-| 2402041__c2/W1 | A2 | 3 | PARTIAL | R2-2405900 | 2/3 | Receiving the new Enhanced Inter-UE Coordination Information MAC CE has no defined procedure |
+| 2402041__c2/W1 | A2 | 3 | UNFIXED | R2-2411090 | 2/3 | Receiving the new Enhanced Inter-UE Coordination Information MAC CE has no defined procedure |
 | 2402041__c2/W2 | A2 | 3 | UNFIXED | R2-2504993 | 2/3 | Numeric priority '1' given to an UL-SCH MAC CE whose priority is otherwise set by the UL LCP order |
-| 2402048__c1/W3 | A2 | 3 | PARTIAL | R2-2411092 | 3/3 | Single Entry PHR condition 'twoPHRMode for multiple TRP PUSCH repetition or multipanelSchemeSDM/SFN' does not say which cell must be configured |
+| 2402048__c1/W3 | A2 | 3 | UNFIXED | R2-2411092 | 3/3 | Single Entry PHR condition 'twoPHRMode for multiple TRP PUSCH repetition or multipanelSchemeSDM/SFN' does not say which cell must be configured |
 | 2405888__c1/W1 | A2 | 3 | UNFIXED | R2-2407593 | 3/3 | SL-PRS request condition in Sidelink HARQ Entity is no longer tied to the sidelink grant |
 | 2405892__c1/W1 | A2 | 3 | UNFIXED | R2-2407593 | 3/3 | No rule for choosing broadcast/groupcast/unicast for a MAC PDU carrying only a condition-triggered non-preferred-set IUC Information MAC CE |
 | 2405898__c1/W1 | A2 | 3 | UNFIXED | R2-2407590 | 3/3 | μ = 1 retransmission rule: unclear which 'selected transmission resources' set the reference LTE SL subframe |
 | 2405900__c1/W1 | A2 | 3 | UNFIXED | R2-2407593 | 3/3 | Destination selection no longer applies the carrier-allowance and CBR-threshold LCH conditions when discovery/A2X pools are configured, but LCH selection still does |
 | 2405900__c2/W1 | A2 | 3 | UNFIXED | R2-2410176 | 3/3 | Normative 'any pool' for the IUC Information MAC CE contradicts NOTE 5 / NOTE 2A ('the pool where the IUC resource set is located') |
 | 2405900__c2/W2 | A2 | 3 | UNFIXED |  | 3/3 | Mode 1: carrier-restricted SL-CSI MAC CE, but the SR fallback gives the gNB no carrier information |
-| 2406073__c1/W2 | A2 | 3 | PARTIAL | R2-2411098 | 3/3 | Single Entry PHR: MAC CE selection uses undefined 'this Serving Cell' and conditions that do not match the two-PH obtain step |
+| 2406073__c1/W2 | A2 | 3 | UNFIXED | R2-2411092 | 3/3 | Single Entry PHR: MAC CE selection uses undefined 'this Serving Cell' and conditions that do not match the two-PH obtain step |
 | 2407641__c1/W2 | A2 | 3 | UNFIXED | R2-2508718 | 3/3 | CE-only BWP with multiple Msg1-repetition sets: 'the Msg1 repetition number that configured for this BWP' is ambiguous when no threshold is configured |
 | 2407854__c1/W1 | A2 | 3 | UNFIXED | R2-2410176 | 3/3 | SR priority for SL-PRS resource request is defined from the content of a MAC CE that does not exist when the SR is triggered |
 | 2407878__c1/W2 | A2 | 3 | UNFIXED | R2-2503718 | 3/3 | IUC Scheme 1 + Co-ex (μ=1) 'additional restriction' does not say how it combines with the IUC selection steps |
@@ -469,7 +496,7 @@
 | 2506606__c4/W2 | A2 | 3 | UNFIXED | R2-2508718 | 3/3 | Unclear whether the RO type may switch more than once in one RA procedure (preambleTransMaxRO-Type re-initialised) |
 | 2506606__c4/W3 | A2 | 3 | UNFIXED | R2-2508718 | 2/3 | No rule for when the RO type switch and the Msg1 repetition escalation trigger on the same failure |
 | 2506606__c5/W1 | A2 | 3 | UNFIXED | R2-2603160 | 3/3 | SP CLI MAC CE has no field to say whether the set ID refers to an SRS-RSRP set or a CLI-RSSI set |
-| 2506613__c1/W2 | A2 | 3 | PARTIAL | R2-2603231 | 3/3 | lpwus-PDCCH-MonitoringTimer used as per-DRX-group parameter but missing from the per-group / common parameter lists |
+| 2506613__c1/W2 | A2 | 3 | UNFIXED | R2-2603231 | 3/3 | lpwus-PDCCH-MonitoringTimer used as per-DRX-group parameter but missing from the per-group / common parameter lists |
 | 2506619__c2/W1 | A2 | 3 | UNFIXED | R2-2509165 | 3/3 | Multiple Entry DSR: receiver cannot tell which reporting threshold an extension entry belongs to |
 | 2506619__c2/W3 | A2 | 3 | UNFIXED | R2-2509336 | 2/3 | List of pending bit rate queries is never cleared |
 | 2506619__c2/W4 | A2 | 3 | UNFIXED | R2-2508176 | 2/3 | Updated preferred bit rate while a query is pending is not handled |

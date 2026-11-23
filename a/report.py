@@ -35,6 +35,9 @@ if res:
     real = [r for r in res if r['verdict'] == 'REAL']
     table('REAL weaknesses by category and impact tier', ['spec', 'category', 'impact_tier'], real)
     if combined: table('REAL weaknesses by fix status', ['spec', 'fix_status'], real)
+    checked = [r for r in res if r.get('checked_by')]
+    if checked:
+        table(f'Checked by hand ({len(checked)}): fix status and category after the check', ['spec', 'manual_fix_status', 'manual_category'], checked)
     out.append('\n## REAL weaknesses (manual check list, tier 1 first)\n\n| id | cat | tier | fix | fixing CR | votes | title |\n|---|---|---|---|---|---|---|')
     out.extend(f"| {r['candidate_id']} | {r['category']} | {r['impact_tier']} | {r['fix_status']} | "
                f"{r.get('fixing_cr') or (r.get('fixing_cr_candidates') or '').split(' ')[0]} | {r.get('agreement', '')} | {r['title']} |"
