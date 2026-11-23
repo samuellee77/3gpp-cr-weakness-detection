@@ -5,6 +5,7 @@ Inputs:  results_final.jsonl   tools/vote.py, the majority verdict over the LLM 
          results_checks.jsonl  tools/run_checks.py: deterministic checker finds, tied to the CR that introduced them
          review_57.csv         Eddy's W8 manual review: its manual fix status replaces the LLM one for those rows, and
                                its manual category / tier / conclusion fill the manual_* columns
+         review_sam.csv        Sam's W8 manual verdicts (TA's 4 steps): manual verdict / category / tier, on top of the above
 Outputs: results_combined.jsonl   all fields, read by a/report.py
          results_combined.csv     one line per row plus empty manual_* columns: the W8 manual check sheet
 Usage:   python tools/combine.py [results_final.jsonl]"""
@@ -18,6 +19,7 @@ by_cr = collections.defaultdict(list)
 for c in checks: by_cr[(c['spec'], c['cr_id'])].append(c)
 MANUAL = ['manual_verdict', 'manual_category', 'manual_tier', 'manual_fix_status', 'impact_scenario', 'checked_by', 'notes']
 review = {r['candidate_id']: r for r in csv.DictReader(open('review_57.csv'))} if os.path.exists('review_57.csv') else {}
+sam = {r['candidate_id']: r for r in csv.DictReader(open('review_sam.csv'))} if os.path.exists('review_sam.csv') else {}
 missing = [r['candidate_id'] for r in res if r['candidate_id'] not in fix]
 if missing: print(f'{len(missing)} suspects have no fix_status.csv row, e.g. {missing[:3]}')
 
@@ -44,6 +46,12 @@ for r in res:
                    (m['given_fixing_cr'] if m['who_right'] == 'given' else m['our_fixing_cr']),
                    manual_category=m['manual_category'], manual_tier=m['manual_tier'],
                    manual_fix_status=m['manual_fix_status'], checked_by='Eddy (review_57.csv)', notes=m['conclusion'])
+    s = sam.get(r['candidate_id'])
+    if s:
+        row = rows[-1]
+        row.update(manual_verdict=s['manual_verdict'], manual_category=s['manual_category'], manual_tier=s['manual_tier'],
+                   checked_by=' + '.join(x for x in (row['checked_by'], 'Sam (review_sam.csv)') if x),
+                   notes=' | '.join(x for x in (row['notes'], f"Sam: {s['conclusion']}") if x))
 for c in checks:
     rows.append({
         'source': c['checker'], 'id': c['id'], 'spec': c['spec'], 'cr_id': c['cr_id'], 'version': c['version'],
@@ -61,7 +69,7 @@ with open('results_combined.csv', 'w', newline='') as out:
     w.writerows({k: flat(v) for k, v in r.items()} for r in rows)
 
 print(f'{len(res)} suspects + {len(checks)} checker finds -> results_combined.jsonl, results_combined.csv'
-      f' ({sum(r["id"] in review for r in rows)} rows from review_57.csv)')
+      f' ({sum(r["id"] in review for r in rows)} rows from review_57.csv, {sum(r["id"] in sam for r in rows)} from review_sam.csv)')
 print('verdict x fix status (suspects):')
 for (v, s), n in sorted(collections.Counter((r['verdict'], r['fix_status']) for r in rows if r['source'] == 'llm').items()):
     print(f'  {v:22} {s:9} {n}')
