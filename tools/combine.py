@@ -60,6 +60,10 @@ for c in checks:
         'fix_status': c['fix_status'], 'fix_basis': 'checker-latest', 'fixing_cr': '', 'fix_step': '',
         'fixing_cr_candidates': '', 'quotes_in_latest': '', 'checker_finds_same_cr': [], 'xref_clauses': [],
         **dict.fromkeys(MANUAL, '')})
+    s = sam.get(c['id'])
+    if s:
+        rows[-1].update(manual_verdict=s['manual_verdict'], manual_category=s['manual_category'],
+                        manual_tier=s['manual_tier'], checked_by='Sam (review_sam.csv)', notes=f"Sam: {s['conclusion']}")
 
 with open('results_combined.jsonl', 'w') as out: out.writelines(json.dumps(r) + '\n' for r in rows)
 flat = lambda v: ' | '.join(f"{e['clause']}: {e['quote']}" if isinstance(e, dict) else str(e) for e in v) if isinstance(v, list) else v
