@@ -6,6 +6,7 @@ Inputs:  results_final.jsonl   tools/vote.py, the majority verdict over the LLM 
          review_57.csv         Eddy's W8 manual review: its manual fix status replaces the LLM one for those rows, and
                                its manual category / tier / conclusion fill the manual_* columns
          review_sam.csv        Sam's W8 manual verdicts (TA's 4 steps): manual verdict / category / tier, on top of the above
+         review_eddy_24501.csv Eddy's W8 24.501 verdict check (sample in review_sample_24501.json), same columns as review_sam.csv
 Outputs: results_combined.jsonl   all fields, read by a/report.py
          results_combined.csv     one line per row plus empty manual_* columns: the W8 manual check sheet
 Usage:   python tools/combine.py [results_final.jsonl]"""
@@ -20,6 +21,8 @@ for c in checks: by_cr[(c['spec'], c['cr_id'])].append(c)
 MANUAL = ['manual_verdict', 'manual_category', 'manual_tier', 'manual_fix_status', 'impact_scenario', 'checked_by', 'notes']
 review = {r['candidate_id']: r for r in csv.DictReader(open('review_57.csv'))} if os.path.exists('review_57.csv') else {}
 sam = {r['candidate_id']: r for r in csv.DictReader(open('review_sam.csv'))} if os.path.exists('review_sam.csv') else {}
+# Eddy's W8 24.501 verdict check (all UNCERTAIN, tier-1 REAL, seeded REAL sample): same columns as review_sam.csv
+eddy = {r['candidate_id']: r for r in csv.DictReader(open('review_eddy_24501.csv'))} if os.path.exists('review_eddy_24501.csv') else {}
 missing = [r['candidate_id'] for r in res if r['candidate_id'] not in fix]
 if missing: print(f'{len(missing)} suspects have no fix_status.csv row, e.g. {missing[:3]}')
 
@@ -52,6 +55,12 @@ for r in res:
         row.update(manual_verdict=s['manual_verdict'], manual_category=s['manual_category'], manual_tier=s['manual_tier'],
                    checked_by=' + '.join(x for x in (row['checked_by'], 'Sam (review_sam.csv)') if x),
                    notes=' | '.join(x for x in (row['notes'], f"Sam: {s['conclusion']}") if x))
+    e = eddy.get(r['candidate_id'])
+    if e:
+        row = rows[-1]
+        row.update(manual_verdict=e['manual_verdict'], manual_category=e['manual_category'], manual_tier=e['manual_tier'],
+                   checked_by=' + '.join(x for x in (row['checked_by'], 'Eddy (review_eddy_24501.csv)') if x),
+                   notes=' | '.join(x for x in (row['notes'], f"Eddy: {e['conclusion']}") if x))
 for c in checks:
     rows.append({
         'source': c['checker'], 'id': c['id'], 'spec': c['spec'], 'cr_id': c['cr_id'], 'version': c['version'],
@@ -73,7 +82,8 @@ with open('results_combined.csv', 'w', newline='') as out:
     w.writerows({k: flat(v) for k, v in r.items()} for r in rows)
 
 print(f'{len(res)} suspects + {len(checks)} checker finds -> results_combined.jsonl, results_combined.csv'
-      f' ({sum(r["id"] in review for r in rows)} rows from review_57.csv, {sum(r["id"] in sam for r in rows)} from review_sam.csv)')
+      f' ({sum(r["id"] in review for r in rows)} rows from review_57.csv, {sum(r["id"] in sam for r in rows)} from review_sam.csv,'
+      f' {sum(r["id"] in eddy for r in rows)} from review_eddy_24501.csv)')
 print('verdict x fix status (suspects):')
 for (v, s), n in sorted(collections.Counter((r['verdict'], r['fix_status']) for r in rows if r['source'] == 'llm').items()):
     print(f'  {v:22} {s:9} {n}')
