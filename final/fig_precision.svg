@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="392" viewBox="0 0 760 392" font-family="Helvetica, Arial, sans-serif">
+<rect width="760" height="392" fill="#fcfcfb"/>
+<text x="16" y="30" font-size="18" font-weight="600" fill="#0b0b0b">Manual check: did the LLM REAL verdict hold?</text>
+<rect x="16" y="50" width="12" height="12" rx="2" fill="#2a78d6"/><text x="34" y="60" font-size="13" fill="#52514e">Held</text>
+<rect x="78" y="50" width="12" height="12" rx="2" fill="#eb6834"/><text x="96" y="60" font-size="13" fill="#52514e">Did not hold</text>
+<text x="150" y="114.0" font-size="14" text-anchor="end" fill="#0b0b0b">38.321, 3 of 3 runs</text>
+<rect x="160.0" y="92" width="338.7" height="34" rx="3" fill="#2a78d6"><title>38.321, 3 of 3 runs held: 9</title></rect>
+<text x="329.4" y="114.0" font-size="12" text-anchor="middle" fill="#ffffff">9</text>
+<rect x="500.7" y="92" width="35.9" height="34" rx="3" fill="#eb6834"><title>38.321, 3 of 3 runs did not hold: 1</title></rect>
+<text x="518.6" y="114.0" font-size="12" text-anchor="middle" fill="#0b0b0b">1</text>
+<text x="546.6" y="114.0" font-size="14" font-weight="600" fill="#0b0b0b">10</text>
+<text x="150" y="166.0" font-size="14" text-anchor="end" fill="#0b0b0b">38.321, 2 of 3 runs</text>
+<rect x="160.0" y="144" width="149.4" height="34" rx="3" fill="#2a78d6"><title>38.321, 2 of 3 runs held: 4</title></rect>
+<text x="234.7" y="166.0" font-size="12" text-anchor="middle" fill="#ffffff">4</text>
+<rect x="311.4" y="144" width="73.7" height="34" rx="3" fill="#eb6834"><title>38.321, 2 of 3 runs did not hold: 2</title></rect>
+<text x="348.3" y="166.0" font-size="12" text-anchor="middle" fill="#0b0b0b">2</text>
+<text x="395.1" y="166.0" font-size="14" font-weight="600" fill="#0b0b0b">6</text>
+<text x="150" y="218.0" font-size="14" text-anchor="end" fill="#0b0b0b">24.501, 3 of 3 runs</text>
+<rect x="160.0" y="196" width="376.6" height="34" rx="3" fill="#2a78d6"><title>24.501, 3 of 3 runs held: 10</title></rect>
+<text x="348.3" y="218.0" font-size="12" text-anchor="middle" fill="#ffffff">10</text>
+<text x="546.6" y="218.0" font-size="14" font-weight="600" fill="#0b0b0b">10</text>
+<text x="150" y="270.0" font-size="14" text-anchor="end" fill="#0b0b0b">24.501, 2 of 3 runs</text>
+<rect x="160.0" y="248" width="225.1" height="34" rx="3" fill="#2a78d6"><title>24.501, 2 of 3 runs held: 6</title></rect>
+<text x="272.6" y="270.0" font-size="12" text-anchor="middle" fill="#ffffff">6</text>
+<text x="395.1" y="270.0" font-size="14" font-weight="600" fill="#0b0b0b">6</text>
+<text x="150" y="322.0" font-size="14" text-anchor="end" fill="#0b0b0b">33.501, all</text>
+<rect x="160.0" y="300" width="528.0" height="34" rx="3" fill="#2a78d6"><title>33.501, all held: 14</title></rect>
+<text x="424.0" y="322.0" font-size="12" text-anchor="middle" fill="#ffffff">14</text>
+<text x="698.0" y="322.0" font-size="14" font-weight="600" fill="#0b0b0b">14</text>
+<text x="16" y="380" font-size="12" fill="#52514e">38.321 and 24.501: seeded random samples, split by how many of the 3 LLM runs agreed. 33.501: every REAL row checked.</text>
+</svg>
