@@ -5,7 +5,8 @@ Inputs:  results_final.jsonl   tools/vote.py, the majority verdict over the LLM 
          results_checks.jsonl  tools/run_checks.py: deterministic checker finds, tied to the CR that introduced them
          review_57.csv         Eddy's W8 manual review: its manual fix status replaces the LLM one for those rows, and
                                its manual category / tier / conclusion fill the manual_* columns
-         review_sam.csv        Sam's W8 manual verdicts (TA's 4 steps): manual verdict / category / tier, on top of the above
+         review_sam.csv        Sam's W8 manual verdicts (TA's 4 steps): manual verdict / category / tier, on top of the above;
+                               manual_fix_status, where filled in, replaces the fix status (33.501 annex rows read in 20.3.0)
          review_eddy_24501.csv Eddy's W8 24.501 verdict check (sample in review_sample_24501.json), same columns as review_sam.csv
 Outputs: results_combined.jsonl   all fields, read by a/report.py
          results_combined.csv     one line per row plus empty manual_* columns: the W8 manual check sheet
@@ -55,6 +56,9 @@ for r in res:
         row.update(manual_verdict=s['manual_verdict'], manual_category=s['manual_category'], manual_tier=s['manual_tier'],
                    checked_by=' + '.join(x for x in (row['checked_by'], 'Sam (review_sam.csv)') if x),
                    notes=' | '.join(x for x in (row['notes'], f"Sam: {s['conclusion']}") if x))
+        if s['manual_fix_status']:
+            row.update(fix_status=s['manual_fix_status'], manual_fix_status=s['manual_fix_status'],
+                       fix_basis='+'.join(x for x in (row['fix_basis'], 'manual') if x))
     e = eddy.get(r['candidate_id'])
     if e:
         row = rows[-1]

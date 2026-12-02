@@ -29,7 +29,8 @@
 | 33.501 | UNFIXED | evidence-gone+llm+manual | 1 |
 | 33.501 | UNFIXED | evidence-kept+llm | 4 |
 | 33.501 | UNFIXED | evidence-kept+llm+manual | 2 |
-| 33.501 | UNKNOWN | no-clause | 11 |
+| 33.501 | UNFIXED | no-clause+manual | 8 |
+| 33.501 | UNKNOWN | no-clause | 3 |
 | 38.321 | FIXED | evidence-gone+llm+manual | 1 |
 | 38.321 | PARTIAL | clause-changed+llm+manual | 1 |
 | 38.321 | PARTIAL | evidence-gone+llm+manual | 2 |
@@ -121,11 +122,13 @@
 | 24.501 | UNFIXED | A1 | 6 |
 | 24.501 | UNFIXED | A2 | 5 |
 | 24.501 | UNFIXED | B2 | 2 |
-| 33.501 |  | A1 | 3 |
-| 33.501 |  | A2 | 18 |
-| 33.501 |  | B1 | 3 |
+| 33.501 |  | A1 | 1 |
+| 33.501 |  | A2 | 13 |
+| 33.501 |  | B1 | 2 |
 | 33.501 | PARTIAL | A2 | 2 |
-| 33.501 | UNFIXED | A2 | 2 |
+| 33.501 | UNFIXED | A1 | 2 |
+| 33.501 | UNFIXED | A2 | 7 |
+| 33.501 | UNFIXED | B1 | 1 |
 | 33.501 | UNFIXED | B2 | 1 |
 | 38.321 |  | A1 | 2 |
 | 38.321 |  | A2 | 25 |

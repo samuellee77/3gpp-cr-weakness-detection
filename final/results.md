@@ -33,7 +33,7 @@ Source: results_combined.jsonl, 470 LLM suspects and 10 checker finds. Manual ve
 |---|---|---|---|---|
 | 38.321 | 255 | 5 | 3 | 0 |
 | 24.501 | 103 | 5 | 1 | 0 |
-| 33.501 | 12 | 2 | 1 | 9 |
+| 33.501 | 20 | 2 | 1 | 1 |
 
 ## Which detector found each unique REAL weakness
 
@@ -54,7 +54,7 @@ Source: results_combined.jsonl, 470 LLM suspects and 10 checker finds. Manual ve
 | 38.321 sample, 2/3 agreement | 4 | 6 | 67% |
 | 24.501 sample, 3/3 agreement | 10 | 10 | 100% |
 | 24.501 sample, 2/3 agreement | 6 | 6 | 100% |
-| 33.501, all checked | 14 | 14 | 100% |
+| 33.501, all checked | 18 | 18 | 100% |
 
 ## Manual check: LLM UNCERTAIN rows resolved
 
@@ -80,5 +80,5 @@ Source: results_combined.jsonl, 470 LLM suspects and 10 checker finds. Manual ve
 | 24501-256489-B2-01 | B2 | UNFIXED | Slice validity-time restoration rule may clear a still-valid rejection due to NSSAA failure |
 | 33501-182590-G1 | A2 | PARTIAL | NAS security configuration precedes NAS MAC verification in the no-KAMF-change path |
 | 33501-210750-SC-007 | A2 | UNFIXED | CR 210750 removed the receiving SEPP’s required check that information elements were encrypted according to the encryption policy. |
-| 33501-243433-SC-004 | A1 | UNKNOWN | The new bulk registration text permits the MSGin5G Server to trust Non-MSGin5G UEs without Gateway-to-Server authentication, but does not de |
+| 33501-243433-SC-004 | A1 | UNFIXED | The new bulk registration text permits the MSGin5G Server to trust Non-MSGin5G UEs without Gateway-to-Server authentication, but does not de |
 | 33501-251127-SC-054 | A2 | UNFIXED | The new UDP Option procedure calls for MRI ciphertext to use the QUIC connection’s cipher suite and keys but does not define a nonce that is |

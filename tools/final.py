@@ -79,8 +79,9 @@ table('Fix status of the unique REAL weaknesses in the latest version', ['spec']
 det = C(r['detector'] + (' + ' + ' + '.join(also[r['id']]) if also[r['id']] else '') for r in real)
 table('Which detector found each unique REAL weakness', ['detector', 'n'], sorted(det.items(), key=lambda x: -x[1]))
 
-# precision of the LLM verdict: the seeded 38.321 and 24.501 samples and Sam's full 33.501 check;
-# the 4 rows Eddy flagged and the overlap re-check are picked, not random, so they are left out
+# precision of the LLM verdict: the seeded 38.321 and 24.501 samples, and every 33.501 REAL row (Sam's check plus
+# review_57.csv; a full check, so nothing is left out). In 38.321 and 24.501 the 4 rows Eddy flagged and the overlap
+# re-check are picked, not random, so they are left out
 smp = json.load(open('review_sample_38321.json'))
 sam33 = {r['candidate_id'] for r in csv.DictReader(open('review_sam.csv'))
          if r['candidate_id'].startswith('33501') and not r['evidence_check'].startswith('Overlap')}
@@ -93,7 +94,7 @@ for label, ids in [('38.321 sample, 3/3 agreement', set(smp['real_3of3'])),
                    ('38.321 sample, 2/3 agreement', set(smp['real_2of3'])),
                    ('24.501 sample, 3/3 agreement', set(smp24['real_3of3'])),
                    ('24.501 sample, 2/3 agreement', set(smp24['real_2of3'])),
-                   ('33.501, all checked', {r['id'] for r in chk if r['spec'] == '33.501' and r['llm_verdict'] == 'REAL'})]:
+                   ('33.501, all checked', {r['id'] for r in F if r['spec'] == '33.501' and r['llm_verdict'] == 'REAL' and r['checked_by']})]:
     rr = [by_id[i] for i in ids]
     prec.append((label, sum(r['verdict'] == 'REAL' for r in rr), len(rr)))
 table('Manual check: LLM REAL verdicts that held', ['group', 'held', 'checked', 'rate'],
@@ -154,7 +155,7 @@ hbar(f'{OUT}/fig_real_by_tier.svg', f'Unique REAL weaknesses by spec and impact 
      {'1': 'Tier 1: security', '2': 'Tier 2: service failure', '3': 'Tier 3: efficiency'})
 hbar(f'{OUT}/fig_fix_status.svg', 'Fix status of the REAL weaknesses in the latest spec version', FIX,
      [(s, {k: fx[(s, k)] for k in FIX}) for s in SPECS], FIXC,
-     'UNKNOWN = annex clauses that the provided snapshots do not contain.',
+     'UNKNOWN = 33501-220495-SC-003: real at the CR version, partly mitigated by later TS 23.501 text.',
      {'UNFIXED': 'Unfixed', 'PARTIAL': 'Partly fixed', 'FIXED': 'Fixed', 'UNKNOWN': 'Unknown'})
 hbar(f'{OUT}/fig_precision.svg', 'Manual check: did the LLM REAL verdict hold?', ['held', 'did not hold'],
      [({'38.321 sample, 3/3 agreement': '38.321, 3 of 3 runs', '38.321 sample, 2/3 agreement': '38.321, 2 of 3 runs',
