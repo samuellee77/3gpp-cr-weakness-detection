@@ -46,7 +46,7 @@ Impact: security fails -> 1; service fails or recovery blocked -> 2; else -> 3
 | R2-2208966 | "Cell info IDij" 14 bits in 6.1.3.62 vs 15 bits in 6.1.3.61 | REAL, known (slide 10) |
 | R2-2005797 | "Resource IDi" 7 bits in 6.1.3.17 vs 8 bits in 6.1.3.26/29 | REAL, known (slide 9) |
 | R2-2314017/2314030/2314040 (v18.0.0) | 6.2.4 text says LCID 21-36, table says 23-38 | REAL, known (slide 6, CR1695) |
-| **R2-2206790** | **"IAB-MT Resource set IDi" 4 bits in 6.1.3.64 vs 8 bits in 6.1.3.62/63** | **NEW, not in the suspect list.** Likely A1, tier 3. Still in 19.3.0 |
+| R2-2206791 (first listed as R2-2206790) | "IAB-MT Resource set IDi" 4 bits in 6.1.3.64 vs 8 bits in 6.1.3.62/63 | UNCERTAIN after the W8 check: the 4-bit length looks deliberate, but 6.1.3.64 never says what the value identifies. Same field as suspect 2206791__c2/W2, also UNCERTAIN. Still in 19.3.0 |
 | R2-2002405/2002413 | "Timing Advance Command" 6 bits (6.1.3.4) vs 12 bits (6.1.3.4a) | FALSE POSITIVE: two different MAC CEs |
 
 ## Data caveats (handled in code, mention in the report)
@@ -65,5 +65,5 @@ Impact: security fails -> 1; service fails or recovery blocked -> 2; else -> 3
 1. `export ANTHROPIC_API_KEY=... LLM_MODEL=claude-opus-5-5`, then `python a/run_all.py 5` (smoke test) and `python a/run_all.py` (all 470; resumable, cost about 470 calls of 5–50k tokens).
 2. `python a/report.py`, then open `report.md`.
 3. W8: hand-check every REAL (tier 1 first), every UNCERTAIN, and every `gone` row (look for the fixing CR in `cr_clause_changes.jsonl` / CRDB).
-4. Add R2-2206790 to the findings and confirm it against the CR doc.
+4. Done: the 6.1.3.64 finding is tied to R2-2206791 and left UNCERTAIN (review_sam.csv); not used as a case study.
 5. W9: build slides from `report.md` (decision tree above + counts + top examples). Send the weekly progress email.
