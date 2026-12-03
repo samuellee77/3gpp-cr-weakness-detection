@@ -109,7 +109,7 @@
 | 38.321 | PARTIAL | 5 |
 | 38.321 | UNFIXED | 251 |
 
-## Checked by hand (135): fix status and category after the check
+## Checked by hand (136): fix status and category after the check
 
 | spec | manual_fix_status | manual_category | n |
 |---|---|---|---|
@@ -131,7 +131,7 @@
 | 33.501 | UNFIXED | B1 | 1 |
 | 33.501 | UNFIXED | B2 | 1 |
 | 38.321 |  | A1 | 2 |
-| 38.321 |  | A2 | 25 |
+| 38.321 |  | A2 | 26 |
 | 38.321 |  | B1 | 1 |
 | 38.321 | FIXED | A1 | 1 |
 | 38.321 | PARTIAL | A2 | 5 |

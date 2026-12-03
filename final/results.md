@@ -1,12 +1,12 @@
 # Final results
 
-Source: results_combined.jsonl, 470 LLM suspects and 10 checker finds. Manual verdicts override the LLM where a row was checked (145 rows). Duplicates counted once: 5.
+Source: results_combined.jsonl, 470 LLM suspects and 10 checker finds. Manual verdicts override the LLM where a row was checked (146 rows). Duplicates counted once: 5.
 
 ## Final verdict of the LLM suspects (manual where checked)
 
 | spec | REAL | FALSE_POSITIVE | UNCERTAIN | NOT_INTRODUCED_BY_CR | total |
 |---|---|---|---|---|---|
-| 38.321 | 259 | 51 | 5 | 3 | 318 |
+| 38.321 | 258 | 51 | 6 | 3 | 318 |
 | 24.501 | 109 | 14 | 0 | 0 | 123 |
 | 33.501 | 27 | 2 | 0 | 0 | 29 |
 
@@ -14,16 +14,16 @@ Source: results_combined.jsonl, 470 LLM suspects and 10 checker finds. Manual ve
 
 | spec | tier 1 | tier 2 | tier 3 | total |
 |---|---|---|---|---|
-| 38.321 | 0 | 110 | 153 | 263 |
+| 38.321 | 0 | 110 | 152 | 262 |
 | 24.501 | 2 | 76 | 31 | 109 |
 | 33.501 | 4 | 10 | 10 | 24 |
-| all | 6 | 196 | 194 | 396 |
+| all | 6 | 196 | 193 | 395 |
 
 ## Unique REAL weaknesses by category
 
 | spec | A1 conflict | A2 ambiguity / gap | B1 cannot execute | B2 breaks a rule |
 |---|---|---|---|---|
-| 38.321 | 21 | 228 | 8 | 6 |
+| 38.321 | 21 | 227 | 8 | 6 |
 | 24.501 | 33 | 57 | 7 | 12 |
 | 33.501 | 3 | 19 | 1 | 1 |
 
@@ -31,7 +31,7 @@ Source: results_combined.jsonl, 470 LLM suspects and 10 checker finds. Manual ve
 
 | spec | UNFIXED | PARTIAL | FIXED | UNKNOWN |
 |---|---|---|---|---|
-| 38.321 | 255 | 5 | 3 | 0 |
+| 38.321 | 254 | 5 | 3 | 0 |
 | 24.501 | 103 | 5 | 1 | 0 |
 | 33.501 | 20 | 2 | 1 | 1 |
 
@@ -39,7 +39,7 @@ Source: results_combined.jsonl, 470 LLM suspects and 10 checker finds. Manual ve
 
 | detector | n |
 |---|---|
-| LLM | 390 |
+| LLM | 389 |
 | P2 | 2 |
 | LLM + P1 | 1 |
 | LLM + P2 | 1 |
