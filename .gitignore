@@ -11,10 +11,3 @@ results/results_A.jsonl
 results/results_B.jsonl
 results/results_fix_llm.jsonl
 results/p2_review.csv
-
-# LaTeX build files
-report/*.aux
-report/*.log
-report/*.out
-report/*.cut
-report/*.synctex.gz

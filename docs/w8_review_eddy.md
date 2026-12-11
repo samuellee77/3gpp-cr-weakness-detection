@@ -51,7 +51,7 @@ Manual result: UNFIXED 47, PARTIAL 9, FIXED 1. Our LLM fix step therefore over-c
 
 ### Categories (decision tree)
 
-Each of the 57 suspects was classified with the tree in `PLAN.md` (Q1 conflict -> A1, Q2 missing/ambiguous -> A2, Q3 infeasible -> B1, Q4 wrong behavior -> B2), stopping at the first "yes". `category_reason` gives the question path and the tier basis. `drive_category` and `llm_category` are kept beside `manual_category` for comparison.
+Each of the 57 suspects was classified with the decision tree in the README (Q1 conflict -> A1, Q2 missing/ambiguous -> A2, Q3 infeasible -> B1, Q4 wrong behavior -> B2), stopping at the first "yes". `category_reason` gives the question path and the tier basis. `drive_category` and `llm_category` are kept beside `manual_category` for comparison.
 
 Result: A2 41, A1 10, B2 5, B1 1. Tier 1: 2, tier 2: 31, tier 3: 24. The manual category matches the Drive in 56 of 57 suspects and the LLM in 53. The differences:
 

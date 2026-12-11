@@ -6,7 +6,7 @@ A pipeline that finds weaknesses that 3GPP change requests (CRs) introduced into
 - For each of the 470 candidate weaknesses it decides whether the weakness is real and introduced by the CR. It then assigns a category and an impact tier, and records whether the weakness is still in the latest spec version.
 - An LLM judges each candidate, with retrieved context from the rest of the spec. Three deterministic checkers (P1 to P3) look for specific conflict patterns. A manual check reviews a sample of the verdicts.
 
-Course project for CS211 (Fall 2026) by Samuel Lee and Chonghyun Seo. Report: [`report/report.pdf`](report/report.pdf).
+Course project for CS211 (Fall 2026) by Samuel Lee and Chonghyun Seo.
 
 ## Results
 
@@ -19,7 +19,17 @@ Full tables are in [`results/final/results.md`](results/final/results.md). Uniqu
 | 33.501 | 4 | 10 | 10 | 24 | 20 |
 | all | 6 | 196 | 193 | 395 | 377 |
 
-Categories (decision tree in [`docs/plan.md`](docs/plan.md)): A1 conflicting requirements, A2 missing or ambiguous case, B1 a step that cannot be carried out, B2 behavior that breaks another rule. Impact tiers: 1 a security guarantee fails, 2 a service fails or recovery is blocked, 3 wasted resources, energy or latency.
+Each weakness is classified with this decision tree, stopping at the first "yes" (the same tree is in the LLM prompt):
+
+```
+Q1  Do two explicit statements contradict each other?        yes -> A1 conflicting requirements
+Q2  Is a case missing, or can the text be read two ways?      yes -> A2 missing / ambiguous
+Q3  Is the procedure clear but a step cannot be carried out?  yes -> B1 infeasible execution
+Q4  Does it run but break another rule or requirement?        yes -> B2 incorrect behavior
+none                                                          -> FALSE_POSITIVE
+```
+
+Impact tiers: 1 a security guarantee fails, 2 a service fails or recovery is blocked, 3 wasted resources, energy or latency.
 
 ## Repository layout
 
@@ -32,8 +42,7 @@ Categories (decision tree in [`docs/plan.md`](docs/plan.md)): A1 conflicting req
 | `tools/` | Runs all checkers, takes the majority vote over LLM runs, combines everything, builds the final tables and figures, downloads spec versions |
 | `tests/` | Retrieval test on the known weaknesses |
 | `results/` | All results (see below) |
-| `report/` | LaTeX source and PDF of the final report |
-| `docs/` | Plan and decision tree, retrieval design, weekly notes, presentation script |
+| `docs/` | Retrieval design and weekly notes |
 
 ### `results/`
 
