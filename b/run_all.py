@@ -9,7 +9,7 @@ import fix_track, verify_p2
 from p2_check import changed_groups
 from fix_track import clauses_of
 
-OUT = 'results_B.jsonl'
+OUT = 'results/results_B.jsonl'
 spec = sys.argv[1] if len(sys.argv) > 1 else '24.501'
 llm = bool(os.environ.get('LLM_MODEL'))
 done = {json.loads(l)['candidate_id'] for l in open(OUT)} if os.path.exists(OUT) else set()

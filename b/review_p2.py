@@ -12,7 +12,7 @@ QUOTE = re.compile(r'"([^"]{8,}?)(?:\.\.\.)?"')
 
 
 def finds():
-    rows = [json.loads(l) for l in open('results_checks.jsonl')]
+    rows = [json.loads(l) for l in open('results/results_checks.jsonl')]
     groups = collections.defaultdict(list)
     for r in rows:
         if r['checker'] == 'P2': groups[(r['spec'], r['finding'])].append(r)
@@ -43,7 +43,7 @@ if __name__ == '__main__':
     elif cmd == 'show':
         show(*fs[int(sys.argv[2]) - 1])
     elif cmd == 'sheet':
-        with open('p2_review.csv', 'w', newline='') as fh:
+        with open('results/p2_review.csv', 'w', newline='') as fh:
             w = csv.writer(fh)
             w.writerow(['n', 'rule', 'spec', 'clause', 'version', 'fix_status', 'crs', 'finding', 'verdict', 'note'])
             for n, (spec, f, rs) in enumerate(fs, 1):

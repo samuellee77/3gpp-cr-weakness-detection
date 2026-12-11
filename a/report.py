@@ -3,7 +3,7 @@
 Usage: python a/report.py [results file, default results_combined.jsonl]"""
 import collections, csv, json, os, sys
 
-RES = sys.argv[1] if len(sys.argv) > 1 else 'results_combined.jsonl'
+RES = sys.argv[1] if len(sys.argv) > 1 else 'results/results_combined.jsonl'
 rows = [json.loads(l) for l in open(RES)] if os.path.exists(RES) else []
 combined = bool(rows) and 'source' in rows[0]
 if combined:  # tools/combine.py: suspects and checker finds in one file, Eddy's fix status
@@ -11,8 +11,8 @@ if combined:  # tools/combine.py: suspects and checker finds in one file, Eddy's
     checks = [dict(r, checker=r['source'], finding=r['title']) for r in rows if r['source'] != 'llm']
 else:
     res = [r for r in rows if r['verdict'] != 'NEW_P1']
-    checks = [json.loads(l) for l in open('results_checks.jsonl')] if os.path.exists('results_checks.jsonl') else []
-fix = {r['candidate_id']: r for r in csv.DictReader(open('fix_check.csv'))}
+    checks = [json.loads(l) for l in open('results/results_checks.jsonl')] if os.path.exists('results/results_checks.jsonl') else []
+fix = {r['candidate_id']: r for r in csv.DictReader(open('results/fix_check.csv'))}
 out = [f'# Results\n\n{len(res)} of {len(fix)} suspects verified by the LLM'
        + (f' (source: {RES}).\n' if res else '.\n')]
 
@@ -54,5 +54,5 @@ if checks:  # tools/run_checks.py: P1/P2/P3 on every candidate CR
     out.extend(f"| {r['checker']} | {r['spec']} {r['cr_id']} | {r['fix_status']} | {r['finding']} | "
                f"{', '.join(f'{v} {n}' for v, n in verdicts[(r['spec'], r['cr_id'])].most_common()) or 'none'} |"
                for r in checks)
-open('report.md', 'w').write('\n'.join(out) + '\n')
+open('results/report.md', 'w').write('\n'.join(out) + '\n')
 print('\n'.join(out[:3]))

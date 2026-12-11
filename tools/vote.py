@@ -5,7 +5,7 @@ Usage: python tools/vote.py results_A_run1.jsonl results_A_run2.jsonl results_A.
 import collections, json, sys
 
 args = sys.argv[1:]
-out = args.pop(args.index('-o') + 1) if '-o' in args else 'results_final.jsonl'
+out = args.pop(args.index('-o') + 1) if '-o' in args else 'results/results_final.jsonl'
 args = [a for a in args if a != '-o']
 runs = [{r['candidate_id']: r for r in map(json.loads, open(p)) if r['verdict'] != 'NEW_P1'} for p in args]
 ids = [i for i in runs[-1] if all(i in r for r in runs)]

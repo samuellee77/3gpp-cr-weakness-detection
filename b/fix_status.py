@@ -23,7 +23,7 @@ from p1_check import snap
 from verify import norm
 import fix_track
 
-OUT, CACHE = 'fix_status.csv', 'results_fix_llm.jsonl'
+OUT, CACHE = 'results/fix_status.csv', 'results/results_fix_llm.jsonl'
 FIELDS = ['candidate_id', 'spec', 'cr_id', 'category', 'fix_status', 'fix_basis', 'fixing_cr', 'fix_step',
           'fixing_cr_candidates', 'quotes', 'quotes_gone', 'changed_clauses', 'given_status', 'given_fixing_cr', 'llm_reason']
 

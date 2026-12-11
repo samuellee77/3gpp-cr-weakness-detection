@@ -1,6 +1,6 @@
 # Project I — Weakness Detection in 3GPP CRs: plan
 
-Source: `data/26Fall-ProjectI/projectI.pptx` (data unzipped to `/mnt/win/linux_data/26Fall-ProjectI_extract`, linked as `data/`).
+Source: the course project slides (`data/26Fall-ProjectI/projectI.pptx`, not included in this repository).
 
 ## What we must deliver
 For every candidate CR weakness (470 suspects: 38.321 = 318, 24.501 = 123, 33.501 = 29):

@@ -42,7 +42,7 @@ Copy every evidence quote word for word from the text below, and name the clause
 <checker_findings note="what the deterministic checkers flagged for this CR: P1 = same field, range or IE length defined differently; P2 = overlapping or missing branch conditions; P3 = state or timer not released. Leads to check against the text, not proof; they may concern a different issue than the suspect">
 {checks}
 </checker_findings>"""
-CHECKS = 'results_checks.jsonl'  # written by tools/run_checks.py
+CHECKS = 'results/results_checks.jsonl'  # written by tools/run_checks.py
 
 
 @functools.cache

@@ -13,17 +13,17 @@ Outputs: results_combined.jsonl   all fields, read by a/report.py
 Usage:   python tools/combine.py [results_final.jsonl]"""
 import collections, csv, json, os, sys
 
-RES = sys.argv[1] if len(sys.argv) > 1 else 'results_final.jsonl'
-fix = {r['candidate_id']: r for r in csv.DictReader(open('fix_status.csv'))}
+RES = sys.argv[1] if len(sys.argv) > 1 else 'results/results_final.jsonl'
+fix = {r['candidate_id']: r for r in csv.DictReader(open('results/fix_status.csv'))}
 res = [json.loads(l) for l in open(RES)]
-checks = [json.loads(l) for l in open('results_checks.jsonl')] if os.path.exists('results_checks.jsonl') else []
+checks = [json.loads(l) for l in open('results/results_checks.jsonl')] if os.path.exists('results/results_checks.jsonl') else []
 by_cr = collections.defaultdict(list)
 for c in checks: by_cr[(c['spec'], c['cr_id'])].append(c)
 MANUAL = ['manual_verdict', 'manual_category', 'manual_tier', 'manual_fix_status', 'impact_scenario', 'checked_by', 'notes']
-review = {r['candidate_id']: r for r in csv.DictReader(open('review_57.csv'))} if os.path.exists('review_57.csv') else {}
-sam = {r['candidate_id']: r for r in csv.DictReader(open('review_sam.csv'))} if os.path.exists('review_sam.csv') else {}
+review = {r['candidate_id']: r for r in csv.DictReader(open('results/review/review_57.csv'))} if os.path.exists('results/review/review_57.csv') else {}
+sam = {r['candidate_id']: r for r in csv.DictReader(open('results/review/review_sam.csv'))} if os.path.exists('results/review/review_sam.csv') else {}
 # Eddy's W8 24.501 verdict check (all UNCERTAIN, tier-1 REAL, seeded REAL sample): same columns as review_sam.csv
-eddy = {r['candidate_id']: r for r in csv.DictReader(open('review_eddy_24501.csv'))} if os.path.exists('review_eddy_24501.csv') else {}
+eddy = {r['candidate_id']: r for r in csv.DictReader(open('results/review/review_eddy_24501.csv'))} if os.path.exists('results/review/review_eddy_24501.csv') else {}
 missing = [r['candidate_id'] for r in res if r['candidate_id'] not in fix]
 if missing: print(f'{len(missing)} suspects have no fix_status.csv row, e.g. {missing[:3]}')
 
@@ -78,9 +78,9 @@ for c in checks:
         rows[-1].update(manual_verdict=s['manual_verdict'], manual_category=s['manual_category'],
                         manual_tier=s['manual_tier'], checked_by='Sam (review_sam.csv)', notes=f"Sam: {s['conclusion']}")
 
-with open('results_combined.jsonl', 'w') as out: out.writelines(json.dumps(r) + '\n' for r in rows)
+with open('results/results_combined.jsonl', 'w') as out: out.writelines(json.dumps(r) + '\n' for r in rows)
 flat = lambda v: ' | '.join(f"{e['clause']}: {e['quote']}" if isinstance(e, dict) else str(e) for e in v) if isinstance(v, list) else v
-with open('results_combined.csv', 'w', newline='') as out:
+with open('results/results_combined.csv', 'w', newline='') as out:
     w = csv.DictWriter(out, list(rows[0]))
     w.writeheader()
     w.writerows({k: flat(v) for k, v in r.items()} for r in rows)

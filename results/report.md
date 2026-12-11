@@ -1,6 +1,6 @@
 # Results
 
-470 of 470 suspects verified by the LLM (source: results_combined.jsonl).
+470 of 470 suspects verified by the LLM (source: results/results_combined.jsonl).
 
 
 ## Fix status (b/fix_status.py; +llm = decided by the LLM from the later edits)

@@ -1,6 +1,20 @@
+# course data (not redistributable) and local environment
 data
-__pycache__/
-results_*.jsonl
-.DS_Store
 .venv/
 .env
+__pycache__/
+.DS_Store
+
+# working outputs of a fresh run (the kept results are in results/)
+/results_*.jsonl
+results/results_A.jsonl
+results/results_B.jsonl
+results/results_fix_llm.jsonl
+results/p2_review.csv
+
+# LaTeX build files
+report/*.aux
+report/*.log
+report/*.out
+report/*.cut
+report/*.synctex.gz

@@ -18,9 +18,9 @@ DUP = {  # duplicate -> the row that counts
     '33501-234822-G1': '33501-234821-G1',
 }
 SPECS = ['38.321', '24.501', '33.501']
-OUT = 'final'
+OUT = 'results/final'
 os.makedirs(OUT, exist_ok=True)
-rows = [json.loads(l) for l in open('results_combined.jsonl')]
+rows = [json.loads(l) for l in open('results/results_combined.jsonl')]
 
 
 def final(r):
@@ -82,10 +82,10 @@ table('Which detector found each unique REAL weakness', ['detector', 'n'], sorte
 # precision of the LLM verdict: the seeded 38.321 and 24.501 samples, and every 33.501 REAL row (Sam's check plus
 # review_57.csv; a full check, so nothing is left out). In 38.321 and 24.501 the 4 rows Eddy flagged and the overlap
 # re-check are picked, not random, so they are left out
-smp = json.load(open('review_sample_38321.json'))
-sam33 = {r['candidate_id'] for r in csv.DictReader(open('review_sam.csv'))
+smp = json.load(open('results/review/review_sample_38321.json'))
+sam33 = {r['candidate_id'] for r in csv.DictReader(open('results/review/review_sam.csv'))
          if r['candidate_id'].startswith('33501') and not r['evidence_check'].startswith('Overlap')}
-smp24 = json.load(open('review_sample_24501.json'))  # Eddy's seeded 24.501 sample (seed 24501)
+smp24 = json.load(open('results/review/review_sample_24501.json'))  # Eddy's seeded 24.501 sample (seed 24501)
 ids = set(sum((smp[k] for k in ('uncertain', 'real_3of3', 'real_2of3')), []))
 ids |= set(sum((smp24[k] for k in ('uncertain', 'real_3of3', 'real_2of3')), []))
 chk = [r for r in F if r['id'] in ids | sam33]

@@ -8,7 +8,7 @@ from common.data import cr_versions as _cr_versions, latest as _latest
 BITS = re.compile(r'^- ?([^:\n]{2,80}):[^\n]*?(?:length|size) of the (?:\S+ )?field is (\d+) bits?', re.M)
 TEXT_RANGE = re.compile(r'from (\d+) to (\d+)')
 ROW_RANGE = re.compile(r'^(\d+)\s*[-–]\s*(\d+) \|', re.M)
-OUT = 'results_A.jsonl'
+OUT = 'results/results_A.jsonl'
 
 
 # Thin wrappers over common/data.py (c/p3_check.py imports these names)

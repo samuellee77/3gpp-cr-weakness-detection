@@ -8,7 +8,7 @@ sys.path[:0] = [ROOT] + [os.path.join(ROOT, d) for d in ('a', 'b', 'c')]
 from common.data import SPECS, cr_clauses, cr_versions, latest, load_suspects, snapshot
 import cr_doc, p1_check, p2_check, p3_check
 
-OUT = 'results_checks.jsonl'
+OUT = 'results/results_checks.jsonl'
 CLAUSE = re.compile(r'\b\d+(?:\.\w+)+')
 
 

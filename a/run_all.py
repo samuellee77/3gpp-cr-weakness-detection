@@ -4,7 +4,7 @@ Usage: python a/run_all.py [--redo-uncertain] [limit]
 import json, os, sys
 from verify import cid, run, suspects
 
-OUT = 'results_A.jsonl'
+OUT = 'results/results_A.jsonl'
 args = sys.argv[1:]
 if '--redo-uncertain' in args:
     args.remove('--redo-uncertain')

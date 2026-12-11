@@ -30,6 +30,6 @@ for s, x in suspects():
     rows.append({'candidate_id': cid(x), 'spec': s, 'cr_id': x['cr_id'], 'category': x['category'], 'given_status': x['latest_status'],
                  'version': v, 'latest': now, 'quotes': len(qs), 'gone': len(gone),
                  'quote_status': 'no_quote' if not qs else 'gone' if gone else 'kept', 'first_gone': gone[0][:150] if gone else ''})
-w = csv.DictWriter(open('fix_check.csv', 'w', newline=''), rows[0].keys())
+w = csv.DictWriter(open('results/fix_check.csv', 'w', newline=''), rows[0].keys())
 w.writeheader(); w.writerows(rows)
 print({k: sum(r['quote_status'] == k for r in rows) for k in ('kept', 'gone', 'no_quote')})
